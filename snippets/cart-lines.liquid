@@ -1,0 +1,25 @@
+{%- for item in cart.items -%}
+  <div class="cart-line" data-line-item>
+    <a href="{{ item.url }}" class="cart-line__img">
+      {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240', sizes: '84px', alt: item.image.alt | default: item.product.title }}{%- endif -%}
+    </a>
+    <div>
+      <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>
+      {%- unless item.product.has_only_default_variant -%}<div class="cart-line__meta">{{ item.variant.title }}</div>{%- endunless -%}
+      {%- for p in item.properties -%}{%- unless p.last == blank or p.first contains '_' -%}<div class="cart-line__meta">{{ p.first }}: {{ p.last }}</div>{%- endunless -%}{%- endfor -%}
+      {%- for d in item.line_level_discount_allocations -%}<div class="cart-line__meta" style="color:var(--c-beni)">{{ d.discount_application.title }} (−{{ d.amount | money }})</div>{%- endfor -%}
+      <div class="cart-line__row">
+        <div class="qty">
+          <button type="button" data-qty="{{ item.quantity | minus: 1 }}" data-line="{{ forloop.index }}" aria-label="Decrease quantity of {{ item.product.title | escape }}">&minus;</button>
+          <input type="number" value="{{ item.quantity }}" min="0" data-qty-input data-line="{{ forloop.index }}" aria-label="{{ 'products.quantity' | t }}">
+          <button type="button" data-qty="{{ item.quantity | plus: 1 }}" data-line="{{ forloop.index }}" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
+        </div>
+        <div class="price{% if item.original_line_price != item.final_line_price %} price--sale{% endif %}">
+          <span class="price__now">{{ item.final_line_price | money }}</span>
+          {%- if item.original_line_price != item.final_line_price -%}<s class="price__compare">{{ item.original_line_price | money }}</s>{%- endif -%}
+        </div>
+      </div>
+      <button type="button" class="cart-line__remove" data-qty="0" data-line="{{ forloop.index }}" style="margin-top:8px">{{ 'cart.remove' | t }}</button>
+    </div>
+  </div>
+{%- endfor -%}

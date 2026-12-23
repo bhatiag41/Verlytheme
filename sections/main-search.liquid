@@ -1,0 +1,34 @@
+<section class="container" style="padding-bottom:90px">
+  <div class="page-title">
+    <h1>{{ 'search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" style="max-width:560px;margin:20px auto 0;display:flex;gap:8px">
+      <label for="SearchPageInput" class="visually-hidden">{{ 'general.search' | t }}</label>
+      <input type="search" id="SearchPageInput" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" style="border-radius:999px;padding-inline:22px">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="btn" type="submit">{{ 'general.search' | t }}</button>
+    </form>
+  </div>
+  {%- if search.performed -%}
+    {%- paginate search.results by 12 -%}
+      {%- if search.results_count > 0 -%}
+        <p class="muted" style="text-align:center;margin-bottom:30px">{{ 'search.results' | t: count: search.results_count, terms: search.terms }}</p>
+        <div class="grid grid--4">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}
+            {%- else -%}
+              <article class="card"><div class="card__info"><span class="card__vendor">{{ item.object_type }}</span><h3 class="card__title" style="font-family:var(--f-body);color:var(--c-text)"><a href="{{ item.url }}">{{ item.title }}</a></h3></div></article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty"><h2>{{ 'search.no_results' | t: terms: search.terms }}</h2><p class="muted">{{ 'search.no_results_text' | t }}</p>
+          <div class="tags" style="justify-content:center">{%- for c in collections limit: 8 -%}{%- if c.products_count > 0 -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endif -%}{%- endfor -%}</div></div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="empty"><h2>{{ 'search.empty_prompt' | t }}</h2>
+      <div class="tags" style="justify-content:center">{%- for c in collections limit: 8 -%}{%- if c.products_count > 0 -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endif -%}{%- endfor -%}</div></div>
+  {%- endif -%}
+</section>
+{% schema %}{ "name": "Search results" }{% endschema %}

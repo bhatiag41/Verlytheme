@@ -1,0 +1,58 @@
+<div class="drawer" id="CartDrawer" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" aria-hidden="true">
+  <div class="drawer__head">
+    <h2>{{ 'cart.title' | t }}</h2>
+    <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <div data-cart-inner data-cart-total-count="{{ cart.item_count }}" style="display:contents">
+    <div class="drawer__body">
+      {%- if cart.item_count > 0 -%}
+        {% render 'ship-bar' %}
+        {% render 'cart-lines' %}
+        {%- if section.settings.upsell_collection != blank -%}
+          {%- assign shown = 0 -%}
+          {%- capture upsell_html -%}
+            {%- for p in section.settings.upsell_collection.products -%}
+              {%- assign in_cart = false -%}
+              {%- for it in cart.items -%}{%- if it.product_id == p.id -%}{%- assign in_cart = true -%}{%- endif -%}{%- endfor -%}
+              {%- if shown < 3 and p.available and in_cart == false -%}
+                {%- assign shown = shown | plus: 1 -%}
+                <div class="upsell__item">
+                  <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
+                  <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{{ p.price | money }}</div>
+                  {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
+                  {%- else -%}<a class="btn btn--ghost btn--sm" href="{{ p.url }}">{{ 'products.choose_options' | t }}</a>{%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if shown > 0 -%}<div class="upsell"><h4>{{ 'cart.suggested' | t }}</h4>{{ upsell_html }}</div>{%- endif -%}
+        {%- endif -%}
+      {%- else -%}
+        {% render 'ship-bar' %}
+        <div class="cart-empty">
+          {% render 'botanical' %}
+          <h3 style="margin-top:14px">{{ 'cart.empty' | t }}</h3>
+          <p class="muted">{{ 'cart.empty_text' | t }}</p>
+          <button type="button" class="btn" data-close>{{ 'cart.continue' | t }}</button>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if cart.item_count > 0 -%}
+      <div class="drawer__foot">
+        <div class="subtotal-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        <p class="muted" style="font-size:.75rem;margin-bottom:12px">{{ 'cart.taxes_shipping' | t }}{% if settings.show_cod %} · {{ settings.cod_message }}{% endif %}</p>
+        <a class="btn btn--full" href="{{ routes.cart_url }}" style="margin-bottom:8px;background:transparent;color:var(--c-beni)">{{ 'cart.title' | t }}</a>
+        <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="btn btn--full">{{ 'cart.checkout' | t }}</button></form>
+        <button type="button" class="link-arrow" data-close style="margin-top:12px;display:block;margin-inline:auto">{{ 'cart.continue' | t }}</button>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "collection", "id": "upsell_collection", "label": "Suggested products collection (“Complete the look”)" }
+  ]
+}
+{% endschema %}

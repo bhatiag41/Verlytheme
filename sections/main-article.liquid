@@ -1,0 +1,8 @@
+<article class="container narrow" style="padding-bottom:90px">
+  <div class="page-title"><span class="eyebrow">{{ article.published_at | time_tag: '%d %B %Y' }}</span><h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">{{ article.title }}</h1>
+    {%- if article.author != blank -%}<p class="muted">{{ 'blog.by' | t: author: article.author }}</p>{%- endif -%}</div>
+  {%- if article.image -%}<div style="margin-bottom:32px;border-radius:var(--radius);overflow:hidden">{{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', alt: article.image.alt | default: article.title }}</div>{%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+  <p style="margin-top:40px"><a class="link-arrow" href="{{ blog.url }}">&larr; {{ blog.title }}</a></p>
+</article>
+{% schema %}{ "name": "Article" }{% endschema %}

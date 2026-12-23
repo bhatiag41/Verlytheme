@@ -1,0 +1,96 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign on_sale = false
+  if v.compare_at_price > v.price
+    assign on_sale = true
+  endif
+-%}
+<div data-product-section>
+<div class="container pdp">
+  <div class="gallery">
+    <div class="gallery__main">
+      <div class="gallery__slides" data-slides>
+        {%- for media in product.media -%}
+          <div class="gallery__slide" data-media-id="{{ media.id }}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}{{ media | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: media.alt | default: product.title }}
+              {%- else -%}{{ media | media_tag }}
+            {%- endcase -%}
+          </div>
+        {%- else -%}
+          <div class="gallery__slide">{% render 'placeholder' %}</div>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}<div class="gallery__dots" data-dots aria-hidden="true">{% for media in product.media %}<i{% if forloop.first %} class="on"{% endif %}></i>{% endfor %}</div>{%- endif -%}
+    </div>
+    {%- if product.media.size > 1 -%}
+      <div class="gallery__thumbs">
+        {%- for media in product.media -%}
+          <button type="button" class="gallery__thumb" data-thumb aria-current="{{ forloop.first }}" aria-label="Image {{ forloop.index }}">{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="pdp__info">
+    <h1 class="pdp__title">{{ product.title }}</h1>
+    <div class="pdp__price">
+      <span class="price{% if on_sale %} price--sale{% endif %}" data-price><span class="price__now">{{ v.price | money }}</span>{% if on_sale %}<s class="price__compare">{{ v.compare_at_price | money }}</s>{% endif %}</span>
+      <span class="badge" data-sale-badge{% unless on_sale %} hidden{% endunless %}>{% if on_sale %}Save {{ v.compare_at_price | minus: v.price | money }}{% endif %}</span>
+    </div>
+    <p class="pdp__tax">{{ 'products.tax_note' | t }}</p>
+    <p class="stock{% unless v.available %} out{% endunless %}" data-stock data-in="{{ 'products.in_stock' | t }}" data-out="{{ 'products.sold_out' | t }}">{% if v.available %}{{ 'products.in_stock' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</p>
+
+    {%- form 'product', product, data-product-form: '' -%}
+      <input type="hidden" name="id" value="{{ v.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <div class="opt" data-option-group><fieldset>
+            <legend>{{ option.name }}<span data-option-selected>{{ option.selected_value }}</span></legend>
+            <div class="opt__vals">
+              {%- for value in option.values -%}
+                <input type="radio" id="o{{ forloop.parentloop.index }}-{{ forloop.index }}" name="option-{{ forloop.parentloop.index }}" value="{{ value | escape }}" data-option-input{% if option.selected_value == value %} checked{% endif %}>
+                <label class="pill" for="o{{ forloop.parentloop.index }}-{{ forloop.index }}">{{ value }}</label>
+              {%- endfor -%}
+            </div>
+          </fieldset></div>
+        {%- endfor -%}
+      {%- endunless -%}
+      <div class="pdp__actions">
+        <div class="qty"><button type="button" data-step="-1" aria-label="Decrease quantity">&minus;</button><input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
+        <button type="submit" class="btn" data-atc{% unless v.available %} disabled{% endunless %}><span data-atc-text>{% if v.available %}{{ 'products.add_to_bag' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span></button>
+      </div>
+      {%- if section.settings.buy_now -%}{{ form | payment_button }}{%- endif -%}
+    {%- endform -%}
+
+    {% render 'offers' %}
+
+    {%- if settings.enable_wishlist -%}
+      <p class="pdp__wish"><button type="button" class="wish-inline" data-wish="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'products.add_to_wishlist' | t }}">{% render 'icon', name: 'heart' %}</button> {{ 'products.add_to_wishlist' | t }}</p>
+    {%- endif -%}
+
+    <form data-pin-form data-ok="Delivery to {pin} will be confirmed at checkout.">
+      <label for="Pin">{{ 'products.pincode_label' | t }}</label>
+      <div class="pin"><input id="Pin" inputmode="numeric" maxlength="6" placeholder="{{ 'products.pincode_placeholder' | t }}"><button type="submit" class="btn btn--ghost btn--sm">{{ 'products.pincode_check' | t }}</button></div>
+      <p class="pin-msg" data-pin-msg role="status"></p>
+    </form>
+
+    <div class="acc">
+      {%- if product.description != blank -%}<details open><summary>{{ 'products.description' | t }}{% render 'icon', name: 'plus' %}</summary><div class="acc__body">{{ product.description }}</div></details>{%- endif -%}
+      {%- if section.settings.care != blank -%}<details><summary>{{ 'products.care' | t }}{% render 'icon', name: 'plus' %}</summary><div class="acc__body">{{ section.settings.care }}</div></details>{%- endif -%}
+      {%- if shop.refund_policy.body != blank -%}<details><summary>{{ 'products.shipping' | t }}{% render 'icon', name: 'plus' %}</summary><div class="acc__body">{{ shop.refund_policy.body }}</div></details>{%- endif -%}
+    </div>
+  </div>
+</div>
+<div class="sticky-atc" data-sticky-atc>
+  <div class="sticky-atc__info"><b>{{ product.title }}</b><span data-sticky-price>{{ v.price | money }}</span></div>
+  <button type="button" class="btn" data-sticky-btn{% unless v.available %} disabled{% endunless %}>{{ 'products.add_to_bag' | t }}</button>
+</div>
+<script type="application/json" data-product-json>{{ product | json }}</script>
+</div>
+{% schema %}
+{ "name": "Product page", "settings": [
+  { "type": "checkbox", "id": "buy_now", "label": "Show Buy it now button", "default": true },
+  { "type": "richtext", "id": "care", "label": "Jewellery care (hidden if empty)" }
+] }
+{% endschema %}

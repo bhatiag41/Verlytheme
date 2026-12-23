@@ -1,0 +1,60 @@
+{%- comment -%}Params: product, rank (optional), show_vendor (optional){%- endcomment -%}
+{%- liquid
+  assign first_image = product.featured_media
+  assign second_image = product.media[1]
+  assign on_sale = false
+  if product.compare_at_price > product.price and product.available
+    assign on_sale = true
+  endif
+  assign swatch_option = nil
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname contains 'colo' or oname contains 'stone' or oname contains 'finish' or oname contains 'plating'
+      assign swatch_option = option
+    endif
+  endfor
+-%}
+<article class="card" data-reveal>
+  <div class="card__media-wrap" style="position:relative">
+    <a href="{{ product.url }}" class="card__media" aria-label="{{ product.title | escape }}">
+      {%- if first_image -%}
+        {{ first_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw', alt: first_image.alt | default: product.title }}
+        {%- if second_image -%}
+          {{ second_image | image_url: width: 800 | image_tag: class: 'card__hover', loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        {% render 'placeholder' %}
+      {%- endif -%}
+    </a>
+    {%- if rank -%}<span class="rank" aria-hidden="true">{{ rank }}</span>{%- endif -%}
+    <div class="card__badges">
+      {%- if on_sale -%}<span class="badge">{{ 'general.sale' | t }}</span>{%- endif -%}
+      {%- unless product.available -%}<span class="badge badge--soft">{{ 'general.sold_out' | t }}</span>{%- endunless -%}
+    </div>
+    {%- if settings.enable_wishlist -%}
+      <button type="button" class="wish" data-wish="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'products.add_to_wishlist' | t }}: {{ product.title | escape }}">{% render 'icon', name: 'heart' %}</button>
+    {%- endif -%}
+    {%- if product.available -%}
+      <div class="card__quick">
+        {%- if product.variants.size == 1 -%}
+          <button type="button" class="btn" data-quick-add="{{ product.selected_or_first_available_variant.id }}">{{ 'products.quick_add' | t }}</button>
+        {%- else -%}
+          <button type="button" class="btn" data-quick-view="{{ product.handle }}">{{ 'products.choose_options' | t }}</button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="card__info">
+    {%- if show_vendor and product.vendor != blank -%}<span class="card__vendor">{{ product.vendor }}</span>{%- endif -%}
+    <h3 class="card__title" style="font-family:var(--f-body);color:var(--c-text);margin:0"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {% render 'price', product: product %}
+    {%- if swatch_option and swatch_option.values.size > 1 -%}
+      <div class="swatches" aria-label="{{ swatch_option.name | escape }}: {{ swatch_option.values | map: 'name' | join: ', ' | escape }}">
+        {%- for value in swatch_option.values limit: 4 -%}
+          <span class="swatch" title="{{ value.name | escape }}" style="{% if value.swatch.color %}--sw:{{ value.swatch.color }}{% else %}--sw:var(--c-line){% endif %}"></span>
+        {%- endfor -%}
+        {%- if swatch_option.values.size > 4 -%}<small>+{{ swatch_option.values.size | minus: 4 }}</small>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

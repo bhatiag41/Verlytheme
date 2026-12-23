@@ -1,0 +1,39 @@
+{%- liquid
+  assign t1 = settings.free_shipping_threshold | times: 100
+  assign t2 = settings.gift_one_threshold | times: 100
+  assign t3 = settings.gift_two_threshold | times: 100
+  assign total = cart.total_price
+  assign next = 0
+  if total < t1
+    assign next = t1
+    assign reward = 'free shipping'
+    assign fill = total | times: 3333 | divided_by: t1
+  elsif total < t2
+    assign next = t2
+    assign reward = '1 free gift'
+    assign span = t2 | minus: t1
+    assign fill = total | minus: t1 | times: 3333 | divided_by: span | plus: 3333
+  elsif total < t3
+    assign next = t3
+    assign reward = '2 free gifts'
+    assign span = t3 | minus: t2
+    assign fill = total | minus: t2 | times: 3334 | divided_by: span | plus: 6666
+  else
+    assign fill = 10000
+  endif
+-%}
+<div class="ship-bar miles">
+  <p class="miles__msg" role="status">
+    {%- if next > 0 -%}
+      Add <b>{{ next | minus: total | money_without_trailing_zeros }}</b> more to get {{ reward }}
+    {%- else -%}
+      You’ve unlocked free shipping and 2 free gifts
+    {%- endif -%}
+  </p>
+  <div class="ship-bar__track" aria-hidden="true"><span class="ship-bar__fill" style="width:{{ fill | divided_by: 100.0 }}%"></span></div>
+  <ol class="miles__steps">
+    <li{% if total >= t1 %} class="is-done"{% endif %}><span>{% render 'icon', name: 'truck' %}</span><b>{{ t1 | money_without_trailing_zeros }}</b>Free shipping</li>
+    <li{% if total >= t2 %} class="is-done"{% endif %}><span>{% render 'icon', name: 'gift' %}</span><b>{{ t2 | money_without_trailing_zeros }}</b>1 free gift</li>
+    <li{% if total >= t3 %} class="is-done"{% endif %}><span>{% render 'icon', name: 'gift' %}</span><b>{{ t3 | money_without_trailing_zeros }}</b>2 free gifts</li>
+  </ol>
+</div>

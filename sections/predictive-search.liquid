@@ -1,0 +1,32 @@
+<div data-predictive>
+{%- if predictive_search.performed -%}
+  {%- assign products = predictive_search.resources.products -%}
+  {%- assign collections = predictive_search.resources.collections -%}
+  {%- assign queries = predictive_search.resources.queries -%}
+  {%- if products.size == 0 and collections.size == 0 and queries.size == 0 -%}
+    <p class="muted">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+  {%- else -%}
+    <div class="psearch__grid">
+      <div>
+        {%- if queries.size > 0 -%}<h4>{{ 'search.popular' | t }}</h4><ul>{%- for q in queries -%}<li><a href="{{ q.url }}">{{ q.styled_text }}</a></li>{%- endfor -%}</ul>{%- endif -%}
+        {%- if collections.size > 0 -%}<h4 style="margin-top:20px">{{ 'search.collections' | t }}</h4><ul>{%- for c in collections -%}<li><a href="{{ c.url }}">{{ c.title }}</a></li>{%- endfor -%}</ul>{%- endif -%}
+      </div>
+      <div>
+        {%- if products.size > 0 -%}
+          <h4>{{ 'search.products' | t }}</h4>
+          <div class="psearch__prods">
+            {%- for p in products -%}
+              <a class="pitem" href="{{ p.url }}">
+                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', width: 300, alt: p.featured_image.alt | default: p.title }}{%- endif -%}
+                <span>{{ p.title }}</span>
+                <span class="price"><span class="price__now">{{ p.price | money }}</span>{% if p.compare_at_price > p.price %}<s class="price__compare">{{ p.compare_at_price | money }}</s>{% endif %}</span>
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <p style="margin-top:20px"><a class="link-arrow" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options[prefix]=last">{{ 'search.view_all_results' | t }}</a></p>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+</div>

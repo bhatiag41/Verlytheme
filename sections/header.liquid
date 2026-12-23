@@ -1,0 +1,107 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign logo = settings.logo
+-%}
+<header class="header" data-header data-section-id="{{ section.id }}">
+  <div class="container header__inner">
+    <button type="button" class="icon-btn header__burger" data-open="MobileMenu" aria-label="{{ 'general.menu' | t }}" aria-controls="MobileMenu">{% render 'icon', name: 'menu' %}</button>
+
+    <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
+      {%- if logo != blank -%}
+        {{ logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'eager', fetchpriority: 'high', widths: '160, 240, 320, 400', sizes: '120px' }}
+      {%- else -%}
+        <img src="{{ 'verly-logo.png' | asset_url }}" alt="{{ shop.name }}" width="434" height="115" fetchpriority="high">
+      {%- endif -%}
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {%- if menu != blank and menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          {%- assign has_grand = false -%}
+          {%- for child in link.links -%}{%- if child.links.size > 0 -%}{%- assign has_grand = true -%}{%- endif -%}{%- endfor -%}
+          <div class="nav__item">
+            <a href="{{ link.url }}" class="nav__link"{% if link.current %} aria-current="page"{% endif %}{% if link.links.size > 0 %} aria-haspopup="true"{% endif %}>{{ link.title }}{% if link.links.size > 0 %}{% render 'icon', name: 'chevron' %}{% endif %}</a>
+            {%- if link.links.size > 0 -%}
+              <div class="dropdown{% if has_grand %} dropdown--mega{% endif %}">
+                {%- for child in link.links -%}
+                  {%- if has_grand -%}
+                    <div><a class="dropdown__title" href="{{ child.url }}">{{ child.title }}</a>
+                    {%- for g in child.links -%}<a href="{{ g.url }}">{{ g.title }}</a>{%- endfor -%}</div>
+                  {%- else -%}
+                    <a href="{{ child.url }}">{{ child.title }}</a>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="nav__item"><a href="{{ routes.all_products_collection_url }}" class="nav__link">Shop {% render 'icon', name: 'chevron' %}</a>
+          <div class="dropdown">
+            {%- for c in collections limit: 8 -%}{%- if c.products_count > 0 -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endif -%}{%- endfor -%}
+            <a href="{{ routes.all_products_collection_url }}">{{ 'general.shop_all' | t }}</a>
+          </div>
+        </div>
+        <div class="nav__item"><a href="{{ routes.collections_url }}/new-arrivals" class="nav__link">New Arrivals</a></div>
+        <div class="nav__item"><a href="{{ routes.collections_url }}/bestsellers" class="nav__link">Bestsellers</a></div>
+        <div class="nav__item"><a href="{{ routes.collections_url }}" class="nav__link">Collections</a></div>
+        <div class="nav__item"><a href="{{ routes.root_url }}pages/about-us" class="nav__link">About Us</a></div>
+      {%- endif -%}
+    </nav>
+
+    <div class="header__actions">
+      <button type="button" class="icon-btn" data-open="SearchModal" aria-label="{{ 'general.search' | t }}" aria-controls="SearchModal">{% render 'icon', name: 'search' %}</button>
+      {%- if settings.enable_wishlist and section.settings.wishlist_url != blank -%}
+        <a href="{{ section.settings.wishlist_url }}" class="icon-btn" aria-label="{{ 'general.wishlist' | t }}">{% render 'icon', name: 'heart' %}<span class="count" data-wish-count data-zero="true">0</span></a>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-btn" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'user' %}</a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="icon-btn" data-open="CartDrawer" aria-label="{{ 'general.bag' | t }}" aria-controls="CartDrawer">{% render 'icon', name: 'bag' %}<span class="count" data-cart-count data-zero="{% if cart.item_count == 0 %}true{% else %}false{% endif %}">{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer drawer--left" id="MobileMenu" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}" aria-hidden="true">
+  <div class="drawer__head">
+    <span class="visually-hidden">{{ 'general.menu' | t }}</span>
+    <img src="{{ 'verly-logo.png' | asset_url }}" alt="{{ shop.name }}" width="434" height="115" style="height:28px;width:auto" loading="lazy">
+    <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <div class="drawer__body mobile-nav">
+    {%- if menu != blank and menu.links.size > 0 -%}
+      {%- for link in menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <details><summary>{{ link.title }}{% render 'icon', name: 'chevron' %}</summary>
+            <a href="{{ link.url }}">{{ 'general.view_all' | t }} {{ link.title }}</a>
+            {%- for child in link.links -%}
+              <a href="{{ child.url }}">{{ child.title }}</a>
+              {%- for g in child.links -%}<a href="{{ g.url }}" style="padding-left:34px;opacity:.85">{{ g.title }}</a>{%- endfor -%}
+            {%- endfor -%}
+          </details>
+        {%- else -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">Shop</a>
+      <a href="{{ routes.collections_url }}/new-arrivals">New Arrivals</a>
+      <a href="{{ routes.collections_url }}/bestsellers">Bestsellers</a>
+      <a href="{{ routes.collections_url }}">Collections</a>
+      <a href="{{ routes.root_url }}pages/about-us">About Us</a>
+    {%- endif -%}
+    <div class="mobile-nav__meta">
+      {%- if shop.customer_accounts_enabled -%}
+        {%- if customer -%}<a href="{{ routes.account_url }}" style="font-family:var(--f-body);font-size:.95rem;border:0;padding:0;color:var(--c-text)">{{ 'general.account' | t }}</a>
+        {%- else -%}<a href="{{ routes.account_login_url }}" style="font-family:var(--f-body);font-size:.95rem;border:0;padding:0;color:var(--c-text)">{{ 'customer.login' | t }}</a>{%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "url", "id": "wishlist_url", "label": "Wishlist page link (create a page with the 'wishlist' template)" }
+  ]
+}
+{% endschema %}

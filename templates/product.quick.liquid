@@ -1,0 +1,17 @@
+{% layout none %}
+<div class="qv">
+  <div>{% if product.featured_image %}{{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: product.featured_image.alt | default: product.title }}{% else %}{% render 'placeholder' %}{% endif %}</div>
+  <div>
+    <h3 style="margin-top:6px">{{ product.title }}</h3>
+    <p class="pdp__price" data-qv-price></p>
+    <label for="qv-variant">{{ product.options | join: ' / ' }}</label>
+    <select id="qv-variant" data-qv-variant style="margin-bottom:18px">
+      {%- for v in product.variants -%}
+        {%- capture phtml -%}<span class="price{% if v.compare_at_price > v.price %} price--sale{% endif %}"><span class="price__now">{{ v.price | money }}</span>{% if v.compare_at_price > v.price %}<s class="price__compare">{{ v.compare_at_price | money }}</s>{% endif %}</span>{%- endcapture -%}
+        <option value="{{ v.id }}" data-available="{{ v.available }}" data-price-html="{{ phtml | strip_newlines | escape }}"{% if v == product.selected_or_first_available_variant %} selected{% endif %}>{{ v.title }}{% unless v.available %} — {{ 'products.sold_out' | t }}{% endunless %}</option>
+      {%- endfor -%}
+    </select>
+    <button type="button" class="btn btn--full" data-qv-add>{{ 'products.add_to_bag' | t }}</button>
+    <p style="margin-top:16px;text-align:center"><a class="link-arrow" href="{{ product.url }}">{{ 'products.view_details' | t }}</a></p>
+  </div>
+</div>

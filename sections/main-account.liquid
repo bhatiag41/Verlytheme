@@ -1,0 +1,25 @@
+<section class="container" style="padding-bottom:90px">
+  <div class="page-title">{% render 'floral-sep' %}<h1>{{ 'customer.my_account' | t }}</h1><p><a class="link-arrow" href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a></p></div>
+  <div class="cartpg" style="padding-top:0">
+    <div>
+      <h3>{{ 'customer.order_history' | t }}</h3>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <div style="overflow-x:auto"><table class="table">
+            <thead><tr><th>{{ 'customer.order' | t }}</th><th>{{ 'customer.date' | t }}</th><th>{{ 'customer.payment_status' | t }}</th><th>{{ 'customer.fulfillment_status' | t }}</th><th>{{ 'customer.total' | t }}</th></tr></thead>
+            <tbody>{%- for order in customer.orders -%}
+              <tr><td><a href="{{ order.customer_url }}" class="link-arrow">{{ order.name }}</a></td><td>{{ order.created_at | time_tag: format: 'date' }}</td><td>{{ order.financial_status_label }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money }}</td></tr>
+            {%- endfor -%}</tbody></table></div>
+          {% render 'pagination', paginate: paginate %}
+        {%- else -%}<p class="muted">{{ 'customer.no_orders' | t }}</p>{%- endif -%}
+      {%- endpaginate -%}
+    </div>
+    <div class="cartpg__summary">
+      <h3>{{ 'customer.account_details' | t }}</h3>
+      <p>{{ customer.name }}<br>{{ customer.email }}</p>
+      {%- if customer.default_address -%}<p class="muted">{{ customer.default_address | format_address }}</p>{%- endif -%}
+      <a class="btn btn--ghost btn--full" href="{{ routes.account_addresses_url }}">{{ 'customer.view_addresses' | t }} ({{ customer.addresses_count }})</a>
+    </div>
+  </div>
+</section>
+{% schema %}{ "name": "Account" }{% endschema %}

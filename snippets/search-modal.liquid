@@ -1,0 +1,18 @@
+<div class="search-modal" id="SearchModal" role="dialog" aria-modal="true" aria-label="{{ 'general.search' | t }}" aria-hidden="true">
+  <div class="container search-modal__inner">
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      {% render 'icon', name: 'search' %}
+      <label for="SearchInput" class="visually-hidden">{{ 'general.search' | t }}</label>
+      <input type="search" id="SearchInput" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off" data-search-input data-autofocus>
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </form>
+    <div class="psearch" data-search-results aria-live="polite"></div>
+  </div>
+</div>
+<div class="modal" id="QuickView" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_add' | t }}" aria-hidden="true">
+  <div class="modal__box">
+    <button type="button" class="icon-btn modal__close" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    <div data-qv-body></div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<section class="container">
+  <div class="page-title"><h1>{{ 'cart.title' | t }}</h1></div>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cartpg" data-cart-page>
+      <div>{% render 'ship-bar' %}{% render 'cart-lines' %}</div>
+      <div class="cartpg__summary">
+        {%- if settings.cart_note -%}
+          <label for="CartNote">{{ 'cart.gift_note' | t }}</label>
+          <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+          <div style="height:18px"></div>
+        {%- endif -%}
+        <div class="subtotal-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        <p class="muted" style="font-size:.78rem">{{ 'cart.taxes_shipping' | t }}{% if settings.show_cod %} · {{ settings.cod_message }}{% endif %}</p>
+        <button type="submit" name="checkout" class="btn btn--full">{{ 'cart.checkout' | t }}</button>
+        <p style="text-align:center;margin-top:14px"><a class="link-arrow" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+      </div>
+    </form>
+  {%- else -%}
+    <div class="empty"><h3>{{ 'cart.empty' | t }}</h3><p class="muted">{{ 'cart.empty_text' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+  {%- endif -%}
+</section>
+{% schema %}{ "name": "Cart page" }{% endschema %}

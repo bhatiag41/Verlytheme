@@ -1,0 +1,7 @@
+<section class="container empty" style="padding-block:100px">
+  <div style="width:140px;margin:0 auto" class="botanical">{% render 'botanical' %}</div>
+  <h1>404</h1><h2>{{ 'general.page_not_found' | t }}</h2>
+  <p class="muted" style="max-width:44ch;margin:0 auto 24px">{{ 'general.page_not_found_text' | t }}</p>
+  <a class="btn" href="{{ routes.root_url }}">{{ 'general.back_home' | t }}</a>
+</section>
+{% schema %}{ "name": "404" }{% endschema %}

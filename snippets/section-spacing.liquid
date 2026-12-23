@@ -1,0 +1,2 @@
+{%- comment -%}Inline CSS custom props for padding controls. Params: section{%- endcomment -%}
+--pt:{{ section.settings.padding_top | default: 56 | times: 0.6 | round }}px;--pb:{{ section.settings.padding_bottom | default: 56 | times: 0.6 | round }}px;--pt-d:{{ section.settings.padding_top | default: 96 }}px;--pb-d:{{ section.settings.padding_bottom | default: 96 }}px;

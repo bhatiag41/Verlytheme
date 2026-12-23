@@ -1,0 +1,8 @@
+<section class="container" style="padding-bottom:90px">
+  <div class="page-title">{% render 'floral-sep' %}<h1>{{ page.title }}</h1><p class="muted">Saved on this device.</p></div>
+  <div>
+    <div class="grid grid--4" data-wishlist-page></div>
+    <div class="empty" data-empty hidden><h3>Nothing saved yet</h3><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.shop_all' | t }}</a></div>
+  </div>
+</section>
+{% schema %}{ "name": "Wishlist" }{% endschema %}

@@ -1,0 +1,20 @@
+<section class="container" style="padding-bottom:90px">
+  <div class="page-title"><h1 style="font-size:2.6rem">{{ 'customer.order' | t }} {{ order.name }}</h1><p class="muted">{{ order.created_at | time_tag: format: 'date' }}</p>
+    <p><a class="link-arrow" href="{{ routes.account_url }}">&larr; {{ 'customer.my_account' | t }}</a></p></div>
+  <div style="overflow-x:auto"><table class="table">
+    <thead><tr><th>{{ 'customer.product' | t }}</th><th>{{ 'customer.quantity' | t }}</th><th>{{ 'customer.total' | t }}</th></tr></thead>
+    <tbody>{%- for line in order.line_items -%}
+      <tr><td>{{ line.title }}{% if line.fulfillment %}<br><span class="muted">{{ line.fulfillment.tracking_company }} {{ line.fulfillment.tracking_number }}</span>{% endif %}</td><td>{{ line.quantity }}</td><td>{{ line.final_line_price | money }}</td></tr>
+    {%- endfor -%}</tbody>
+    <tfoot>
+      <tr><td colspan="2">{{ 'customer.subtotal' | t }}</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+      {%- for s in order.shipping_methods -%}<tr><td colspan="2">{{ 'customer.shipping' | t }} ({{ s.title }})</td><td>{{ s.price | money }}</td></tr>{%- endfor -%}
+      {%- for t in order.tax_lines -%}<tr><td colspan="2">{{ t.title }}</td><td>{{ t.price | money }}</td></tr>{%- endfor -%}
+      <tr><td colspan="2"><strong>{{ 'customer.total' | t }}</strong></td><td><strong>{{ order.total_price | money_with_currency }}</strong></td></tr>
+    </tfoot></table></div>
+  <div class="cartpg" style="grid-template-columns:1fr 1fr;padding-bottom:0">
+    <div class="addr"><h4>{{ 'customer.billing_address' | t }}</h4>{{ order.billing_address | format_address }}</div>
+    <div class="addr"><h4>{{ 'customer.shipping_address' | t }}</h4>{{ order.shipping_address | format_address }}</div>
+  </div>
+</section>
+{% schema %}{ "name": "Order" }{% endschema %}

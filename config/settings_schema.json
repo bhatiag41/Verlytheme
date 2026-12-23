@@ -1,0 +1,87 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "VERLY",
+    "theme_version": "1.0.0",
+    "theme_author": "VERLY",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand colours",
+    "settings": [
+      { "type": "color", "id": "color_sakura", "label": "Sakura Pink (accent)", "default": "#E9A9B8" },
+      { "type": "color", "id": "color_beni", "label": "Deep Beni (brand, headings, CTAs)", "default": "#861421" },
+      { "type": "color", "id": "color_bg", "label": "Warm White (background)", "default": "#FBF8F4" },
+      { "type": "color", "id": "color_blush", "label": "Blush Mist (secondary background)", "default": "#F6E3E6" },
+      { "type": "color", "id": "color_text", "label": "Sumi (body text)", "default": "#302629" },
+      { "type": "color", "id": "color_gold", "label": "Muted Champagne (accent)", "default": "#B69A72" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select", "id": "heading_font", "label": "Heading font",
+        "options": [
+          { "value": "Cormorant Garamond", "label": "Cormorant Garamond" },
+          { "value": "DM Serif Display", "label": "DM Serif Display" }
+        ],
+        "default": "Cormorant Garamond"
+      },
+      {
+        "type": "select", "id": "body_font", "label": "Body & UI font",
+        "options": [
+          { "value": "DM Sans", "label": "DM Sans" },
+          { "value": "Manrope", "label": "Manrope" },
+          { "value": "Inter", "label": "Inter" }
+        ],
+        "default": "DM Sans"
+      }
+    ]
+  },
+  {
+    "name": "Logo & favicon",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo (leave empty to use the bundled VERLY logo)" },
+      { "type": "range", "id": "logo_height", "label": "Logo height (desktop)", "min": 40, "max": 110, "step": 2, "unit": "px", "default": 68 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Layout & style",
+    "settings": [
+      { "type": "select", "id": "radius", "label": "Image corner style", "options": [
+        { "value": "0px", "label": "Square" },
+        { "value": "6px", "label": "Soft" },
+        { "value": "14px", "label": "Rounded" },
+        { "value": "arch", "label": "Arch (organic)" }
+      ], "default": "6px" },
+      { "type": "checkbox", "id": "enable_reveal", "label": "Scroll reveal animations", "default": true },
+      { "type": "range", "id": "page_width", "label": "Max page width", "min": 1200, "max": 1800, "step": 20, "unit": "px", "default": 1440 }
+    ]
+  },
+  {
+    "name": "Cart & shipping",
+    "settings": [
+      { "type": "paragraph", "content": "Enter the threshold in whole rupees (store currency). Set 0 to hide the progress bar." },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping from (₹)", "default": 499 },
+      { "type": "number", "id": "gift_one_threshold", "label": "1 free gift from (₹)", "default": 699 },
+      { "type": "number", "id": "gift_two_threshold", "label": "2 free gifts from (₹)", "default": 1299 },
+      { "type": "checkbox", "id": "show_cod", "label": "Show Cash on Delivery message (enable COD in Shopify Payments settings first)", "default": false },
+      { "type": "text", "id": "cod_message", "label": "COD message", "default": "Cash on Delivery available on eligible orders" },
+      { "type": "checkbox", "id": "enable_wishlist", "label": "Enable wishlist (saved on the shopper's device)", "default": true },
+      { "type": "checkbox", "id": "cart_note", "label": "Show gift note field in cart", "default": true }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_pinterest", "label": "Pinterest" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube" },
+      { "type": "url", "id": "social_whatsapp", "label": "WhatsApp (https://wa.me/...)" }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+<ul class="offers">
+  <li>{% render 'icon', name: 'truck' %}<span>Free shipping on orders of {{ settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros }} or more</span></li>
+  <li>{% render 'icon', name: 'gift' %}<span>1 free gift on orders of {{ settings.gift_one_threshold | times: 100 | money_without_trailing_zeros }} or more</span></li>
+  <li>{% render 'icon', name: 'gift' %}<span>2 free gifts on orders of {{ settings.gift_two_threshold | times: 100 | money_without_trailing_zeros }} or more</span></li>
+</ul>

@@ -1,0 +1,12 @@
+<section class="section" style="--pt:40px;--pb:70px">
+  <div class="container">
+    <div class="section-head center"><h1>{{ page_title }}</h1></div>
+    <div class="list-cols">
+      {%- for c in collections -%}
+        <a class="cat" href="{{ c.url }}"><div class="cat__media">{% if c.featured_image %}{{ c.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: c.title }}{% else %}{% render 'placeholder' %}{% endif %}</div>
+        <div class="cat__body"><h3 class="cat__title">{{ c.title }}</h3></div></a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}{ "name": "Collections list" }{% endschema %}
