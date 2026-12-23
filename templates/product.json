@@ -1,16 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {}
+      "settings": {
+        "buy_now": false,
+        "care": ""
+      }
     },
     "recs": {
       "type": "product-recommendations",
-      "settings": {}
+      "settings": {
+        "intent": "related",
+        "heading": "You may also love",
+        "limit": 4,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     },
     "recent": {
       "type": "recently-viewed",
-      "settings": {}
+      "settings": {
+        "heading": "Recently viewed",
+        "limit": 4,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
