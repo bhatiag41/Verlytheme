@@ -27,7 +27,7 @@
                 <div class="upsell__item">
                   <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
                   <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{{ p.price | money }}</div>
-                  {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>{%- endif -%}
+                  <button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
                 </div>
               {%- endunless -%}
             {%- endif -%}
@@ -69,7 +69,7 @@
                 <div class="upsell__item">
                   <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
                   <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{% render 'price', product: p, show_from: false %}</div>
-                  {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>{%- endif -%}
+                  <button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
                 </div>
               {%- endif -%}
             {%- endfor -%}
@@ -89,7 +89,7 @@
                 <div class="upsell__item">
                   <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
                   <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{% render 'price', product: p, show_from: false %}</div>
-                  {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>{%- endif -%}
+                  <button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
                 </div>
               {%- endif -%}
             {%- endfor -%}

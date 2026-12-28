@@ -37,7 +37,7 @@
                   <a href="{{ p.url }}">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', width: 78, height: 78, alt: '' }}{%- endif -%}</a>
                   <div><h4><a href="{{ p.url }}">{{ p.title }}</a></h4>{% render 'rating', product: p %} {% render 'price', product: p, show_from: false %}</div>
                   {%- if p.available -%}
-                    {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-quick-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>{%- endif -%}
+                    <button type="button" class="btn btn--ghost btn--sm" data-quick-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
                   {%- else -%}<span class="muted" style="font-size:.75rem">{{ 'general.sold_out' | t }}</span>{%- endif -%}
                 </div>
               {%- endif -%}
