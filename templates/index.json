@@ -127,7 +127,7 @@
         "c5"
       ],
       "settings": {
-        "eyebrow": "Shop by category",
+        "eyebrow": "",
         "heading": "Find your sparkle",
         "padding_top": 32,
         "padding_bottom": 32
@@ -152,13 +152,6 @@
           "type": "item",
           "settings": {
             "title": "Office",
-            "link": ""
-          }
-        },
-        "b1": {
-          "type": "item",
-          "settings": {
-            "title": "Traditional",
             "link": ""
           }
         },
@@ -200,7 +193,6 @@
       },
       "block_order": [
         "b0",
-        "b1",
         "b2",
         "b3",
         "b4",
