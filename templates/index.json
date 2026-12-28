@@ -64,7 +64,7 @@
         "button2_link": "",
         "align": "left",
         "overlay": 25,
-        "height": 86,
+        "height": 100,
         "show_botanical": false
       }
     },
@@ -108,23 +108,13 @@
             "description": "",
             "link": ""
           }
-        },
-        "c5": {
-          "type": "category",
-          "settings": {
-            "collection": "",
-            "title": "Jewellery Sets",
-            "description": "",
-            "link": ""
-          }
         }
       },
       "block_order": [
         "c1",
         "c2",
         "c3",
-        "c4",
-        "c5"
+        "c4"
       ],
       "settings": {
         "eyebrow": "",
