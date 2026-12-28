@@ -1,0 +1,22 @@
+{%- comment -%}Label comes from the product tags "gold" / "silver", or a Gold/Silver variant.{%- endcomment -%}
+{%- liquid
+  assign tags = product.tags | join: '|' | downcase | prepend: '|' | append: '|'
+  assign gold = false
+  assign silver = false
+  if tags contains '|gold|'
+    assign gold = true
+  endif
+  if tags contains '|silver|'
+    assign silver = true
+  endif
+  assign chosen = product.selected_or_first_available_variant.title | downcase
+  if chosen contains 'gold'
+    assign gold = true
+    assign silver = false
+  elsif chosen contains 'silver'
+    assign silver = true
+    assign gold = false
+  endif
+-%}
+<li data-material="gold"{% unless gold %} hidden{% endunless %}>{% render 'icon', name: 'gem' %}18K gold plated</li>
+<li data-material="silver"{% unless silver %} hidden{% endunless %}>{% render 'icon', name: 'gem' %}316L stainless steel</li>

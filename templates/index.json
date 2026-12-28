@@ -1,0 +1,656 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "slide_9G7ixz": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/6248724_Woman_Caucasian_1280x720.mp4",
+            "eyebrow": "The luxe edit",
+            "heading": "Exclusive drops",
+            "button_label": "Shop now",
+            "button_link": ""
+          }
+        },
+        "slide_nFWJKe": {
+          "type": "slide",
+          "settings": {
+            "video": "shopify://files/videos/11353208-hd_1920_1080_25fps.mp4",
+            "eyebrow": "Designed for the refined",
+            "heading": "Dream collection",
+            "button_label": "Shop collection",
+            "button_link": ""
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.32.17_PM.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.32.17_PM_30a318b9-531f-42cf-8d12-8b999c742d07.jpg",
+            "eyebrow": "Jewels that speak minimal",
+            "heading": "Curated for you",
+            "button_label": "Explore now",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_9G7ixz",
+        "slide_nFWJKe",
+        "slide_3"
+      ],
+      "settings": {
+        "duration": 5,
+        "eyebrow": "VERLYjEWELS",
+        "heading": "Made to make every moment sparkle.",
+        "text": "",
+        "button_label": "Shop now",
+        "button_link": "",
+        "button2_label": "",
+        "button2_link": "",
+        "align": "left",
+        "overlay": 25,
+        "height": 86,
+        "show_botanical": false,
+        "layout": "split",
+        "badge": "new drop ♡"
+      }
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "title": "Earrings",
+            "description": "",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Golden_Butterfly_Pendant_on_Cream_Backdrop.png",
+            "title": "Necklaces",
+            "description": "",
+            "link": ""
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Delicate_Golden_Butterfly_Ring.png",
+            "title": "Rings",
+            "description": "",
+            "link": ""
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "title": "Bracelets",
+            "description": "",
+            "link": ""
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "title": "Jewellery Sets",
+            "description": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "eyebrow": "Shop by category",
+        "heading": "Find your sparkle",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "new_arrivals": {
+      "type": "new-arrivals",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Just landed",
+        "collection": "new-arrivals",
+        "limit": 8,
+        "button_label": "View all",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "moods": {
+      "type": "mood-rail",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "title": "Office",
+            "link": ""
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Traditional",
+            "link": ""
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Everyday",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "Party",
+            "link": ""
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "title": "Vacation",
+            "link": ""
+          }
+        },
+        "b5": {
+          "type": "item",
+          "settings": {
+            "title": "Soft girl",
+            "link": ""
+          }
+        },
+        "b6": {
+          "type": "item",
+          "settings": {
+            "title": "Statement",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {
+        "heading": "Shop the mood",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "trending": {
+      "type": "trending-tabs",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "title": "Bracelets",
+            "collection": ""
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Necklaces",
+            "collection": ""
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Earrings",
+            "collection": ""
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "Rings",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Trending this week",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "spotlight": {
+      "type": "featured-product",
+      "settings": {
+        "heading": "In the spotlight",
+        "product": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "necklaces": {
+      "type": "collection-row",
+      "settings": {
+        "heading": "Statement necklaces",
+        "collection": "",
+        "limit": 6,
+        "swipe": false,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "gram": {
+      "type": "shop-gram",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "product": ""
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "product": ""
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "product": ""
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Shop by gram",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "hot": {
+      "type": "collection-row",
+      "settings": {
+        "heading": "What’s hot right now",
+        "collection": "",
+        "limit": 6,
+        "swipe": true,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "photos": {
+      "type": "customer-photos",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {}
+        },
+        "b1": {
+          "type": "item",
+          "settings": {}
+        },
+        "b2": {
+          "type": "item",
+          "settings": {}
+        },
+        "b3": {
+          "type": "item",
+          "settings": {}
+        },
+        "b4": {
+          "type": "item",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Thanks for trusting Verly",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "rings": {
+      "type": "collection-row",
+      "settings": {
+        "heading": "Give your fingers the spotlight",
+        "collection": "",
+        "limit": 6,
+        "swipe": false,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "bestsellers": {
+      "type": "bestsellers",
+      "settings": {
+        "eyebrow": "Most loved",
+        "heading": "The ones everyone is wearing",
+        "text": "Our most-loved pieces, picked by you. Sparkle that goes with everything.",
+        "collection": "bestsellers",
+        "limit": 4,
+        "button_label": "Shop all bestsellers",
+        "background": "blush",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "review_BpNwci": {
+          "type": "review",
+          "settings": {
+            "quote": "This is example text showing how a customer review will appear. It could mention the finish, comfort, packaging or delivery, and runs a few lines so you can check the spacing.",
+            "product": "",
+            "author": "Vernon Bear",
+            "source": "Instagram",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_BpNwci"
+      ],
+      "settings": {
+        "eyebrow": "Kind words",
+        "heading": "Loved by you",
+        "background": "blush",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "campaign": {
+      "type": "campaign-banner",
+      "settings": {
+        "eyebrow": "The edit",
+        "heading": "Little details. Big main character energy.",
+        "text": "Stack it, mix it, make it yours.",
+        "button_label": "Shop the edit",
+        "button_link": "",
+        "align": "left",
+        "overlay": 30
+      }
+    },
+    "look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "l1": {
+          "type": "look",
+          "settings": {
+            "title": "Weekend brunch",
+            "text": "",
+            "product_1": "",
+            "x_1": 35,
+            "y_1": 37,
+            "product_2": "",
+            "x_2": 50,
+            "y_2": 49,
+            "product_3": "",
+            "x_3": 65,
+            "y_3": 61,
+            "product_4": "",
+            "x_4": 80,
+            "y_4": 73
+          }
+        }
+      },
+      "block_order": [
+        "l1"
+      ],
+      "settings": {
+        "eyebrow": "Shop the look",
+        "heading": "Styled by VERLY",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "story": {
+      "type": "brand-story",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Craftsmanship",
+            "text": "Describe what makes your pieces special."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Inspiration",
+            "text": "Tell customers what inspires your designs."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2"
+      ],
+      "settings": {
+        "tag": "",
+        "eyebrow": "Our story",
+        "heading": "Jewellery for the way you really live",
+        "text": "<p>VERLY is a contemporary jewellery label made for everyday sparkle. Replace this text with your own brand story — your inspiration, your craft and the people behind the label.</p>",
+        "button_label": "Read our story",
+        "button_link": "",
+        "flip": false,
+        "background": "plain",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "banners": {
+      "type": "category-banners",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "title": "Rings",
+            "link": ""
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Earrings",
+            "link": ""
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Bracelets",
+            "link": ""
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "Necklaces",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "gallery": {
+      "type": "instagram-gallery",
+      "blocks": {
+        "i1": {
+          "type": "image",
+          "settings": {
+            "link": ""
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {
+            "link": ""
+          }
+        },
+        "i3": {
+          "type": "image",
+          "settings": {
+            "link": ""
+          }
+        },
+        "i4": {
+          "type": "image",
+          "settings": {
+            "link": ""
+          }
+        },
+        "i5": {
+          "type": "image",
+          "settings": {
+            "link": ""
+          }
+        },
+        "i6": {
+          "type": "image",
+          "settings": {
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6"
+      ],
+      "settings": {
+        "eyebrow": "@verly",
+        "heading": "Your world, your sparkle.",
+        "handle": "Follow us on Instagram",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "service": {
+      "type": "service-row",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "title": "Your data is safe",
+            "text": "Add your privacy promise."
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Returns",
+            "text": "Add your return and replacement policy."
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Shipping",
+            "text": "Add your delivery timeline."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "heading": "",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Good things sparkle. Your inbox should too.",
+        "text": "Be first to know about new drops, gifting ideas and offers.",
+        "background": "blush",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "new_arrivals",
+    "moods",
+    "trending",
+    "spotlight",
+    "necklaces",
+    "gram",
+    "hot",
+    "photos",
+    "rings",
+    "bestsellers",
+    "reviews",
+    "campaign",
+    "look",
+    "story",
+    "banners",
+    "gallery",
+    "service",
+    "newsletter"
+  ]
+}

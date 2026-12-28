@@ -1,0 +1,22 @@
+{%- comment -%}Params: address (or new), uid{%- endcomment -%}
+{%- form 'customer_address', address -%}
+  {% render 'form-errors', form: form %}
+  <div class="field"><label for="a-fn-{{ uid }}">{{ 'customer.first_name' | t }}</label><input id="a-fn-{{ uid }}" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+  <div class="field"><label for="a-ln-{{ uid }}">{{ 'customer.last_name' | t }}</label><input id="a-ln-{{ uid }}" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+  <div class="field"><label for="a-a1-{{ uid }}">{{ 'customer.address1' | t }}</label><input id="a-a1-{{ uid }}" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+  <div class="field"><label for="a-a2-{{ uid }}">{{ 'customer.address2' | t }}</label><input id="a-a2-{{ uid }}" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+  <div class="field"><label for="a-ci-{{ uid }}">{{ 'customer.city' | t }}</label><input id="a-ci-{{ uid }}" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+  <div class="field"><label for="a-co-{{ uid }}">{{ 'customer.country' | t }}</label><select id="a-co-{{ uid }}" name="address[country]" data-default="{{ form.country | default: 'India' }}" autocomplete="country">{{ all_country_option_tags }}</select></div>
+  <div class="field" id="a-pc-{{ uid }}"><label for="a-pr-{{ uid }}">{{ 'customer.province' | t }}</label><select id="a-pr-{{ uid }}" name="address[province]" data-default="{{ form.province }}" autocomplete="address-level1"></select></div>
+  <div class="field"><label for="a-zi-{{ uid }}">{{ 'customer.zip' | t }}</label><input id="a-zi-{{ uid }}" name="address[zip]" value="{{ form.zip }}" inputmode="numeric" autocomplete="postal-code"></div>
+  <div class="field"><label for="a-ph-{{ uid }}">{{ 'customer.phone' | t }}</label><input id="a-ph-{{ uid }}" type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+  <div class="field"><label class="fcheck">{{ form.set_as_default_checkbox }} {{ 'customer.default' | t }}</label></div>
+  <button type="submit" class="btn">{{ 'customer.save_address' | t }}</button>
+{%- endform -%}
+<script>
+  window.addEventListener('load', function () {
+    if (window.Shopify && Shopify.CountryProvinceSelector) {
+      new Shopify.CountryProvinceSelector('a-co-{{ uid }}', 'a-pr-{{ uid }}', { hideElement: 'a-pc-{{ uid }}' });
+    }
+  });
+</script>

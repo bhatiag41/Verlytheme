@@ -1,0 +1,57 @@
+<section class="section" style="{% render 'section-spacing', section: section %}">
+<div class="container">
+{%- if section.settings.heading != blank -%}<div class="section-head center"><h2>{{ section.settings.heading }}</h2></div>{%- endif -%}
+{%- assign p = section.settings.product -%}
+{%- if p != blank -%}{%- assign v = p.selected_or_first_available_variant -%}
+<div class="feature"><div class="rail feature__media">{%- for m in p.media limit: 4 -%}{{ m.preview_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: p.title }}{%- endfor -%}</div>
+<div><h3><a href="{{ p.url }}">{{ p.title }}</a></h3>{% render 'rating', product: p, style: 'stars' %}{% render 'price', product: p %}{%- form 'product', p -%}
+{%- if p.has_only_default_variant -%}<input type="hidden" name="id" value="{{ v.id }}">{%- else -%}<label for="F-{{ section.id }}">Choose option</label><select id="F-{{ section.id }}" name="id">{%- for x in p.variants -%}<option value="{{ x.id }}"{% if x.id == v.id %} selected{% endif %}{% unless x.available %} disabled{% endunless %}>{{ x.title }} – {{ x.price | money }}</option>{%- endfor -%}</select>{%- endif -%}
+<div class="pdp__actions"><input type="number" name="quantity" value="1" min="1" aria-label="Quantity" style="width:90px"><button class="btn" type="submit"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to bag{% else %}Sold out{% endif %}</button></div>
+{{ form | payment_button }}{%- endform -%}
+<p><a class="link-arrow" href="{{ p.url }}">View full details</a></p></div></div>
+{%- else -%}<div class="empty-note">Choose a product in the theme editor.</div>{%- endif -%}
+</div>
+</section>
+{% schema %}
+{
+ "name": "Featured product",
+ "settings": [
+  {
+   "type": "text",
+   "id": "heading",
+   "label": "Heading",
+   "default": "In the spotlight"
+  },
+  {
+   "type": "product",
+   "id": "product",
+   "label": "Product"
+  },
+  {
+   "type": "range",
+   "id": "padding_top",
+   "label": "Top padding",
+   "min": 0,
+   "max": 160,
+   "step": 4,
+   "unit": "px",
+   "default": 56
+  },
+  {
+   "type": "range",
+   "id": "padding_bottom",
+   "label": "Bottom padding",
+   "min": 0,
+   "max": 160,
+   "step": 4,
+   "unit": "px",
+   "default": 56
+  }
+ ],
+ "presets": [
+  {
+   "name": "Featured product"
+  }
+ ]
+}
+{% endschema %}

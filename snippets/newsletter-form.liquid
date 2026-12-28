@@ -1,0 +1,12 @@
+{%- comment -%}Params: uid{%- endcomment -%}
+{%- form 'customer', id: uid, novalidate: 'novalidate' -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {%- if form.posted_successfully? -%}
+    <p class="form-msg" role="status" style="margin-top:20px;width:100%">{{ 'newsletter.success' | t }}</p>
+  {%- else -%}
+    <label for="{{ uid }}-email" class="visually-hidden">{{ 'newsletter.email' | t }}</label>
+    <input type="email" id="{{ uid }}-email" name="contact[email]" placeholder="{{ 'newsletter.email' | t }}" required autocomplete="email" {% if form.errors %}aria-invalid="true"{% endif %}>
+    <button type="submit" class="btn">{{ 'newsletter.subscribe' | t }}</button>
+    {%- if form.errors -%}<p class="form-msg" role="alert" style="width:100%">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+  {%- endif -%}
+{%- endform -%}

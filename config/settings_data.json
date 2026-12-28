@@ -1,0 +1,26 @@
+{
+ "current": {
+  "color_sakura": "#F1B0BD",
+  "color_beni": "#9B1B30",
+  "color_bg": "#FFFFFF",
+  "color_blush": "#FCEDEF",
+  "color_text": "#170707",
+  "color_gold": "#9B1B30",
+  "heading_font": "Bodoni Moda",
+  "body_font": "Jost",
+  "free_shipping_threshold": 499,
+  "gift_one_threshold": 699,
+  "gift_two_threshold": 1299,
+  "enable_gift": true,
+  "social_instagram": "https://www.instagram.com/verlythelabel/",
+  "sections": {
+   "cart-drawer": {
+    "type": "cart-drawer",
+    "settings": {
+     "upsell_collection": ""
+    }
+   }
+  },
+  "content_for_index": []
+ }
+}

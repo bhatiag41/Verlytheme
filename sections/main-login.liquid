@@ -1,0 +1,33 @@
+<section class="container auth">
+  <div id="login">
+    <div class="page-title" style="padding-bottom:10px">{% render 'floral-sep' %}<h1>{{ 'customer.login' | t }}</h1></div>
+    {%- form 'customer_login', novalidate: 'novalidate' -%}
+      {% render 'form-errors', form: form %}
+      <div class="field"><label for="CustomerEmail">{{ 'customer.email' | t }}</label><input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required></div>
+      {%- if form.password_needed -%}
+        <div class="field"><label for="CustomerPassword">{{ 'customer.password' | t }}</label><input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required></div>
+        <p><a href="#recover" class="link-arrow" data-recover>{{ 'customer.forgot' | t }}</a></p>
+      {%- endif -%}
+      <button type="submit" class="btn btn--full">{{ 'customer.login' | t }}</button>
+      <p style="text-align:center;margin-top:18px"><a class="link-arrow" href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a></p>
+    {%- endform -%}
+  </div>
+  <div id="recover" hidden>
+    <div class="page-title" style="padding-bottom:10px"><h1 style="font-size:2.2rem">{{ 'customer.recover_title' | t }}</h1><p class="muted">{{ 'customer.recover_text' | t }}</p></div>
+    {%- form 'recover_customer_password' -%}
+      {% render 'form-errors', form: form %}
+      {%- if form.posted_successfully? -%}<p class="form-msg" role="status" data-recover-posted>Check your email for a reset link.</p>{%- endif -%}
+      <div class="field"><label for="RecoverEmail">{{ 'customer.email' | t }}</label><input type="email" name="email" id="RecoverEmail" required></div>
+      <button type="submit" class="btn btn--full">{{ 'customer.send' | t }}</button>
+      <p style="text-align:center;margin-top:18px"><a class="link-arrow" href="#login" data-recover-back>{{ 'customer.back_to_login' | t }}</a></p>
+    {%- endform -%}
+  </div>
+  <script>
+    (function(){var l=document.getElementById('login'),r=document.getElementById('recover');
+    function show(rec){l.hidden=rec;r.hidden=!rec;}
+    document.addEventListener('click',function(e){if(e.target.closest('[data-recover]')){e.preventDefault();show(true);}if(e.target.closest('[data-recover-back]')){e.preventDefault();show(false);}});
+    if(location.hash==='#recover'){show(true);}
+    if(document.querySelector('[data-recover-posted]')){show(true);}})();
+  </script>
+</section>
+{% schema %}{ "name": "Login" }{% endschema %}

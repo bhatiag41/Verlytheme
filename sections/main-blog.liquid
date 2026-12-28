@@ -1,0 +1,17 @@
+{%- paginate blog.articles by 9 -%}
+<section class="container" style="padding-bottom:90px">
+  <div class="page-title">{% render 'floral-sep' %}<h1>{{ blog.title }}</h1></div>
+  <div class="blog-grid">
+    {%- for article in blog.articles -%}
+      <article class="blog-card" data-reveal>
+        {%- if article.image -%}<a href="{{ article.url }}">{{ article.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: article.image.alt | default: article.title }}</a>{%- endif -%}
+        <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+        <p class="muted">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+        <a class="link-arrow" href="{{ article.url }}">{{ 'blog.read_more' | t }}</a>
+      </article>
+    {%- else -%}<p class="muted">{{ 'blog.no_articles' | t }}</p>{%- endfor -%}
+  </div>
+  {% render 'pagination', paginate: paginate %}
+</section>
+{%- endpaginate -%}
+{% schema %}{ "name": "Blog" }{% endschema %}

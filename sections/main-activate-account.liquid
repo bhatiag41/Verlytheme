@@ -1,0 +1,11 @@
+<section class="container auth">
+  <div class="page-title" style="padding-bottom:10px"><h1>{{ 'customer.register' | t }}</h1></div>
+  {%- form 'activate_customer_password' -%}
+    {% render 'form-errors', form: form %}
+    <div class="field"><label for="AP1">{{ 'customer.password' | t }}</label><input type="password" name="customer[password]" id="AP1" autocomplete="new-password" required></div>
+    <div class="field"><label for="AP2">{{ 'customer.password' | t }} (confirm)</label><input type="password" name="customer[password_confirmation]" id="AP2" autocomplete="new-password" required></div>
+    <button type="submit" class="btn btn--full">{{ 'customer.register' | t }}</button>
+    <button type="submit" name="decline" class="link-arrow" style="margin:16px auto 0;display:block">{{ 'customer.cancel' | t }}</button>
+  {%- endform -%}
+</section>
+{% schema %}{ "name": "Activate account" }{% endschema %}

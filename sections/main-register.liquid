@@ -1,0 +1,13 @@
+<section class="container auth">
+  <div class="page-title" style="padding-bottom:10px">{% render 'floral-sep' %}<h1>{{ 'customer.register' | t }}</h1></div>
+  {%- form 'create_customer', novalidate: 'novalidate' -%}
+    {% render 'form-errors', form: form %}
+    <div class="field"><label for="RegFirst">{{ 'customer.first_name' | t }}</label><input type="text" name="customer[first_name]" id="RegFirst" autocomplete="given-name" value="{{ form.first_name }}"></div>
+    <div class="field"><label for="RegLast">{{ 'customer.last_name' | t }}</label><input type="text" name="customer[last_name]" id="RegLast" autocomplete="family-name" value="{{ form.last_name }}"></div>
+    <div class="field"><label for="RegEmail">{{ 'customer.email' | t }}</label><input type="email" name="customer[email]" id="RegEmail" autocomplete="email" value="{{ form.email }}" required></div>
+    <div class="field"><label for="RegPass">{{ 'customer.password' | t }}</label><input type="password" name="customer[password]" id="RegPass" autocomplete="new-password" required></div>
+    <button type="submit" class="btn btn--full">{{ 'customer.register' | t }}</button>
+    <p style="text-align:center;margin-top:18px"><a class="link-arrow" href="{{ routes.account_login_url }}">{{ 'customer.login' | t }}</a></p>
+  {%- endform -%}
+</section>
+{% schema %}{ "name": "Register" }{% endschema %}

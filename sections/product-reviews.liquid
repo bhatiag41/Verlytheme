@@ -1,0 +1,47 @@
+<section class="section reviews" id="Reviews" style="padding-block:40px">
+  <div class="container">
+    <div class="section-head center"><h2>Customer <em>reviews</em></h2></div>
+    {%- assign shown = 0 -%}
+    <div class="reviews__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          {%- assign shown = shown | plus: 1 -%}{% render block %}
+        {%- elsif block.settings.product.id == product.id -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <article class="review" {{ block.shopify_attributes }}>
+            <p class="review__stars" aria-label="{{ block.settings.rating }} out of 5">{% for i in (1..5) %}{% if i <= block.settings.rating %}★{% else %}☆{% endif %}{% endfor %}</p>
+            <p>{{ block.settings.text | escape }}</p>
+            {%- if block.settings.photo != blank -%}{{ block.settings.photo | image_url: width: 400 | image_tag: loading: 'lazy' }}{%- endif -%}
+            <b>{{ block.settings.name | escape }}</b>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if shown == 0 -%}<p class="muted" style="text-align:center">No reviews yet. Be the first to share yours.</p>{%- endif -%}
+    <details class="review-form">
+      <summary class="btn">Write a review</summary>
+      {%- form 'contact' -%}
+        {%- if form.posted_successfully? -%}<p class="form-msg">Thank you! Your review was sent to our team.</p>{%- endif -%}
+        {{ form.errors | default_errors }}
+        <input type="hidden" name="contact[product]" value="{{ product.title | escape }}">
+        <div class="field"><label for="RvRating">Rating</label><select id="RvRating" name="contact[rating]" required><option value="">Choose</option>{% for i in (1..5) reversed %}<option value="{{ i }}">{{ i }} ★</option>{% endfor %}</select></div>
+        <div class="field"><label for="RvName">Name</label><input id="RvName" name="contact[name]" required></div>
+        <div class="field"><label for="RvMail">Email</label><input id="RvMail" type="email" name="contact[email]" required></div>
+        <div class="field"><label for="RvBody">Your review</label><textarea id="RvBody" name="contact[body]" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn--full">Send review</button>
+      {%- endform -%}
+    </details>
+  </div>
+</section>
+{% schema %}
+{ "name": "Customer reviews", "blocks": [
+  { "type": "@app" },
+  { "type": "review", "name": "Review", "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+    { "type": "text", "id": "name", "label": "Customer name" },
+    { "type": "textarea", "id": "text", "label": "Review" },
+    { "type": "image_picker", "id": "photo", "label": "Photo (optional)" }
+  ] }
+], "presets": [{ "name": "Customer reviews" }] }
+{% endschema %}

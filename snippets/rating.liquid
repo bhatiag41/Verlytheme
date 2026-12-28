@@ -1,0 +1,14 @@
+{%- comment -%}Params: product, style ('stars' or blank). Shows only real ratings from the standard review metafields.{%- endcomment -%}
+{%- assign r = product.metafields.reviews.rating.value -%}
+{%- if r != blank -%}
+  {%- assign score = r.rating | times: 1.0 | round: 1 -%}
+  {%- assign count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count -%}
+  {%- if style == 'stars' -%}
+    <div class="rating rating--stars" role="img" aria-label="Rated {{ score }} out of {{ r.scale_max | times: 1 }}">
+      <span class="rating__stars" style="--fill:{{ r.rating | times: 100.0 | divided_by: r.scale_max }}%" aria-hidden="true">★★★★★</span>
+      <b aria-hidden="true">{{ score }}</b>{%- if count != blank -%}<span class="muted">({{ count }})</span>{%- endif -%}
+    </div>
+  {%- else -%}
+    <span class="rating rating--badge" role="img" aria-label="Rated {{ score }} out of {{ r.scale_max | times: 1 }}"><span aria-hidden="true">★</span><b aria-hidden="true">{{ score }}</b></span>
+  {%- endif -%}
+{%- endif -%}

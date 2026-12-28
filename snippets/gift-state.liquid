@@ -1,0 +1,26 @@
+{%- liquid
+  assign total = cart.total_price
+  for it in cart.items
+    if it.properties._gift
+      assign total = total | minus: it.final_line_price
+    endif
+  endfor
+  assign t1 = settings.free_shipping_threshold | times: 100
+  assign t2 = settings.gift_one_threshold | times: 100
+  assign t3 = settings.gift_two_threshold | times: 100
+  assign level = 0
+  if t1 > 0 and total >= t1
+    assign level = 1
+  endif
+  if t2 > 0 and total >= t2
+    assign level = 2
+  endif
+  if t3 > 0 and total >= t3
+    assign level = 3
+  endif
+  assign g1 = settings.gift_one_product.selected_or_first_available_variant
+  assign g2 = settings.gift_two_product.selected_or_first_available_variant
+-%}
+<div hidden data-gift-state data-level="{{ level }}" data-gift1="{% if g1.available %}{{ g1.id }}{% endif %}" data-gift2="{% if g2.available %}{{ g2.id }}{% endif %}">
+  {%- for it in cart.items -%}{%- if it.properties._gift -%}<i data-gift-line="{{ it.properties._gift }}" data-key="{{ it.key }}" data-variant="{{ it.variant_id }}" data-qty="{{ it.quantity }}"></i>{%- endif -%}{%- endfor -%}
+</div>

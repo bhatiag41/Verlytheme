@@ -1,0 +1,53 @@
+<section class="section offers-tabs" style="padding-block:40px">
+  <div class="container">
+    <div class="section-head center"><h2>{{ section.settings.heading }} <em>{{ section.settings.accent }}</em></h2></div>
+    <div class="otabs">
+      {%- for b in section.blocks -%}<button type="button" data-otab="{{ b.id }}" aria-pressed="{{ forloop.first }}" {{ b.shopify_attributes }}>{{ b.settings.label }}</button>{%- endfor -%}
+    </div>
+    {%- for b in section.blocks -%}
+      {%- assign col = b.settings.collection -%}
+      {%- if col == blank -%}{%- assign col = collections['all'] -%}{%- endif -%}
+      {%- assign limit = b.settings.under | default: 0 | times: 100 -%}
+      {%- assign n = 0 -%}
+      <div class="otabs__panel" data-opanel="{{ b.id }}"{% unless forloop.first %} hidden{% endunless %}>
+        {%- for p in col.products -%}
+          {%- assign ok = p.available -%}
+          {%- if settings.gift_one_product != blank and p.id == settings.gift_one_product.id -%}{%- assign ok = false -%}{%- endif -%}
+          {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign ok = false -%}{%- endif -%}
+          {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
+          {%- if b.settings.show == 'drop' and p.compare_at_price <= p.price -%}{%- assign ok = false -%}{%- endif -%}
+          {%- if b.settings.show == 'under' and limit > 0 and p.price > limit -%}{%- assign ok = false -%}{%- endif -%}
+          {%- if ok and n < 8 -%}{%- assign n = n | plus: 1 -%}{% render 'product-card', product: p %}{%- endif -%}
+        {%- endfor -%}
+        {%- if n == 0 -%}<p class="muted">New offers coming soon.</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+<script>
+if (!window.__verlyOffersInit) {
+  window.__verlyOffersInit = true;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-otab]');
+    if (!t) return;
+    var s = t.closest('.offers-tabs');
+    if (!s) return;
+    s.querySelectorAll('[data-otab]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
+    s.querySelectorAll('[data-opanel]').forEach(function (p) { p.hidden = p.dataset.opanel !== t.dataset.otab; });
+    s.querySelectorAll('[data-reveal]').forEach(function (c) { c.classList.add('is-in'); });
+  });
+}
+</script>
+{% schema %}
+{ "name": "Special offers tabs", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "Special offers" },
+  { "type": "text", "id": "accent", "label": "Italic words", "default": "just for you" }
+], "blocks": [
+  { "type": "tab", "name": "Tab", "settings": [
+    { "type": "text", "id": "label", "label": "Tab name", "default": "Price drop" },
+    { "type": "collection", "id": "collection", "label": "Collection (empty = all products)" },
+    { "type": "select", "id": "show", "label": "Show", "options": [{ "value": "all", "label": "Everything in the collection" }, { "value": "drop", "label": "Discounted products" }, { "value": "under", "label": "Products under a price" }], "default": "drop" },
+    { "type": "number", "id": "under", "label": "Price limit (₹)", "default": 99 }
+  ] }
+], "presets": [{ "name": "Special offers tabs", "blocks": [{ "type": "tab" }] }] }
+{% endschema %}
