@@ -5,9 +5,13 @@
       assign has_media = true
     endif
   endfor
+  assign is_split = false
+  if section.settings.layout != 'full'
+    assign is_split = true
+  endif
 -%}
-<section class="hero{% if section.settings.layout != 'full' %} hero--split{% endif %} hero--{{ section.settings.align }}{% unless has_media %} hero--placeholder{% endunless %}" style="--hero-h:{{ section.settings.height }};--ov:{{ section.settings.overlay | divided_by: 100.0 }}">
-  <hero-slides class="hero__media" data-duration="{{ section.settings.duration }}">
+<section class="hero hero--unified{% if is_split %} hero--split{% else %} hero--full{% endif %} hero--{{ section.settings.align }}{% unless has_media %} hero--placeholder{% endunless %}" style="--hero-h:{{ section.settings.height }};--ov:{{ section.settings.overlay | divided_by: 100.0 }}">
+  <hero-slides class="hero__carousel" data-duration="{{ section.settings.duration }}">
     <div class="hero__track">
       {%- for block in section.blocks -%}
         {%- liquid
@@ -15,8 +19,13 @@
           assign m_img = block.settings.image_mobile | default: d_img
           assign d_vid = block.settings.video | default: block.settings.video_mobile
           assign m_vid = block.settings.video_mobile | default: d_vid
+          assign eyebrow = block.settings.eyebrow | default: section.settings.eyebrow
+          assign heading = block.settings.heading | default: section.settings.heading
+          assign label = block.settings.button_label | default: section.settings.button_label
+          assign url = block.settings.button_link | default: section.settings.button_link | default: routes.collections_url
         -%}
-          <div class="hero__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+        <div class="hero__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+          <div class="hero__slide-media">
             {%- if d_vid != blank -%}
               {%- assign d_src = d_vid.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
               {%- assign m_src = m_vid.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
@@ -29,61 +38,148 @@
               </picture>
             {%- endif -%}
           </div>
+          <div class="hero__slide-content{% unless is_split %} container{% endunless %}" data-slide-text{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+            <div class="hero__content">
+              {%- if eyebrow != blank -%}<span class="eyebrow">{{ eyebrow }}</span>{%- endif -%}
+              {%- if heading != blank -%}
+                {%- assign words = heading | split: ' ' -%}{%- assign cut = words.size | minus: 2 -%}
+                <h1>{%- for w in words -%}{% if forloop.index0 == cut and cut > 0 %}<em>{% endif %}{{ w }}{% unless forloop.last %} {% endunless %}{%- endfor -%}{% if cut > 0 %}</em>{% endif %}</h1>
+              {%- endif -%}
+              {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+              <div class="hero__cta">
+                {%- if label != blank -%}<a class="btn btn--light" href="{{ url }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ label }}</a>{%- endif -%}
+                {%- if section.settings.button2_label != blank -%}<a class="btn btn--ghost" href="{{ section.settings.button2_link | default: routes.collections_url }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ section.settings.button2_label }}</a>{%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
       {%- endfor -%}
     </div>
+
+    {%- if section.settings.show_botanical -%}<div class="hero__botanical" aria-hidden="true">{% render 'botanical' %}</div>{%- endif -%}
+    {%- if section.settings.badge != blank -%}<span class="sticker hero__sticker">{{ section.settings.badge }}</span>{%- endif -%}
+
     {%- if section.blocks.size > 1 -%}
       <button type="button" class="hero__nav hero__nav--prev" data-hero-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow' %}</button>
       <button type="button" class="hero__nav hero__nav--next" data-hero-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
     {%- endif -%}
     <div class="hero__dots"></div>
   </hero-slides>
-  {%- if section.settings.show_botanical -%}<div class="hero__botanical" aria-hidden="true">{% render 'botanical' %}</div>{%- endif -%}
-  {%- if section.settings.badge != blank -%}<span class="sticker hero__sticker">{{ section.settings.badge }}</span>{%- endif -%}
-  <div class="container hero__grid">
-    {%- for block in section.blocks -%}
-    {%- liquid
-      assign eyebrow = block.settings.eyebrow | default: section.settings.eyebrow
-      assign heading = block.settings.heading | default: section.settings.heading
-      assign label = block.settings.button_label | default: section.settings.button_label
-      assign url = block.settings.button_link | default: section.settings.button_link | default: routes.collections_url
-    -%}
-    <div class="hero__content{% if forloop.first %} is-active{% endif %}" data-slide-text{% unless forloop.first %} aria-hidden="true"{% endunless %}>
-      {%- if eyebrow != blank -%}<span class="eyebrow">{{ eyebrow }}</span>{%- endif -%}
-      {%- if heading != blank -%}
-        {%- assign words = heading | split: ' ' -%}{%- assign cut = words.size | minus: 2 -%}
-        <h1>{%- for w in words -%}{% if forloop.index0 == cut and cut > 0 %}<em>{% endif %}{{ w }}{% unless forloop.last %} {% endunless %}{%- endfor -%}{% if cut > 0 %}</em>{% endif %}</h1>
-      {%- endif -%}
-      {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
-      <div class="hero__cta">
-        {%- if label != blank -%}<a class="btn btn--light" href="{{ url }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ label }}</a>{%- endif -%}
-        {%- if section.settings.button2_label != blank -%}<a class="btn btn--ghost" href="{{ section.settings.button2_link | default: routes.collections_url }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ section.settings.button2_label }}</a>{%- endif -%}
-      </div>
-    </div>
-    {%- endfor -%}
-  </div>
 </section>
 
 <style>
-  .hero__media { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
-  .hero__media.is-dragging { cursor: grabbing; }
-  .hero__track { display: flex; width: 100%; height: 100%; transition: transform .68s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
-  .hero__media.is-dragging .hero__track { transition: none; }
-  .hero__slide { flex: 0 0 100%; width: 100%; height: 100%; position: relative; }
-  .hero__slide picture, .hero__slide img, .hero__slide video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  .hero__content[data-slide-text] {
-    grid-area: 1 / 1;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(18px);
-    transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1), visibility .55s;
+  .hero--unified .hero__carousel {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .hero--unified .hero__carousel.is-dragging { cursor: grabbing; }
+  .hero--unified .hero__track {
+    display: flex;
+    width: 100%;
+    transition: transform .72s cubic-bezier(.22, .61, .36, 1);
+    will-change: transform;
+  }
+  .hero--unified .hero__carousel.is-dragging .hero__track { transition: none; }
+  .hero--unified .hero__slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: clamp(230px, 54vw, 310px);
+    overflow: hidden;
+  }
+  @media (min-width: 900px) {
+    .hero--unified.hero--split .hero__slide { min-height: clamp(600px, 72svh, 760px); }
+    .hero--unified.hero--full .hero__slide { min-height: calc(var(--hero-h, 86) * 1svh); }
+  }
+  .hero--unified.hero--split .hero__slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    background: var(--c-sakura);
+  }
+  .hero--unified.hero--split .hero__slide-media {
+    position: relative;
+    grid-column: 1;
+    overflow: hidden;
+    background: var(--c-blush);
+  }
+  .hero--unified.hero--split .hero__slide-content {
+    grid-column: 2;
+    display: grid;
+    place-items: center;
+    padding: 28px 12px 24px;
+    min-width: 0;
+  }
+  .hero--unified.hero--split .hero__content {
+    grid-area: auto !important;
+    text-align: center;
+    padding: 0;
+    max-width: 520px;
+    width: 100%;
+    color: var(--c-text);
+  }
+  .hero--unified.hero--split .hero__content h1 {
+    color: var(--c-text);
+    font-size: clamp(1.45rem, 4.6vw, 4rem);
+    line-height: 1.06;
+    margin-bottom: .25em;
+    overflow-wrap: anywhere;
+  }
+  .hero--unified.hero--split .hero__content p,
+  .hero--unified.hero--split .eyebrow { color: var(--c-text); }
+  .hero--unified.hero--split .hero__content .eyebrow {
+    font-size: clamp(.78rem, 2.4vw, 1.05rem);
+    margin-bottom: 6px;
+  }
+  .hero--unified.hero--split .hero__cta { justify-content: center; margin-top: 12px; gap: 8px; }
+  @media (min-width: 900px) {
+    .hero--unified.hero--split .hero__slide-content { padding: 56px 28px 48px; }
+    .hero--unified.hero--split .hero__cta { margin-top: 22px; gap: 12px; }
+  }
+  @media (max-width: 699px) {
+    .hero--unified.hero--split .hero__slide-content { padding: 28px 10px 22px; }
+    .hero--unified.hero--split .hero__content .btn { min-height: 38px; padding: 0 14px; font-size: .66rem; }
+  }
+  .hero--unified.hero--full .hero__slide {
+    display: grid;
+    align-items: center;
+  }
+  .hero--unified.hero--full .hero__slide-media {
+    position: absolute;
+    inset: 0;
+  }
+  .hero--unified.hero--full .hero__slide-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(48,38,41,0) 35%, rgba(48,38,41,calc(var(--ov,.3) + .15)) 100%);
+  }
+  .hero--unified.hero--full .hero__slide-content {
+    position: relative;
+    z-index: 2;
+    padding-block: 48px;
+  }
+  .hero--unified .hero__slide-media picture,
+  .hero--unified .hero__slide-media img,
+  .hero--unified .hero__slide-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     pointer-events: none;
   }
-  .hero__content[data-slide-text].is-active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-    transition-delay: .1s;
-    pointer-events: auto;
+  .hero--unified.hero--split .hero__slide-media picture,
+  .hero--unified.hero--split .hero__slide-media img,
+  .hero--unified.hero--split .hero__slide-media video {
+    position: absolute;
+    inset: 0;
   }
   .hero__nav {
     position: absolute;
@@ -106,12 +202,12 @@
   .hero__nav--prev .icon { transform: rotate(180deg); }
   .hero__nav--next { right: 10px; }
   @media (max-width: 699px) { .hero__nav { width: 30px; height: 30px; } .hero__nav .icon { width: 14px; height: 14px; } }
-  .hero__dots { position: absolute; bottom: 14px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; }
-  .hero__dots button { width: 32px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .hero__dots button::after { content: ""; display: block; height: 3px; border-radius: 999px; background: #fff; opacity: .45; transition: opacity .35s ease, transform .35s ease; }
-  .hero__dots button[aria-current="true"]::after { opacity: 1; transform: scaleY(1.3); }
+  .hero--unified .hero__dots { position: absolute; bottom: 12px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; }
+  .hero--unified .hero__dots button { width: 32px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .hero--unified .hero__dots button::after { content: ""; display: block; height: 3px; border-radius: 999px; background: #fff; opacity: .5; transition: opacity .35s ease, transform .35s ease; }
+  .hero--unified .hero__dots button[aria-current="true"]::after { opacity: 1; transform: scaleY(1.3); }
   @media (prefers-reduced-motion: reduce) {
-    .hero__track, .hero__content[data-slide-text] { transition: none !important; }
+    .hero--unified .hero__track { transition: none !important; }
   }
 </style>
 
@@ -155,7 +251,7 @@
         this.show(0);
       }
       bindSwipe() {
-        const hero = this.closest('.hero') || this;
+        const area = this;
         let startX = 0, startY = 0, dx = 0, dragging = false, decided = false, horizontal = false, moved = false;
 
         const onStart = (x, y, target) => {
@@ -197,24 +293,24 @@
           }
         };
 
-        hero.addEventListener('touchstart', (e) => {
+        area.addEventListener('touchstart', (e) => {
           if (e.touches.length !== 1) return;
           onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
         }, { passive: true });
-        hero.addEventListener('touchmove', (e) => {
+        area.addEventListener('touchmove', (e) => {
           if (!dragging || e.touches.length !== 1) return;
           onMove(e.touches[0].clientX, e.touches[0].clientY, e);
         }, { passive: false });
-        hero.addEventListener('touchend', onEnd, { passive: true });
-        hero.addEventListener('touchcancel', onEnd, { passive: true });
+        area.addEventListener('touchend', onEnd, { passive: true });
+        area.addEventListener('touchcancel', onEnd, { passive: true });
 
-        hero.addEventListener('mousedown', (e) => {
+        area.addEventListener('mousedown', (e) => {
           if (e.button !== 0) return;
           if (onStart(e.clientX, e.clientY, e.target)) e.preventDefault();
         });
         window.addEventListener('mousemove', (e) => { if (dragging) onMove(e.clientX, e.clientY, e); });
         window.addEventListener('mouseup', onEnd);
-        hero.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+        area.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
       }
       preloadVideo(slide) {
         if (!slide) return;
@@ -229,14 +325,6 @@
         this.index = i;
         this.track.style.transform = `translate3d(${-i * 100}%, 0, 0)`;
 
-        const texts = this.closest('section').querySelectorAll('[data-slide-text]');
-        texts.forEach((el, n) => {
-          const active = n === i;
-          el.classList.toggle('is-active', active);
-          el.setAttribute('aria-hidden', active ? 'false' : 'true');
-          el.querySelectorAll('a,button').forEach(f => { f.tabIndex = active ? 0 : -1; });
-        });
-
         const many = this.slides.length > 1;
         const nextIdx = (i + 1) % this.slides.length;
         const next = () => this.show(nextIdx);
@@ -247,6 +335,11 @@
         this.slides.forEach((slide, n) => {
           const active = n === i;
           slide.classList.toggle('is-active', active);
+          const txt = slide.querySelector('[data-slide-text]');
+          if (txt) {
+            txt.setAttribute('aria-hidden', active ? 'false' : 'true');
+            txt.querySelectorAll('a,button').forEach(f => { f.tabIndex = active ? 0 : -1; });
+          }
           const v = slide.querySelector('video');
           if (v && !active) { v.onended = null; v.pause(); }
         });
@@ -279,8 +372,8 @@
       "type": "slide",
       "name": "Slide",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Desktop image (2400×1350), or video cover" },
-        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (1200×1600)" },
+        { "type": "image_picker", "id": "image", "label": "Desktop image (1200×1200 for split, 2400×1350 for full)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (900×900 for split, 1200×1600 for full)" },
         { "type": "video", "id": "video", "label": "Desktop video (replaces image)" },
         { "type": "video", "id": "video_mobile", "label": "Mobile video (optional)" },
         {"type": "text", "id": "eyebrow", "label": "Small line"},
