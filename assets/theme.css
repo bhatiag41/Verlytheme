@@ -747,10 +747,12 @@ h2 em{color:var(--c-beni)}
 
 /* Login popup modal */
 .auth-modal__box{width:min(440px,100%);background:var(--c-surface);border:1px solid var(--c-sakura);border-radius:20px}
-.auth-modal__body{padding:28px 26px 30px}
-.auth-modal__title{font-size:2rem;text-align:center;margin:6px 0 18px;color:var(--c-beni)}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:var(--c-blush);border-radius:999px;margin-bottom:20px}
-.auth-tabs button{min-height:40px;border-radius:999px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--c-muted);transition:background .25s,color .25s}
+.auth-modal__head{display:flex;justify-content:flex-end;padding:10px 12px 0}
+.auth-modal__close{position:static;flex-shrink:0;width:36px;height:36px;background:transparent}
+.auth-modal__body{padding:4px 22px 26px}
+.auth-modal__title{font-size:1.9rem;text-align:center;margin:4px 0 16px;color:var(--c-beni)}
+.auth-tabs{display:flex;flex-wrap:nowrap;gap:6px;padding:4px;background:var(--c-blush);border-radius:999px;margin-bottom:18px}
+.auth-tabs button{flex:1 1 0;min-width:0;min-height:40px;padding:0 10px;border-radius:999px;font-size:clamp(.68rem,2.4vw,.78rem);letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--c-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .25s,color .25s}
 .auth-tabs button[aria-selected=true]{background:var(--c-beni);color:#fff}
 .auth-modal__row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .auth-modal__aux{margin:-4px 0 16px}
@@ -819,9 +821,39 @@ h2 em{color:var(--c-beni)}
 .card__quick{margin-top:auto;padding-top:10px}
 .carousel__track>.card[data-reveal],.rail>.card[data-reveal]{transform:none}
 
-/* Trending This Week tabs: centered, spaced & responsive on all screen sizes */
-.vtabs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;overflow-x:visible;margin:0 auto 22px;padding:4px 0;max-width:100%}
-.vtabs .pill{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:0 20px;font-size:.86rem}
+/* Trending This Week tabs: centered, single-line & responsive on all screen sizes */
+.vtabs{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:clamp(6px,1.5vw,10px);overflow-x:visible;margin:0 auto 22px;padding:4px 0;max-width:100%}
+.vtabs .pill{flex:0 1 auto;min-width:0;white-space:nowrap;min-height:38px;padding:0 clamp(10px,2.8vw,20px);font-size:clamp(.76rem,2.4vw,.86rem)}
+
+/* Prevent unwanted wrapping on mobile headers, headlines & action rows */
+.section-head{flex-wrap:nowrap;align-items:center;gap:10px}
+.section-head>div:first-child{flex:1 1 auto;min-width:0}
+.section-head>div:last-child{flex:0 0 auto;gap:10px !important}
+.section-head .link-arrow{white-space:nowrap;flex-shrink:0}
+@media(max-width:599px){
+  .carousel__ctrls{gap:6px}
+  .ctrl{width:36px;height:36px}
+  .ctrl .icon{width:16px;height:16px}
+}
+.cats-band__title{display:inline-flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,12px);white-space:nowrap;max-width:100%;font-family:var(--f-body);font-style:normal;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(.82rem,2.8vw,1.65rem);color:var(--c-text);margin:0}
+.type-pill{display:inline-flex;align-items:center;flex-shrink:1;min-width:0;padding:5px clamp(12px,3vw,22px);border-radius:999px;background:var(--c-text);color:#fff;font-family:var(--f-head);font-style:italic;font-weight:500;text-transform:none;letter-spacing:.01em;font-size:clamp(.95rem,3.4vw,1.95rem);line-height:1.1;white-space:nowrap}
+.feature__actions{flex-wrap:nowrap}
+.feature__actions .qty{flex-shrink:0}
+.feature__btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:0 16px}
+
+/* Collapsible More details on mobile cart & drawer; desktop remains expanded & unchanged */
+.summary-details__toggle{display:none}
+.summary-details__body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s cubic-bezier(.22,.61,.36,1)}
+.summary-details__inner{overflow:hidden;display:grid;gap:8px}
+.summary-rows--drawer .summary-details__inner{gap:5px}
+@media(max-width:899px){
+  .summary-details__toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:2px 0 4px;font-size:.82rem;font-weight:600;color:var(--c-beni)}
+  .summary-details__toggle .icon{width:14px;height:14px;transition:transform .28s ease}
+  .summary-details.is-open .summary-details__toggle .icon{transform:rotate(180deg)}
+  .summary-details__body{grid-template-rows:0fr}
+  .summary-details.is-open .summary-details__body{grid-template-rows:1fr}
+  .summary-details.is-open .summary-details__inner{padding-bottom:6px}
+}
 
 /* Restore original full horizontal widths & proportions; tighten ONLY vertical height/spacing */
 .container{width:min(100% - 40px,var(--page-w))}
@@ -853,8 +885,6 @@ h2 em{color:var(--c-beni)}
 }
 
 /* Playful editorial type accents in moderation (100% VERLY palette) */
-.cats-band__title{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;font-family:var(--f-body);font-style:normal;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(1.1rem,2.3vw,1.65rem);color:var(--c-text);margin:0}
-.type-pill{display:inline-flex;align-items:center;padding:6px 22px;border-radius:999px;background:var(--c-text);color:#fff;font-family:var(--f-head);font-style:italic;font-weight:500;text-transform:none;letter-spacing:.01em;font-size:clamp(1.3rem,2.8vw,1.95rem);line-height:1.1}
 .cats-band__star{color:var(--c-beni);font-size:1.1rem}
 .cats-stage{position:relative}
 .edge-word{display:none}
@@ -866,14 +896,14 @@ h2 em{color:var(--c-beni)}
 }
 .head-badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 11px;border-radius:999px;background:var(--c-sakura);color:var(--c-beni);font-family:var(--f-body);font-style:normal;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;rotate:-4deg}
 
-/* Small icon-only Shop by category arches */
-.cats-band .cats--icons{display:flex;flex-wrap:wrap;gap:clamp(14px,3vw,36px);justify-content:center;padding:4px 4px 8px}
-.cats-band .cats--icons .cat--icon,.cats-band .cats--icons .cat--icon:first-child{flex:0 0 clamp(82px,10vw,116px);margin:0;text-align:center}
+/* Small icon-only Shop by category arches: single row on all screens, shrink proportionally */
+.cats-band .cats--icons{display:flex;flex-wrap:nowrap;gap:clamp(8px,2vw,34px);justify-content:center;padding:4px 2px 8px}
+.cats-band .cats--icons .cat--icon,.cats-band .cats--icons .cat--icon:first-child{flex:1 1 0;min-width:0;max-width:116px;margin:0;text-align:center}
 .cat__media--icon{display:grid;place-items:center;aspect-ratio:1/1;border-radius:999px 999px 8px 8px !important;background:var(--c-blush);color:var(--c-beni);transition:transform .25s ease,background .25s ease}
-.cat__media--icon .icon{width:clamp(36px,4.2vw,46px);height:clamp(36px,4.2vw,46px);stroke-width:1.35}
+.cat__media--icon .icon{width:clamp(26px,4.5vw,46px);height:clamp(26px,4.5vw,46px);stroke-width:1.35}
 .cat--icon:hover .cat__media--icon{transform:translateY(-3px);background:color-mix(in srgb,var(--c-sakura) 45%,var(--c-blush))}
 .cat--icon .cat__body{padding-top:8px}
-.cat--icon .cat__title{font-family:var(--f-body);font-size:.86rem;font-weight:500;color:var(--c-text);margin:0}
+.cat--icon .cat__title{font-family:var(--f-body);font-size:clamp(.68rem,2.4vw,.86rem);font-weight:500;color:var(--c-text);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* In the spotlight: full width, compact height, proper spacing & pill stepper */
 .feature{display:grid;gap:28px;align-items:center}
@@ -886,11 +916,11 @@ h2 em{color:var(--c-beni)}
 .feature__price{margin:4px 0 18px;font-size:1.2rem}
 .feature__form{width:100%;max-width:460px;display:grid;gap:14px}
 .feature__opt label{margin-bottom:6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.feature__actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.feature__actions{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
 .feature__actions .qty{flex:none;height:46px}
 .feature__actions .qty button{width:38px;height:44px}
 .feature__actions .qty input{width:36px;min-height:44px}
-.feature__btn{min-height:46px;padding:0 30px;flex:1;min-width:170px;max-width:260px}
+.feature__btn{min-height:46px;padding:0 18px;flex:1 1 0;min-width:0;max-width:260px;white-space:nowrap}
 .feature__more{margin:16px 0 0}
 
 /* Transparent search bar with border + typewriter caret */

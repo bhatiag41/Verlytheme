@@ -8,27 +8,33 @@
 -%}
 <section class="hero{% if section.settings.layout != 'full' %} hero--split{% endif %} hero--{{ section.settings.align }}{% unless has_media %} hero--placeholder{% endunless %}" style="--hero-h:{{ section.settings.height }};--ov:{{ section.settings.overlay | divided_by: 100.0 }}">
   <hero-slides class="hero__media" data-duration="{{ section.settings.duration }}">
-    {%- for block in section.blocks -%}
-      {%- liquid
-        assign d_img = block.settings.image | default: block.settings.image_mobile
-        assign m_img = block.settings.image_mobile | default: d_img
-        assign d_vid = block.settings.video | default: block.settings.video_mobile
-        assign m_vid = block.settings.video_mobile | default: d_vid
-      -%}
-        <div class="hero__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
-          {%- if d_vid != blank -%}
-            {%- assign d_src = d_vid.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
-            {%- assign m_src = m_vid.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
-            {%- assign poster = d_img | default: d_vid.preview_image -%}
-            <video muted playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}" poster="{{ poster | image_url: width: 1800 }}" data-desktop="{{ d_src.url }}" data-mobile="{{ m_src.url }}" aria-hidden="true"></video>
-          {%- elsif d_img != blank -%}
-            <picture>
-              <source media="(max-width: 899px)" srcset="{{ m_img | image_url: width: 600 }} 600w, {{ m_img | image_url: width: 900 }} 900w, {{ m_img | image_url: width: 1200 }} 1200w" sizes="100vw">
-              <img src="{{ d_img | image_url: width: 1800 }}" srcset="{{ d_img | image_url: width: 1200 }} 1200w, {{ d_img | image_url: width: 1800 }} 1800w, {{ d_img | image_url: width: 2400 }} 2400w" sizes="100vw" width="{{ d_img.width }}" height="{{ d_img.height }}" alt="{{ d_img.alt | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="eager"{% endif %}>
-            </picture>
-          {%- endif -%}
-        </div>
-    {%- endfor -%}
+    <div class="hero__track">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign d_img = block.settings.image | default: block.settings.image_mobile
+          assign m_img = block.settings.image_mobile | default: d_img
+          assign d_vid = block.settings.video | default: block.settings.video_mobile
+          assign m_vid = block.settings.video_mobile | default: d_vid
+        -%}
+          <div class="hero__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+            {%- if d_vid != blank -%}
+              {%- assign d_src = d_vid.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
+              {%- assign m_src = m_vid.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
+              {%- assign poster = d_img | default: d_vid.preview_image -%}
+              <video muted playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}" poster="{{ poster | image_url: width: 1800 }}" data-desktop="{{ d_src.url }}" data-mobile="{{ m_src.url }}" aria-hidden="true"></video>
+            {%- elsif d_img != blank -%}
+              <picture>
+                <source media="(max-width: 899px)" srcset="{{ m_img | image_url: width: 600 }} 600w, {{ m_img | image_url: width: 900 }} 900w, {{ m_img | image_url: width: 1200 }} 1200w" sizes="100vw">
+                <img src="{{ d_img | image_url: width: 1800 }}" srcset="{{ d_img | image_url: width: 1200 }} 1200w, {{ d_img | image_url: width: 1800 }} 1800w, {{ d_img | image_url: width: 2400 }} 2400w" sizes="100vw" width="{{ d_img.width }}" height="{{ d_img.height }}" alt="{{ d_img.alt | escape }}" draggable="false" {% if forloop.first %}fetchpriority="high"{% else %}loading="eager"{% endif %}>
+              </picture>
+            {%- endif -%}
+          </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.blocks.size > 1 -%}
+      <button type="button" class="hero__nav hero__nav--prev" data-hero-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow' %}</button>
+      <button type="button" class="hero__nav hero__nav--next" data-hero-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
+    {%- endif -%}
     <div class="hero__dots"></div>
   </hero-slides>
   {%- if section.settings.show_botanical -%}<div class="hero__botanical" aria-hidden="true">{% render 'botanical' %}</div>{%- endif -%}
@@ -58,42 +64,54 @@
 </section>
 
 <style>
+  .hero__media { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .hero__media.is-dragging { cursor: grabbing; }
+  .hero__track { display: flex; width: 100%; height: 100%; transition: transform .68s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
+  .hero__media.is-dragging .hero__track { transition: none; }
+  .hero__slide { flex: 0 0 100%; width: 100%; height: 100%; position: relative; }
+  .hero__slide picture, .hero__slide img, .hero__slide video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   .hero__content[data-slide-text] {
     grid-area: 1 / 1;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(14px);
-    transition: opacity .75s cubic-bezier(.22,.61,.36,1), transform .75s cubic-bezier(.22,.61,.36,1), visibility .75s;
+    transform: translateX(18px);
+    transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1), visibility .55s;
     pointer-events: none;
   }
   .hero__content[data-slide-text].is-active {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
-    transition-delay: .12s;
+    transform: translateX(0);
+    transition-delay: .1s;
     pointer-events: auto;
   }
-  .hero__slide {
+  .hero__nav {
     position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: scale(1.045);
-    transition: opacity 1s cubic-bezier(.22,.61,.36,1), transform 1.4s cubic-bezier(.22,.61,.36,1);
-    will-change: opacity, transform;
-    z-index: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 253, 251, .84);
+    color: var(--c-beni);
+    display: grid;
+    place-items: center;
+    opacity: .85;
+    transition: opacity .25s ease, transform .25s ease, background .25s ease;
   }
-  .hero__slide.is-active {
-    opacity: 1;
-    transform: scale(1);
-    z-index: 1;
-  }
-  .hero__slide picture, .hero__slide img, .hero__slide video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hero__nav:hover { opacity: 1; background: #fff; }
+  .hero__nav .icon { width: 16px; height: 16px; }
+  .hero__nav--prev { left: 10px; }
+  .hero__nav--prev .icon { transform: rotate(180deg); }
+  .hero__nav--next { right: 10px; }
+  @media (max-width: 699px) { .hero__nav { width: 30px; height: 30px; } .hero__nav .icon { width: 14px; height: 14px; } }
   .hero__dots { position: absolute; bottom: 14px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; }
   .hero__dots button { width: 32px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .hero__dots button::after { content: ""; display: block; height: 3px; border-radius: 999px; background: #fff; opacity: .45; transition: opacity .4s ease, transform .4s ease; }
+  .hero__dots button::after { content: ""; display: block; height: 3px; border-radius: 999px; background: #fff; opacity: .45; transition: opacity .35s ease, transform .35s ease; }
   .hero__dots button[aria-current="true"]::after { opacity: 1; transform: scaleY(1.3); }
   @media (prefers-reduced-motion: reduce) {
-    .hero__slide, .hero__content[data-slide-text] { transition: none !important; transform: none !important; }
+    .hero__track, .hero__content[data-slide-text] { transition: none !important; }
   }
 </style>
 
@@ -104,10 +122,13 @@
         setTimeout(() => this.init());
       }
       init() {
+        this.track = this.querySelector('.hero__track');
         this.slides = [...this.querySelectorAll('.hero__slide')];
-        if (!this.slides.length) return;
+        if (!this.slides.length || !this.track) return;
         this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.isMobile = matchMedia('(max-width: 899px)');
+        this.index = 0;
+
         const dots = this.querySelector('.hero__dots');
         dots.innerHTML = '';
         if (this.slides.length > 1) {
@@ -119,11 +140,81 @@
             dots.append(b);
           });
         }
+
+        const prevBtn = this.querySelector('[data-hero-prev]');
+        const nextBtn = this.querySelector('[data-hero-next]');
+        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); this.show((this.index - 1 + this.slides.length) % this.slides.length); });
+        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); this.show((this.index + 1) % this.slides.length); });
+
         this.addEventListener('shopify:block:select', e => {
           const idx = this.slides.indexOf(e.target);
           if (idx >= 0) this.show(idx);
         });
+
+        if (this.slides.length > 1) this.bindSwipe();
         this.show(0);
+      }
+      bindSwipe() {
+        const hero = this.closest('.hero') || this;
+        let startX = 0, startY = 0, dx = 0, dragging = false, decided = false, horizontal = false, moved = false;
+
+        const onStart = (x, y, target) => {
+          if (target && target.closest('button, a, .hero__dots')) return false;
+          startX = x; startY = y; dx = 0; dragging = true; decided = false; horizontal = false; moved = false;
+          return true;
+        };
+        const onMove = (x, y, e) => {
+          if (!dragging) return;
+          const mx = x - startX, my = y - startY;
+          if (!decided) {
+            if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+            decided = true;
+            horizontal = Math.abs(mx) >= Math.abs(my);
+            if (!horizontal) { dragging = false; return; }
+            clearTimeout(this.timer);
+            this.classList.add('is-dragging');
+          }
+          if (horizontal) {
+            if (e && e.cancelable) e.preventDefault();
+            dx = mx;
+            moved = Math.abs(dx) > 8;
+            this.track.style.transform = `translate3d(calc(${-this.index * 100}% + ${dx}px), 0, 0)`;
+          }
+        };
+        const onEnd = () => {
+          if (!dragging) return;
+          dragging = false;
+          this.classList.remove('is-dragging');
+          if (!horizontal) return;
+          const w = this.clientWidth || 320;
+          const threshold = Math.min(72, w * 0.16);
+          if (dx < -threshold) {
+            this.show((this.index + 1) % this.slides.length);
+          } else if (dx > threshold) {
+            this.show((this.index - 1 + this.slides.length) % this.slides.length);
+          } else {
+            this.show(this.index);
+          }
+        };
+
+        hero.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+        }, { passive: true });
+        hero.addEventListener('touchmove', (e) => {
+          if (!dragging || e.touches.length !== 1) return;
+          onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+        }, { passive: false });
+        hero.addEventListener('touchend', onEnd, { passive: true });
+        hero.addEventListener('touchcancel', onEnd, { passive: true });
+
+        hero.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          if (onStart(e.clientX, e.clientY, e.target)) e.preventDefault();
+        });
+        window.addEventListener('mousemove', (e) => { if (dragging) onMove(e.clientX, e.clientY, e); });
+        window.addEventListener('mouseup', onEnd);
+        hero.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
       }
       preloadVideo(slide) {
         if (!slide) return;
@@ -136,6 +227,8 @@
         clearTimeout(this.timer);
         if (i < 0 || i >= this.slides.length) return;
         this.index = i;
+        this.track.style.transform = `translate3d(${-i * 100}%, 0, 0)`;
+
         const texts = this.closest('section').querySelectorAll('[data-slide-text]');
         texts.forEach((el, n) => {
           const active = n === i;
@@ -143,12 +236,14 @@
           el.setAttribute('aria-hidden', active ? 'false' : 'true');
           el.querySelectorAll('a,button').forEach(f => { f.tabIndex = active ? 0 : -1; });
         });
+
         const many = this.slides.length > 1;
         const nextIdx = (i + 1) % this.slides.length;
         const next = () => this.show(nextIdx);
         const wait = () => {
           if (many && !this.still) this.timer = setTimeout(next, this.dataset.duration * 1000);
         };
+
         this.slides.forEach((slide, n) => {
           const active = n === i;
           slide.classList.toggle('is-active', active);
@@ -157,6 +252,7 @@
         });
         this.querySelectorAll('.hero__dots button').forEach((b, n) => b.setAttribute('aria-current', n === i));
         if (many) this.preloadVideo(this.slides[nextIdx]);
+
         const video = this.slides[i].querySelector('video');
         if (!video || this.still) return wait();
         video.muted = true;

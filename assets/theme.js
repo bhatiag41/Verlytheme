@@ -169,6 +169,14 @@
       else toast(code);
       return;
     }
+    if ((t = e.target.closest('[data-summary-toggle]'))) {
+      var box = t.closest('[data-summary-details]');
+      if (box) {
+        var open = box.classList.toggle('is-open');
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      return;
+    }
     if ((t = e.target.closest('[data-discount-apply]'))) {
       e.preventDefault();
       applyDiscount(t.closest('[data-discount-form]'));

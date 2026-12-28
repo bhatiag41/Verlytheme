@@ -26,9 +26,12 @@
 <section class="container" data-cart-page-section="{{ section.id }}">
   <div class="page-title"><h1>{{ 'cart.title' | t }}</h1></div>
   {%- if cart.item_count > 0 -%}
-    <div class="cartpg-gift">{% render 'gift-wrap', form_id: 'CartPageCheckout' %}</div>
     <form id="CartPageCheckout" action="{{ routes.cart_url }}" method="post" class="cartpg" data-cart-page>
-      <div>{% render 'ship-bar' %}{% render 'cart-lines' %}</div>
+      <div>
+        {% render 'ship-bar' %}
+        {% render 'cart-lines' %}
+        {% render 'gift-wrap', form_id: 'CartPageCheckout' %}
+      </div>
       <div class="cartpg__summary">
         <h2 class="cartpg__sum-title">Summary</h2>
 
@@ -65,11 +68,21 @@
         {%- endif -%}
 
         <div class="summary-rows">
-          <div class="summary-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ mrp_total | money }}</span></div>
-          {%- if total_saved > 0 -%}
-            <div class="summary-row summary-row--save"><span>Total discount</span><span>&minus;{{ total_saved | money }}</span></div>
-          {%- endif -%}
-          <div class="summary-row"><span>Shipping</span><span>{% if free_shipping %}<b class="summary-free">Free</b>{% else %}<span class="muted" style="font-size:.82rem">At checkout</span>{% endif %}</span></div>
+          <div class="summary-details" data-summary-details>
+            <button type="button" class="summary-details__toggle" data-summary-toggle aria-expanded="false">
+              <span>More details</span>
+              {% render 'icon', name: 'chevron' %}
+            </button>
+            <div class="summary-details__body">
+              <div class="summary-details__inner">
+                <div class="summary-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ mrp_total | money }}</span></div>
+                {%- if total_saved > 0 -%}
+                  <div class="summary-row summary-row--save"><span>Total discount</span><span>&minus;{{ total_saved | money }}</span></div>
+                {%- endif -%}
+                <div class="summary-row"><span>Shipping</span><span>{% if free_shipping %}<b class="summary-free">Free</b>{% else %}<span class="muted" style="font-size:.82rem">At checkout</span>{% endif %}</span></div>
+              </div>
+            </div>
+          </div>
           <div class="subtotal-row summary-row--total"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money }}</span></div>
         </div>
 
