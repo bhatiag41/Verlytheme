@@ -1,4 +1,12 @@
 {%- for item in cart.items -%}
+  {%- liquid
+    assign mrp_unit = item.original_price
+    if item.variant.compare_at_price > mrp_unit
+      assign mrp_unit = item.variant.compare_at_price
+    endif
+    assign mrp_line = mrp_unit | times: item.quantity
+    assign line_saved = mrp_line | minus: item.final_line_price
+  -%}
   <div class="cart-line" data-line-item>
     <a href="{{ item.url }}" class="cart-line__img">
       {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240', sizes: '84px', alt: item.image.alt | default: item.product.title }}{%- endif -%}
@@ -16,9 +24,14 @@
           <button type="button" data-qty="{{ item.quantity | plus: 1 }}" data-line="{{ forloop.index }}" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
         </div>
         {%- endif -%}
-        <div class="price{% if item.original_line_price != item.final_line_price %} price--sale{% endif %}">
-          <span class="price__now">{{ item.final_line_price | money }}</span>
-          {%- if item.original_line_price != item.final_line_price -%}<s class="price__compare">{{ item.original_line_price | money }}</s>{%- endif -%}
+        <div class="cart-line__price-wrap">
+          <div class="price{% if line_saved > 0 %} price--sale{% endif %}">
+            <span class="price__now">{{ item.final_line_price | money }}</span>
+            {%- if line_saved > 0 -%}<s class="price__compare">{{ mrp_line | money }}</s>{%- endif -%}
+          </div>
+          {%- if line_saved > 0 and item.properties._gift == blank -%}
+            <span class="cart-line__save">You save {{ line_saved | money_without_trailing_zeros }}</span>
+          {%- endif -%}
         </div>
       </div>
       {%- unless item.properties._gift -%}

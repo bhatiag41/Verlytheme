@@ -15,16 +15,16 @@
         assign d_vid = block.settings.video | default: block.settings.video_mobile
         assign m_vid = block.settings.video_mobile | default: d_vid
       -%}
-        <div class="hero__slide" {{ block.shopify_attributes }}>
+        <div class="hero__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
           {%- if d_vid != blank -%}
             {%- assign d_src = d_vid.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
             {%- assign m_src = m_vid.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
             {%- assign poster = d_img | default: d_vid.preview_image -%}
-            <video muted playsinline preload="none" poster="{{ poster | image_url: width: 1800 }}" data-desktop="{{ d_src.url }}" data-mobile="{{ m_src.url }}" aria-hidden="true"></video>
+            <video muted playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}" poster="{{ poster | image_url: width: 1800 }}" data-desktop="{{ d_src.url }}" data-mobile="{{ m_src.url }}" aria-hidden="true"></video>
           {%- elsif d_img != blank -%}
             <picture>
               <source media="(max-width: 899px)" srcset="{{ m_img | image_url: width: 600 }} 600w, {{ m_img | image_url: width: 900 }} 900w, {{ m_img | image_url: width: 1200 }} 1200w" sizes="100vw">
-              <img src="{{ d_img | image_url: width: 1800 }}" srcset="{{ d_img | image_url: width: 1200 }} 1200w, {{ d_img | image_url: width: 1800 }} 1800w, {{ d_img | image_url: width: 2400 }} 2400w" sizes="100vw" width="{{ d_img.width }}" height="{{ d_img.height }}" alt="{{ d_img.alt | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+              <img src="{{ d_img | image_url: width: 1800 }}" srcset="{{ d_img | image_url: width: 1200 }} 1200w, {{ d_img | image_url: width: 1800 }} 1800w, {{ d_img | image_url: width: 2400 }} 2400w" sizes="100vw" width="{{ d_img.width }}" height="{{ d_img.height }}" alt="{{ d_img.alt | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="eager"{% endif %}>
             </picture>
           {%- endif -%}
         </div>
@@ -41,7 +41,7 @@
       assign label = block.settings.button_label | default: section.settings.button_label
       assign url = block.settings.button_link | default: section.settings.button_link | default: routes.collections_url
     -%}
-    <div class="hero__content" data-slide-text{% unless forloop.first %} hidden{% endunless %}>
+    <div class="hero__content{% if forloop.first %} is-active{% endif %}" data-slide-text{% unless forloop.first %} aria-hidden="true"{% endunless %}>
       {%- if eyebrow != blank -%}<span class="eyebrow">{{ eyebrow }}</span>{%- endif -%}
       {%- if heading != blank -%}
         {%- assign words = heading | split: ' ' -%}{%- assign cut = words.size | minus: 2 -%}
@@ -49,8 +49,8 @@
       {%- endif -%}
       {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
       <div class="hero__cta">
-        {%- if label != blank -%}<a class="btn btn--light" href="{{ url }}">{{ label }}</a>{%- endif -%}
-        {%- if section.settings.button2_label != blank -%}<a class="btn btn--ghost" href="{{ section.settings.button2_link | default: routes.collections_url }}">{{ section.settings.button2_label }}</a>{%- endif -%}
+        {%- if label != blank -%}<a class="btn btn--light" href="{{ url }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ label }}</a>{%- endif -%}
+        {%- if section.settings.button2_label != blank -%}<a class="btn btn--ghost" href="{{ section.settings.button2_link | default: routes.collections_url }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ section.settings.button2_label }}</a>{%- endif -%}
       </div>
     </div>
     {%- endfor -%}
@@ -58,27 +58,56 @@
 </section>
 
 <style>
-  .hero__content[data-slide-text] { grid-area: 1 / 1; }
-  .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
-  .hero__slide.is-active { opacity: 1; }
+  .hero__content[data-slide-text] {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity .75s cubic-bezier(.22,.61,.36,1), transform .75s cubic-bezier(.22,.61,.36,1), visibility .75s;
+    pointer-events: none;
+  }
+  .hero__content[data-slide-text].is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: .12s;
+    pointer-events: auto;
+  }
+  .hero__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.045);
+    transition: opacity 1s cubic-bezier(.22,.61,.36,1), transform 1.4s cubic-bezier(.22,.61,.36,1);
+    will-change: opacity, transform;
+    z-index: 0;
+  }
+  .hero__slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+  }
   .hero__slide picture, .hero__slide img, .hero__slide video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .hero__dots { position: absolute; bottom: 12px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; }
+  .hero__dots { position: absolute; bottom: 14px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; }
   .hero__dots button { width: 32px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .hero__dots button::after { content: ""; display: block; height: 3px; background: #fff; opacity: .4; }
-  .hero__dots button[aria-current="true"]::after { opacity: 1; }
+  .hero__dots button::after { content: ""; display: block; height: 3px; border-radius: 999px; background: #fff; opacity: .45; transition: opacity .4s ease, transform .4s ease; }
+  .hero__dots button[aria-current="true"]::after { opacity: 1; transform: scaleY(1.3); }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__slide, .hero__content[data-slide-text] { transition: none !important; transform: none !important; }
+  }
 </style>
 
 <script>
   if (!customElements.get('hero-slides')) {
     customElements.define('hero-slides', class extends HTMLElement {
       connectedCallback() {
-        // wait until the slides inside this element have been parsed
         setTimeout(() => this.init());
       }
       init() {
         this.slides = [...this.querySelectorAll('.hero__slide')];
         if (!this.slides.length) return;
         this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.isMobile = matchMedia('(max-width: 899px)');
         const dots = this.querySelector('.hero__dots');
         dots.innerHTML = '';
         if (this.slides.length > 1) {
@@ -91,31 +120,52 @@
           });
         }
         this.addEventListener('shopify:block:select', e => {
-          this.show(this.slides.indexOf(e.target));
+          const idx = this.slides.indexOf(e.target);
+          if (idx >= 0) this.show(idx);
         });
         this.show(0);
       }
+      preloadVideo(slide) {
+        if (!slide) return;
+        const v = slide.querySelector('video');
+        if (!v || v.src) return;
+        const src = this.isMobile.matches ? v.dataset.mobile : v.dataset.desktop;
+        if (src) { v.src = src; v.load(); }
+      }
       show(i) {
         clearTimeout(this.timer);
+        if (i < 0 || i >= this.slides.length) return;
         this.index = i;
-        this.closest('section').querySelectorAll('[data-slide-text]').forEach((el, n) => el.hidden = n !== i);
+        const texts = this.closest('section').querySelectorAll('[data-slide-text]');
+        texts.forEach((el, n) => {
+          const active = n === i;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-hidden', active ? 'false' : 'true');
+          el.querySelectorAll('a,button').forEach(f => { f.tabIndex = active ? 0 : -1; });
+        });
         const many = this.slides.length > 1;
-        const next = () => this.show((i + 1) % this.slides.length);
+        const nextIdx = (i + 1) % this.slides.length;
+        const next = () => this.show(nextIdx);
         const wait = () => {
           if (many && !this.still) this.timer = setTimeout(next, this.dataset.duration * 1000);
         };
         this.slides.forEach((slide, n) => {
-          slide.classList.toggle('is-active', n === i);
+          const active = n === i;
+          slide.classList.toggle('is-active', active);
           const v = slide.querySelector('video');
-          if (v) { v.onended = null; v.pause(); }
+          if (v && !active) { v.onended = null; v.pause(); }
         });
         this.querySelectorAll('.hero__dots button').forEach((b, n) => b.setAttribute('aria-current', n === i));
+        if (many) this.preloadVideo(this.slides[nextIdx]);
         const video = this.slides[i].querySelector('video');
         if (!video || this.still) return wait();
         video.muted = true;
         video.loop = !many;
-        if (!video.src) video.src = matchMedia('(max-width: 899px)').matches ? video.dataset.mobile : video.dataset.desktop;
-        video.currentTime = 0;
+        if (!video.src) {
+          const src = this.isMobile.matches ? video.dataset.mobile : video.dataset.desktop;
+          if (src) video.src = src;
+        }
+        try { video.currentTime = 0; } catch (e) {}
         video.onended = next;
         video.play().catch(() => { if (this.index === i) wait(); });
       }

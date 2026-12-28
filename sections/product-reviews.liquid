@@ -10,38 +10,59 @@
           {%- assign shown = shown | plus: 1 -%}
           <article class="review" {{ block.shopify_attributes }}>
             <p class="review__stars" aria-label="{{ block.settings.rating }} out of 5">{% for i in (1..5) %}{% if i <= block.settings.rating %}★{% else %}☆{% endif %}{% endfor %}</p>
-            <p>{{ block.settings.text | escape }}</p>
-            {%- if block.settings.photo != blank -%}{{ block.settings.photo | image_url: width: 400 | image_tag: loading: 'lazy' }}{%- endif -%}
-            <b>{{ block.settings.name | escape }}</b>
           </article>
         {%- endif -%}
       {%- endfor -%}
     </div>
-    {%- if shown == 0 -%}<p class="muted" style="text-align:center">No reviews yet. Be the first to share yours.</p>{%- endif -%}
-    <details class="review-form">
-      <summary class="btn">Write a review</summary>
-      {%- form 'contact' -%}
-        {%- if form.posted_successfully? -%}<p class="form-msg">Thank you! Your review was sent to our team.</p>{%- endif -%}
-        {{ form.errors | default_errors }}
-        <input type="hidden" name="contact[product]" value="{{ product.title | escape }}">
-        <div class="field"><label for="RvRating">Rating</label><select id="RvRating" name="contact[rating]" required><option value="">Choose</option>{% for i in (1..5) reversed %}<option value="{{ i }}">{{ i }} ★</option>{% endfor %}</select></div>
-        <div class="field"><label for="RvName">Name</label><input id="RvName" name="contact[name]" required></div>
-        <div class="field"><label for="RvMail">Email</label><input id="RvMail" type="email" name="contact[email]" required></div>
-        <div class="field"><label for="RvBody">Your review</label><textarea id="RvBody" name="contact[body]" rows="4" required></textarea></div>
-        <button type="submit" class="btn btn--full">Send review</button>
-      {%- endform -%}
-    </details>
+    <div class="star-rater" data-star-rater="{{ product.handle }}">
+      <p class="star-rater__label">Rate this piece</p>
+      <div class="star-rater__stars" role="radiogroup" aria-label="Rate {{ product.title | escape }} out of 5 stars">
+        {%- for i in (1..5) -%}
+          <button type="button" class="star-rater__btn" data-star="{{ i }}" role="radio" aria-checked="false" aria-label="{{ i }} out of 5 stars">★</button>
+        {%- endfor -%}
+      </div>
+      <p class="star-rater__msg muted" data-star-msg role="status"></p>
+    </div>
   </div>
 </section>
+<script>
+(function () {
+  var box = document.querySelector('[data-star-rater="{{ product.handle }}"]');
+  if (!box) return;
+  var key = 'verly_rating_{{ product.handle }}';
+  var btns = Array.prototype.slice.call(box.querySelectorAll('[data-star]'));
+  var msg = box.querySelector('[data-star-msg]');
+  function paint(n) {
+    btns.forEach(function (b) {
+      var v = parseInt(b.getAttribute('data-star'), 10);
+      b.classList.toggle('is-on', v <= n);
+      b.setAttribute('aria-checked', v === n ? 'true' : 'false');
+    });
+  }
+  var saved = 0;
+  try { saved = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (e) {}
+  if (saved > 0) {
+    paint(saved);
+    if (msg) msg.textContent = 'You rated this ' + saved + '/5 ★';
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('mouseenter', function () { paint(parseInt(b.getAttribute('data-star'), 10)); });
+    b.addEventListener('click', function () {
+      saved = parseInt(b.getAttribute('data-star'), 10);
+      try { localStorage.setItem(key, String(saved)); } catch (e) {}
+      paint(saved);
+      if (msg) msg.textContent = 'Thanks for rating ' + saved + '/5 ★';
+    });
+  });
+  box.querySelector('.star-rater__stars').addEventListener('mouseleave', function () { paint(saved); });
+})();
+</script>
 {% schema %}
 { "name": "Customer reviews", "blocks": [
   { "type": "@app" },
   { "type": "review", "name": "Review", "settings": [
     { "type": "product", "id": "product", "label": "Product" },
-    { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
-    { "type": "text", "id": "name", "label": "Customer name" },
-    { "type": "textarea", "id": "text", "label": "Review" },
-    { "type": "image_picker", "id": "photo", "label": "Photo (optional)" }
+    { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 }
   ] }
 ], "presets": [{ "name": "Customer reviews" }] }
 {% endschema %}

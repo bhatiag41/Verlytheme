@@ -1,3 +1,28 @@
+{%- liquid
+  assign mrp_total = 0
+  assign gift_total = 0
+  for item in cart.items
+    assign mrp_unit = item.original_price
+    if item.variant.compare_at_price > mrp_unit
+      assign mrp_unit = item.variant.compare_at_price
+    endif
+    assign mrp_line = mrp_unit | times: item.quantity
+    assign mrp_total = mrp_total | plus: mrp_line
+    if item.properties._gift
+      assign gift_total = gift_total | plus: item.final_line_price
+    endif
+  endfor
+  assign total_saved = mrp_total | minus: cart.total_price
+  if total_saved < 0
+    assign total_saved = 0
+  endif
+  assign free_ship_t = settings.free_shipping_threshold | default: 0 | times: 100
+  assign eligible_total = cart.total_price | minus: gift_total
+  assign free_shipping = false
+  if free_ship_t > 0 and eligible_total >= free_ship_t
+    assign free_shipping = true
+  endif
+-%}
 <div class="drawer" id="CartDrawer" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" aria-hidden="true">
   <div class="drawer__head">
     <h2>{{ 'cart.title' | t }}</h2>
@@ -26,7 +51,7 @@
                 {%- assign shown = shown | plus: 1 -%}
                 <div class="upsell__item">
                   <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
-                  <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{{ p.price | money }}</div>
+                  <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{% render 'price', product: p, show_from: false %}</div>
                   <button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
                 </div>
               {%- endunless -%}
@@ -50,12 +75,14 @@
         {%- assign under_rs = section.settings.offer_under_price | default: 99 -%}
         {%- assign under_limit = under_rs | times: 100 -%}
         <div class="drawer-offers offers-tabs">
-          <h4>Special offers <em>just for you</em></h4>
-          <div class="otabs otabs--compact">
-            <button type="button" data-otab="drawer-drop" aria-pressed="true">Price drop</button>
-            <button type="button" data-otab="drawer-under" aria-pressed="false">Under ₹{{ under_rs }}</button>
+          <div class="drawer-offers__head">
+            <h4>Special offers</h4>
+            <div class="otabs otabs--compact">
+              <button type="button" data-otab="drawer-drop" aria-pressed="true">Price drop</button>
+              <button type="button" data-otab="drawer-under" aria-pressed="false">Under ₹{{ under_rs }}</button>
+            </div>
           </div>
-          <div data-opanel="drawer-drop">
+          <div class="offers-strip__rail offers-strip__rail--drawer" data-opanel="drawer-drop">
             {%- assign d_count = 0 -%}
             {%- for p in offer_col.products -%}
               {%- assign ok = p.available -%}
@@ -64,18 +91,21 @@
               {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign ok = false -%}{%- endif -%}
               {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
               {%- if p.compare_at_price <= p.price -%}{%- assign ok = false -%}{%- endif -%}
-              {%- if ok and d_count < 4 -%}
+              {%- if ok and d_count < 6 -%}
                 {%- assign d_count = d_count | plus: 1 -%}
-                <div class="upsell__item">
-                  <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
-                  <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{% render 'price', product: p, show_from: false %}</div>
-                  <button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
+                <div class="offer-mini">
+                  <a href="{{ p.url }}" class="offer-mini__img">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 58, height: 58, alt: p.title }}{% endif %}</a>
+                  <div class="offer-mini__info">
+                    <a href="{{ p.url }}" class="offer-mini__title">{{ p.title }}</a>
+                    {% render 'price', product: p, show_from: false %}
+                  </div>
+                  <button type="button" class="btn btn--ghost btn--sm offer-mini__btn" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
                 </div>
               {%- endif -%}
             {%- endfor -%}
-            {%- if d_count == 0 -%}<p class="muted" style="font-size:.82rem;text-align:center;margin:12px 0">New offers coming soon.</p>{%- endif -%}
+            {%- if d_count == 0 -%}<p class="muted" style="font-size:.8rem;margin:6px 0">New offers coming soon.</p>{%- endif -%}
           </div>
-          <div data-opanel="drawer-under" hidden>
+          <div class="offers-strip__rail offers-strip__rail--drawer" data-opanel="drawer-under" hidden>
             {%- assign u_count = 0 -%}
             {%- for p in offer_col.products -%}
               {%- assign ok = p.available -%}
@@ -84,27 +114,39 @@
               {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign ok = false -%}{%- endif -%}
               {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
               {%- if under_limit > 0 and p.price > under_limit -%}{%- assign ok = false -%}{%- endif -%}
-              {%- if ok and u_count < 4 -%}
+              {%- if ok and u_count < 6 -%}
                 {%- assign u_count = u_count | plus: 1 -%}
-                <div class="upsell__item">
-                  <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
-                  <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{% render 'price', product: p, show_from: false %}</div>
-                  <button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
+                <div class="offer-mini">
+                  <a href="{{ p.url }}" class="offer-mini__img">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 58, height: 58, alt: p.title }}{% endif %}</a>
+                  <div class="offer-mini__info">
+                    <a href="{{ p.url }}" class="offer-mini__title">{{ p.title }}</a>
+                    {% render 'price', product: p, show_from: false %}
+                  </div>
+                  <button type="button" class="btn btn--ghost btn--sm offer-mini__btn" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
                 </div>
               {%- endif -%}
             {%- endfor -%}
-            {%- if u_count == 0 -%}<p class="muted" style="font-size:.82rem;text-align:center;margin:12px 0">New offers coming soon.</p>{%- endif -%}
+            {%- if u_count == 0 -%}<p class="muted" style="font-size:.8rem;margin:6px 0">New offers coming soon.</p>{%- endif -%}
           </div>
         </div>
       {%- endif -%}
     </div>
     {%- if cart.item_count > 0 -%}
       <div class="drawer__foot">
-        <div class="subtotal-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
-        <p class="muted" style="font-size:.75rem;margin-bottom:12px">{{ 'cart.taxes_shipping' | t }}{% if settings.show_cod %} · {{ settings.cod_message }}{% endif %}</p>
-        <a class="btn btn--full" href="{{ routes.cart_url }}" style="margin-bottom:8px;background:transparent;color:var(--c-beni)">{{ 'cart.title' | t }}</a>
+        <div class="discount-box discount-box--drawer" data-discount-form data-redirect="{{ routes.cart_url }}">
+          <label for="DrawerDiscountCode" class="visually-hidden">Discount code</label>
+          <input type="text" id="DrawerDiscountCode" data-discount-input placeholder="Discount code" autocomplete="off">
+          <button type="button" class="btn btn--sm" data-discount-apply>Apply</button>
+        </div>
+        <p class="discount-msg" data-discount-msg role="status" hidden></p>
+        <div class="summary-rows summary-rows--drawer">
+          <div class="summary-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ mrp_total | money }}</span></div>
+          {%- if total_saved > 0 -%}<div class="summary-row summary-row--save"><span>Total discount</span><span>&minus;{{ total_saved | money }}</span></div>{%- endif -%}
+          <div class="summary-row"><span>Shipping</span><span>{% if free_shipping %}<b class="summary-free">Free</b>{% else %}<span class="muted" style="font-size:.76rem">At checkout</span>{% endif %}</span></div>
+          <div class="subtotal-row summary-row--total"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        </div>
+        <a class="btn btn--full btn--ghost" href="{{ routes.cart_url }}" style="margin-bottom:8px;min-height:42px">{{ 'cart.title' | t }}</a>
         <form id="DrawerCheckout" action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="btn btn--full">{{ 'cart.checkout' | t }}</button></form>
-        <button type="button" class="link-arrow" data-close style="margin-top:12px;display:block;margin-inline:auto">{{ 'cart.continue' | t }}</button>
       </div>
     {%- endif -%}
   </div>

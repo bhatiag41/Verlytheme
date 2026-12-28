@@ -1,15 +1,17 @@
-<section class="section offers-tabs" style="padding-block:40px">
+<section class="section offers-tabs offers-tabs--strip" style="padding-block:18px 42px">
   <div class="container">
-    <div class="section-head center"><h2>{{ section.settings.heading }} <em>{{ section.settings.accent }}</em></h2></div>
-    <div class="otabs">
-      {%- for b in section.blocks -%}<button type="button" data-otab="{{ b.id }}" aria-pressed="{{ forloop.first }}" {{ b.shopify_attributes }}>{{ b.settings.label }}</button>{%- endfor -%}
+    <div class="offers-strip__head">
+      <h2>{{ section.settings.heading }} <em>{{ section.settings.accent }}</em></h2>
+      <div class="otabs otabs--compact">
+        {%- for b in section.blocks -%}<button type="button" data-otab="{{ b.id }}" aria-pressed="{{ forloop.first }}" {{ b.shopify_attributes }}>{{ b.settings.label }}</button>{%- endfor -%}
+      </div>
     </div>
     {%- for b in section.blocks -%}
       {%- assign col = b.settings.collection -%}
       {%- if col == blank -%}{%- assign col = collections['all'] -%}{%- endif -%}
       {%- assign limit = b.settings.under | default: 0 | times: 100 -%}
       {%- assign n = 0 -%}
-      <div class="otabs__panel" data-opanel="{{ b.id }}"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="offers-strip__rail" data-opanel="{{ b.id }}"{% unless forloop.first %} hidden{% endunless %}>
         {%- for p in col.products -%}
           {%- assign ok = p.available -%}
           {%- if settings.gift_one_product != blank and p.id == settings.gift_one_product.id -%}{%- assign ok = false -%}{%- endif -%}
@@ -17,9 +19,21 @@
           {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
           {%- if b.settings.show == 'drop' and p.compare_at_price <= p.price -%}{%- assign ok = false -%}{%- endif -%}
           {%- if b.settings.show == 'under' and limit > 0 and p.price > limit -%}{%- assign ok = false -%}{%- endif -%}
-          {%- if ok and n < 8 -%}{%- assign n = n | plus: 1 -%}{% render 'product-card', product: p %}{%- endif -%}
+          {%- if ok and n < 10 -%}
+            {%- assign n = n | plus: 1 -%}
+            <div class="offer-mini">
+              <a href="{{ p.url }}" class="offer-mini__img">
+                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 72, height: 72, alt: p.title }}{%- else -%}{% render 'placeholder' %}{%- endif -%}
+              </a>
+              <div class="offer-mini__info">
+                <a href="{{ p.url }}" class="offer-mini__title">{{ p.title }}</a>
+                {% render 'price', product: p, show_from: false %}
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm offer-mini__btn" data-quick-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
+            </div>
+          {%- endif -%}
         {%- endfor -%}
-        {%- if n == 0 -%}<p class="muted">New offers coming soon.</p>{%- endif -%}
+        {%- if n == 0 -%}<p class="muted" style="font-size:.86rem;margin:8px 0">New offers coming soon.</p>{%- endif -%}
       </div>
     {%- endfor -%}
   </div>

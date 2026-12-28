@@ -1,23 +1,93 @@
+{%- liquid
+  assign mrp_total = 0
+  assign gift_total = 0
+  for item in cart.items
+    assign mrp_unit = item.original_price
+    if item.variant.compare_at_price > mrp_unit
+      assign mrp_unit = item.variant.compare_at_price
+    endif
+    assign mrp_line = mrp_unit | times: item.quantity
+    assign mrp_total = mrp_total | plus: mrp_line
+    if item.properties._gift
+      assign gift_total = gift_total | plus: item.final_line_price
+    endif
+  endfor
+  assign total_saved = mrp_total | minus: cart.total_price
+  if total_saved < 0
+    assign total_saved = 0
+  endif
+  assign free_ship_t = settings.free_shipping_threshold | default: 0 | times: 100
+  assign eligible_total = cart.total_price | minus: gift_total
+  assign free_shipping = false
+  if free_ship_t > 0 and eligible_total >= free_ship_t
+    assign free_shipping = true
+  endif
+-%}
 <section class="container" data-cart-page-section="{{ section.id }}">
   <div class="page-title"><h1>{{ 'cart.title' | t }}</h1></div>
   {%- if cart.item_count > 0 -%}
-    <form action="{{ routes.cart_url }}" method="post" class="cartpg" data-cart-page>
+    <div class="cartpg-gift">{% render 'gift-wrap', form_id: 'CartPageCheckout' %}</div>
+    <form id="CartPageCheckout" action="{{ routes.cart_url }}" method="post" class="cartpg" data-cart-page>
       <div>{% render 'ship-bar' %}{% render 'cart-lines' %}</div>
       <div class="cartpg__summary">
-        {% render 'gift-wrap' %}
-        {%- if settings.cart_note and settings.enable_gift == false -%}
-          <label for="CartNote">{{ 'cart.gift_note' | t }}</label>
-          <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
-          <div style="height:18px"></div>
+        <h2 class="cartpg__sum-title">Summary</h2>
+
+        {%- if section.settings.promo_text != blank or section.settings.promo_code != blank -%}
+          <div class="discount-promo">
+            {%- if section.settings.promo_text != blank -%}<p class="discount-promo__text">{{ section.settings.promo_text }}</p>{%- endif -%}
+            {%- if section.settings.promo_code != blank -%}
+              <div class="discount-promo__code">
+                <span>Use code: <b>{{ section.settings.promo_code }}</b></span>
+                <button type="button" class="link-arrow" data-copy-code="{{ section.settings.promo_code | escape }}">Copy</button>
+              </div>
+            {%- endif -%}
+          </div>
         {%- endif -%}
-        <div class="subtotal-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+
+        <div class="discount-box" data-discount-form data-redirect="{{ routes.cart_url }}">
+          <label for="CartDiscountCode" class="visually-hidden">Discount code</label>
+          <input type="text" id="CartDiscountCode" data-discount-input placeholder="Enter discount code" autocomplete="off">
+          <button type="button" class="btn btn--sm" data-discount-apply>Apply</button>
+        </div>
+        <p class="discount-msg" data-discount-msg role="status" hidden></p>
+
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <div class="cart-discounts">
+            {%- for d in cart.cart_level_discount_applications -%}
+              <div class="cart-discount-pill"><span>{{ d.title }}</span><b>&minus;{{ d.total_allocated_amount | money }}</b></div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if settings.cart_note and settings.enable_gift == false -%}
+          <label for="CartNote" style="margin-top:12px">{{ 'cart.gift_note' | t }}</label>
+          <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+        {%- endif -%}
+
+        <div class="summary-rows">
+          <div class="summary-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ mrp_total | money }}</span></div>
+          {%- if total_saved > 0 -%}
+            <div class="summary-row summary-row--save"><span>Total discount</span><span>&minus;{{ total_saved | money }}</span></div>
+          {%- endif -%}
+          <div class="summary-row"><span>Shipping</span><span>{% if free_shipping %}<b class="summary-free">Free</b>{% else %}<span class="muted" style="font-size:.82rem">At checkout</span>{% endif %}</span></div>
+          <div class="subtotal-row summary-row--total"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        </div>
+
         <p class="muted" style="font-size:.78rem">{{ 'cart.taxes_shipping' | t }}{% if settings.show_cod %} · {{ settings.cod_message }}{% endif %}</p>
         <button type="submit" name="checkout" class="btn btn--full">{{ 'cart.checkout' | t }}</button>
-        <p style="text-align:center;margin-top:14px"><a class="link-arrow" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+        <p style="text-align:center;margin-top:14px;margin-bottom:0"><a class="link-arrow" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
       </div>
     </form>
   {%- else -%}
     <div class="empty"><h3>{{ 'cart.empty' | t }}</h3><p class="muted">{{ 'cart.empty_text' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
   {%- endif -%}
 </section>
-{% schema %}{ "name": "Cart page" }{% endschema %}
+{% schema %}
+{
+  "name": "Cart page",
+  "settings": [
+    { "type": "text", "id": "promo_text", "label": "Discount offer message (optional)" },
+    { "type": "text", "id": "promo_code", "label": "Promo code to display (optional)" }
+  ]
+}
+{% endschema %}

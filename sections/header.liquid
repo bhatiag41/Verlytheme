@@ -54,17 +54,31 @@
         {%- assign wish_url = routes.search_url | append: '?view=wishlist' -%}
         <a href="{{ section.settings.wishlist_url | default: wish_url }}" class="icon-btn" aria-label="{{ 'general.wishlist' | t }}">{% render 'icon', name: 'heart' %}<span class="count" data-wish-count data-zero="true">0</span></a>
       {%- endif -%}
-      {%- if shop.customer_accounts_enabled -%}
+      {%- if customer -%}
         <a href="{{ routes.account_url }}" class="icon-btn" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'user' %}</a>
+      {%- else -%}
+        <button type="button" class="icon-btn" data-open="LoginModal" aria-controls="LoginModal" aria-label="{{ 'customer.login' | t }}">{% render 'icon', name: 'user' %}</button>
       {%- endif -%}
       <a href="{{ routes.cart_url }}" class="icon-btn" data-open="CartDrawer" aria-label="{{ 'general.bag' | t }}" aria-controls="CartDrawer">{% render 'icon', name: 'bag' %}<span class="count" data-cart-count data-zero="{% if cart.item_count == 0 %}true{% else %}false{% endif %}">{{ cart.item_count }}</span></a>
     </div>
   </div>
   <div class="container header__search">
     {%- assign terms = section.settings.search_terms | default: 'earrings, necklaces, rings, bracelets, gift sets' -%}
-    <button type="button" class="searchbar" data-open="SearchModal" aria-controls="SearchModal" aria-label="{{ 'general.search' | t }}">
-      {% render 'icon', name: 'search' %}<span aria-hidden="true">Search for <span class="searchbar__term" data-search-terms="{{ terms | escape }}">{{ terms | split: ',' | first }}</span></span>
-    </button>
+    <div class="search-inline" data-search-inline>
+      <form class="searchbar searchbar--inline" action="{{ routes.search_url }}" method="get" role="search">
+        {% render 'icon', name: 'search' %}
+        <div class="searchbar__field">
+          <label for="HeaderSearchInput" class="visually-hidden">{{ 'general.search' | t }}</label>
+          <input type="search" id="HeaderSearchInput" name="q" autocomplete="off" data-search-input aria-label="{{ 'general.search' | t }}">
+          <span class="searchbar__placeholder" aria-hidden="true">Search for <span class="searchbar__term" data-search-terms="{{ terms | escape }}">{{ terms | split: ',' | first }}</span></span>
+        </div>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="button" class="searchbar__clear" data-search-clear aria-label="{{ 'general.close' | t }}" hidden>{% render 'icon', name: 'close' %}</button>
+      </form>
+      <div class="search-inline__panel" data-search-panel aria-live="polite">
+        <div class="search-inline__inner" data-search-results></div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -96,9 +110,10 @@
     {%- endif -%}
     {%- if settings.enable_wishlist -%}{%- assign wish_url = routes.search_url | append: '?view=wishlist' -%}<a href="{{ section.settings.wishlist_url | default: wish_url }}">{{ 'general.wishlist' | t }}</a>{%- endif -%}
     <div class="mobile-nav__meta">
-      {%- if shop.customer_accounts_enabled -%}
-        {%- if customer -%}<a href="{{ routes.account_url }}" style="font-family:var(--f-body);font-size:.95rem;border:0;padding:0;color:var(--c-text)">{{ 'general.account' | t }}</a>
-        {%- else -%}<a href="{{ routes.account_login_url }}" style="font-family:var(--f-body);font-size:.95rem;border:0;padding:0;color:var(--c-text)">{{ 'customer.login' | t }}</a>{%- endif -%}
+      {%- if customer -%}
+        <a href="{{ routes.account_url }}" style="font-family:var(--f-body);font-size:.95rem;border:0;padding:0;color:var(--c-text)">{{ 'general.account' | t }}</a>
+      {%- else -%}
+        <button type="button" data-open="LoginModal" aria-controls="LoginModal" style="font-family:var(--f-body);font-size:.95rem;border:0;padding:0;color:var(--c-text);text-align:left">{{ 'customer.login' | t }}</button>
       {%- endif -%}
     </div>
   </div>

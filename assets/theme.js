@@ -153,6 +153,27 @@
       }
       return;
     }
+    if ((t = e.target.closest('[data-auth-tab]'))) {
+      var mode = t.getAttribute('data-auth-tab');
+      switchAuth(mode);
+      return;
+    }
+    if ((t = e.target.closest('[data-auth-switch]'))) {
+      switchAuth(t.getAttribute('data-auth-switch'));
+      return;
+    }
+    if ((t = e.target.closest('[data-copy-code]'))) {
+      e.preventDefault();
+      var code = t.getAttribute('data-copy-code');
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { toast('Code copied: ' + code); }, function () { toast(code); });
+      else toast(code);
+      return;
+    }
+    if ((t = e.target.closest('[data-discount-apply]'))) {
+      e.preventDefault();
+      applyDiscount(t.closest('[data-discount-form]'));
+      return;
+    }
     if ((t = e.target.closest('[data-announce-dir]'))) { announceStep(parseInt(t.getAttribute('data-announce-dir'), 10)); return; }
   });
   document.addEventListener('change', function (e) {
@@ -190,21 +211,77 @@
   }
   announceAuto();
 
-  /* ---------- Search ---------- */
-  var sInput = $('[data-search-input]'), sResults = $('[data-search-results]');
+  /* ---------- Inline expanding search ---------- */
+  var sWrap = $('[data-search-inline]'), sInput = $('[data-search-input]', sWrap || document), sResults = $('[data-search-results]', sWrap || document), sClear = $('[data-search-clear]', sWrap || document);
+  function setSearchOpen(on) {
+    if (!sWrap) return;
+    sWrap.classList.toggle('is-open', on);
+  }
+  function syncSearchState() {
+    if (!sWrap || !sInput) return;
+    var has = sInput.value.trim().length > 0;
+    sWrap.classList.toggle('has-value', has);
+    if (sClear) sClear.hidden = !has;
+  }
   if (sInput && sResults) {
     var doSearch = debounce(function () {
       var q = sInput.value.trim();
+      syncSearchState();
       if (q.length < 2) { sResults.innerHTML = ''; return; }
+      setSearchOpen(true);
       fetch(V.routes.suggest + '?q=' + encodeURIComponent(q) + '&resources[type]=product,collection,query&resources[limit]=4&resources[options][unavailable_products]=last&section_id=predictive-search')
         .then(function (r) { return r.text(); })
         .then(function (html) {
           var el = $('[data-predictive]', parse(html));
           sResults.innerHTML = el ? el.innerHTML : '';
+          setSearchOpen(true);
         }).catch(function () {});
-    }, 250);
+    }, 220);
+    sInput.addEventListener('focus', function () { setSearchOpen(true); syncSearchState(); });
     sInput.addEventListener('input', doSearch);
+    sInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setSearchOpen(false); sInput.blur(); } });
+    if (sClear) sClear.addEventListener('click', function () { sInput.value = ''; sResults.innerHTML = ''; syncSearchState(); sInput.focus(); });
+    document.addEventListener('click', function (e) { if (sWrap && !sWrap.contains(e.target)) setSearchOpen(false); });
   }
+
+  /* ---------- Login popup ---------- */
+  function switchAuth(mode) {
+    var modal = $('#LoginModal'); if (!modal) return;
+    $$('[data-auth-tab]', modal).forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-auth-tab') === mode); });
+    $$('[data-auth-panel]', modal).forEach(function (p) { p.hidden = p.getAttribute('data-auth-panel') !== mode; });
+  }
+  (function () {
+    var modal = $('#LoginModal'); if (!modal) return;
+    var err = $('[data-auth-error]', modal);
+    if (err) {
+      switchAuth(err.getAttribute('data-auth-error') || 'login');
+      openPanel(modal);
+    } else if (location.hash === '#login' || location.hash === '#register' || location.hash === '#recover') {
+      switchAuth(location.hash.slice(1));
+      openPanel(modal);
+    }
+  })();
+
+  /* ---------- Discount code apply ---------- */
+  function applyDiscount(box) {
+    if (!box) return;
+    var inp = $('[data-discount-input]', box), msg = box.nextElementSibling && box.nextElementSibling.matches('[data-discount-msg]') ? box.nextElementSibling : null;
+    var code = inp ? inp.value.trim() : '';
+    if (!code) {
+      if (msg) { msg.textContent = 'Please enter a discount code.'; msg.hidden = false; }
+      if (inp) inp.focus();
+      return;
+    }
+    var redirect = box.getAttribute('data-redirect') || V.routes.cart;
+    if (msg) { msg.textContent = 'Applying code…'; msg.hidden = false; }
+    location.href = V.routes.root + 'discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(redirect);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches('[data-discount-input]')) {
+      e.preventDefault();
+      applyDiscount(e.target.closest('[data-discount-form]'));
+    }
+  });
 
   /* ---------- Wishlist ---------- */
   function getWish() { try { return JSON.parse(localStorage.getItem('verly_wishlist') || '[]'); } catch (e) { return []; } }
@@ -523,12 +600,8 @@ document.addEventListener('click', function (e) {
   var el = document.querySelector('[data-search-terms]');
   if (!el) return;
   var words = el.getAttribute('data-search-terms').split(',').map(function (w) { return w.trim(); }).filter(Boolean);
-  var input = document.querySelector('[data-search-input]');
   var i = 0;
-  function show() {
-    el.textContent = words[i];
-    if (input) input.placeholder = 'Search for ' + words[i];
-  }
+  function show() { el.textContent = words[i]; }
   show();
   if (words.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(function () {

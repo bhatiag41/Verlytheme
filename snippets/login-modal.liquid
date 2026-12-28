@@ -1,0 +1,50 @@
+<div class="modal auth-modal" id="LoginModal" role="dialog" aria-modal="true" aria-label="{{ 'customer.login' | t }}" aria-hidden="true">
+  <div class="modal__box auth-modal__box">
+    <button type="button" class="icon-btn modal__close" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    <div class="auth-modal__body">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" role="tab" data-auth-tab="login" aria-selected="true">{{ 'customer.login' | t }}</button>
+        <button type="button" role="tab" data-auth-tab="register" aria-selected="false">{{ 'customer.register' | t }}</button>
+      </div>
+
+      <div data-auth-panel="login">
+        <h2 class="auth-modal__title">{{ 'customer.login' | t }}</h2>
+        {%- form 'customer_login', novalidate: 'novalidate' -%}
+          {%- if form.errors -%}<div data-auth-error="login">{% render 'form-errors', form: form %}</div>{%- endif -%}
+          <div class="field"><label for="ModalLoginEmail">{{ 'customer.email' | t }}</label><input type="email" name="customer[email]" id="ModalLoginEmail" autocomplete="email" required data-autofocus></div>
+          {%- if form.password_needed -%}
+            <div class="field"><label for="ModalLoginPassword">{{ 'customer.password' | t }}</label><input type="password" name="customer[password]" id="ModalLoginPassword" autocomplete="current-password" required></div>
+            <p class="auth-modal__aux"><button type="button" class="link-arrow" data-auth-switch="recover">{{ 'customer.forgot' | t }}</button></p>
+          {%- endif -%}
+          <button type="submit" class="btn btn--full">{{ 'customer.login' | t }}</button>
+        {%- endform -%}
+      </div>
+
+      <div data-auth-panel="register" hidden>
+        <h2 class="auth-modal__title">{{ 'customer.register' | t }}</h2>
+        {%- form 'create_customer', novalidate: 'novalidate' -%}
+          {%- if form.errors -%}<div data-auth-error="register">{% render 'form-errors', form: form %}</div>{%- endif -%}
+          <div class="auth-modal__row">
+            <div class="field"><label for="ModalFirstName">{{ 'customer.first_name' | t }}</label><input type="text" name="customer[first_name]" id="ModalFirstName" autocomplete="given-name"></div>
+            <div class="field"><label for="ModalLastName">{{ 'customer.last_name' | t }}</label><input type="text" name="customer[last_name]" id="ModalLastName" autocomplete="family-name"></div>
+          </div>
+          <div class="field"><label for="ModalRegEmail">{{ 'customer.email' | t }}</label><input type="email" name="customer[email]" id="ModalRegEmail" autocomplete="email" required></div>
+          <div class="field"><label for="ModalRegPassword">{{ 'customer.password' | t }}</label><input type="password" name="customer[password]" id="ModalRegPassword" autocomplete="new-password" required></div>
+          <button type="submit" class="btn btn--full">{{ 'customer.register' | t }}</button>
+        {%- endform -%}
+      </div>
+
+      <div data-auth-panel="recover" hidden>
+        <h2 class="auth-modal__title">{{ 'customer.recover_title' | t }}</h2>
+        <p class="muted" style="font-size:.88rem;margin-bottom:16px">{{ 'customer.recover_text' | t }}</p>
+        {%- form 'recover_customer_password' -%}
+          {%- if form.errors -%}<div data-auth-error="recover">{% render 'form-errors', form: form %}</div>{%- endif -%}
+          {%- if form.posted_successfully? -%}<p class="form-msg" role="status" data-auth-error="recover">Check your email for a reset link.</p>{%- endif -%}
+          <div class="field"><label for="ModalRecoverEmail">{{ 'customer.email' | t }}</label><input type="email" name="email" id="ModalRecoverEmail" autocomplete="email" required></div>
+          <button type="submit" class="btn btn--full">{{ 'customer.send' | t }}</button>
+          <p class="auth-modal__aux" style="text-align:center;margin-top:16px"><button type="button" class="link-arrow" data-auth-switch="login">{{ 'customer.back_to_login' | t }}</button></p>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>
