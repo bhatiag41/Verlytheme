@@ -3,15 +3,58 @@
 {%- if section.settings.heading != blank -%}<div class="section-head center"><h2>{{ section.settings.heading }}</h2></div>{%- endif -%}
 {%- assign p = section.settings.product -%}
 {%- if p != blank -%}{%- assign v = p.selected_or_first_available_variant -%}
-<div class="feature"><div class="rail feature__media">{%- for m in p.media limit: 4 -%}{{ m.preview_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: p.title }}{%- endfor -%}</div>
-<div><h3><a href="{{ p.url }}">{{ p.title }}</a></h3>{% render 'rating', product: p, style: 'stars' %}{% render 'price', product: p %}{%- form 'product', p -%}
-{%- if p.has_only_default_variant -%}<input type="hidden" name="id" value="{{ v.id }}">{%- else -%}<label for="F-{{ section.id }}">Choose option</label><select id="F-{{ section.id }}" name="id">{%- for x in p.variants -%}<option value="{{ x.id }}"{% if x.id == v.id %} selected{% endif %}{% unless x.available %} disabled{% endunless %}>{{ x.title }} – {{ x.price | money }}</option>{%- endfor -%}</select>{%- endif -%}
-<div class="pdp__actions"><input type="number" name="quantity" value="1" min="1" aria-label="Quantity" style="width:90px"><button class="btn" type="submit"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to bag{% else %}Sold out{% endif %}</button></div>
-{%- endform -%}
-<p><a class="link-arrow" href="{{ p.url }}">View full details</a></p></div></div>
+<div class="feature" data-spotlight>
+  <div class="feature__media-wrap">
+    <div class="rail feature__media">
+      {%- for m in p.media limit: 4 -%}{{ m.preview_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: p.title }}{%- endfor -%}
+    </div>
+  </div>
+  <div class="feature__info">
+    <h3 class="feature__title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    {% render 'rating', product: p, style: 'stars' %}
+    <div class="feature__price">{% render 'price', product: p, show_from: false %}</div>
+    {%- form 'product', p, class: 'feature__form', data-spotlight-form: '' -%}
+      {%- if p.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ v.id }}">
+      {%- else -%}
+        <div class="feature__opt">
+          <label for="F-{{ section.id }}">Choose option</label>
+          <select id="F-{{ section.id }}" name="id">
+            {%- for x in p.variants -%}
+              <option value="{{ x.id }}"{% if x.id == v.id %} selected{% endif %}{% unless x.available %} disabled{% endunless %}>{{ x.title }} – {{ x.price | money }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+      <div class="feature__actions">
+        <div class="qty">
+          <button type="button" data-spot-step="-1" aria-label="Decrease quantity">&minus;</button>
+          <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+          <button type="button" data-spot-step="1" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn feature__btn" type="submit"{% unless v.available %} disabled{% endunless %}>{% if v.available %}{{ 'products.add_to_bag' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</button>
+      </div>
+    {%- endform -%}
+    <p class="feature__more"><a class="link-arrow" href="{{ p.url }}">{{ 'products.view_details' | t }}</a></p>
+  </div>
+</div>
 {%- else -%}<div class="empty-note">Choose a product in the theme editor.</div>{%- endif -%}
 </div>
 </section>
+<script>
+if (!window.__verlySpotInit) {
+  window.__verlySpotInit = true;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-spot-step]');
+    if (!b) return;
+    var box = b.closest('.qty');
+    var inp = box && box.querySelector('input[name="quantity"]');
+    if (!inp) return;
+    var next = Math.max(1, (parseInt(inp.value, 10) || 1) + parseInt(b.getAttribute('data-spot-step'), 10));
+    inp.value = next;
+  });
+}
+</script>
 {% schema %}
 {
  "name": "Featured product",
@@ -35,7 +78,7 @@
    "max": 160,
    "step": 4,
    "unit": "px",
-   "default": 56
+   "default": 40
   },
   {
    "type": "range",
@@ -45,7 +88,7 @@
    "max": 160,
    "step": 4,
    "unit": "px",
-   "default": 56
+   "default": 40
   }
  ],
  "presets": [

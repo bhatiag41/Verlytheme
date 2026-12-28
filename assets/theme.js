@@ -569,6 +569,19 @@
   });
   tidyGift();
 
+  /* ---------- Spotlight AJAX add to bag ---------- */
+  document.addEventListener('submit', function (e) {
+    var sf = e.target.closest('[data-spotlight-form]');
+    if (!sf) return;
+    e.preventDefault();
+    var btn = $('[type=submit]', sf), idEl = $('[name=id]', sf), qtyEl = $('[name=quantity]', sf);
+    if (!idEl || (btn && btn.disabled)) return;
+    var q = Math.max(1, parseInt(qtyEl && qtyEl.value, 10) || 1);
+    if (btn) btn.disabled = true;
+    cartAdd([{ id: parseInt(idEl.value, 10), quantity: q }], { trigger: btn })
+      .catch(function () {}).then(function () { if (btn) btn.disabled = false; });
+  });
+
   /* ---------- Init ---------- */
   function initAll(root) {
     $$('[data-carousel]', root).forEach(initCarousel);
@@ -595,17 +608,37 @@ document.addEventListener('click', function (e) {
   else { say(url); }
 });
 
-/* Search bar: rotating "Search for ..." words */
+/* Search bar: typewriter "Search for ..." words */
 (function () {
   var el = document.querySelector('[data-search-terms]');
   if (!el) return;
   var words = el.getAttribute('data-search-terms').split(',').map(function (w) { return w.trim(); }).filter(Boolean);
-  var i = 0;
-  function show() { el.textContent = words[i]; }
-  show();
+  if (!words.length) return;
+  el.textContent = words[0];
   if (words.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(function () {
-    el.classList.add('is-out');
-    setTimeout(function () { i = (i + 1) % words.length; show(); el.classList.remove('is-out'); }, 250);
-  }, 2400);
+  var wi = 0, ci = words[0].length, deleting = true;
+  function tick() {
+    var word = words[wi];
+    if (deleting) {
+      ci -= 1;
+      el.textContent = word.slice(0, ci);
+      if (ci <= 0) {
+        deleting = false;
+        wi = (wi + 1) % words.length;
+        setTimeout(tick, 280);
+      } else {
+        setTimeout(tick, 45);
+      }
+    } else {
+      ci += 1;
+      el.textContent = word.slice(0, ci);
+      if (ci >= word.length) {
+        deleting = true;
+        setTimeout(tick, 1400);
+      } else {
+        setTimeout(tick, 85);
+      }
+    }
+  }
+  setTimeout(tick, 1200);
 })();

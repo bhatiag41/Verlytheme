@@ -127,8 +127,8 @@
       "settings": {
         "eyebrow": "Shop by category",
         "heading": "Find your sparkle",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "new_arrivals": {
@@ -139,8 +139,8 @@
         "collection": "new-arrivals",
         "limit": 8,
         "button_label": "View all",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "moods": {
@@ -207,8 +207,8 @@
       ],
       "settings": {
         "heading": "Shop the mood",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "trending": {
@@ -251,8 +251,8 @@
       ],
       "settings": {
         "heading": "Trending this week",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "spotlight": {
@@ -260,8 +260,8 @@
       "settings": {
         "heading": "In the spotlight",
         "product": "multicolour-stone-drop-pendant-necklace",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "necklaces": {
@@ -271,8 +271,8 @@
         "collection": "necklace",
         "limit": 6,
         "swipe": false,
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "gram": {
@@ -311,8 +311,8 @@
       ],
       "settings": {
         "heading": "Shop by gram",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "hot": {
@@ -322,8 +322,8 @@
         "collection": "",
         "limit": 6,
         "swipe": true,
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "photos": {
@@ -359,8 +359,8 @@
       ],
       "settings": {
         "heading": "Thanks for trusting Verly",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "rings": {
@@ -370,8 +370,8 @@
         "collection": "",
         "limit": 6,
         "swipe": false,
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "bestsellers": {
@@ -384,8 +384,8 @@
         "limit": 4,
         "button_label": "Shop all bestsellers",
         "background": "blush",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "reviews": {
@@ -409,8 +409,8 @@
         "eyebrow": "Kind words",
         "heading": "Loved by you",
         "background": "blush",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "campaign": {
@@ -454,8 +454,8 @@
       "settings": {
         "eyebrow": "Shop the look",
         "heading": "Styled by VERLY",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "story": {
@@ -489,8 +489,8 @@
         "button_link": "",
         "flip": false,
         "background": "plain",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "banners": {
@@ -533,8 +533,8 @@
       ],
       "settings": {
         "heading": "",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "gallery": {
@@ -589,8 +589,8 @@
         "eyebrow": "@verly",
         "heading": "Your world, your sparkle.",
         "handle": "Follow us on Instagram",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
     "service": {
@@ -625,8 +625,8 @@
       ],
       "settings": {
         "heading": "",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "newsletter": {
@@ -635,8 +635,8 @@
         "heading": "Good things sparkle. Your inbox should too.",
         "text": "Be first to know about new drops, gifting ideas and offers.",
         "background": "blush",
-        "padding_top": 96,
-        "padding_bottom": 96
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     }
   },

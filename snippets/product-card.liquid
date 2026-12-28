@@ -50,7 +50,11 @@
   </div>
     {%- if product.available -%}
       <div class="card__quick">
-        <button type="button" class="btn" data-quick-add="{{ product.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
+        {%- if product.variants.size == 1 -%}
+          <button type="button" class="btn" data-quick-add="{{ product.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
+        {%- else -%}
+          <button type="button" class="btn" data-quick-view="{{ product.handle }}">{{ 'general.add' | t }}</button>
+        {%- endif -%}
       </div>
     {%- endif -%}
 </article>

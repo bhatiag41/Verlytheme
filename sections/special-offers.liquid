@@ -29,7 +29,7 @@
                 <a href="{{ p.url }}" class="offer-mini__title">{{ p.title }}</a>
                 {% render 'price', product: p, show_from: false %}
               </div>
-              <button type="button" class="btn btn--ghost btn--sm offer-mini__btn" data-quick-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
+              {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm offer-mini__btn" data-quick-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>{%- else -%}<button type="button" class="btn btn--ghost btn--sm offer-mini__btn" data-quick-view="{{ p.handle }}">{{ 'general.add' | t }}</button>{%- endif -%}
             </div>
           {%- endif -%}
         {%- endfor -%}

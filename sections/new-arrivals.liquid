@@ -6,7 +6,7 @@
     <div class="section-head" data-reveal>
       <div>
         {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-        <h2>{{ section.settings.heading }}</h2>
+        <h2>{{ section.settings.heading }} <span class="head-badge" aria-hidden="true">new</span></h2>
       </div>
       <div style="display:flex;gap:22px;align-items:center">
         {%- if section.settings.button_label != blank -%}<a class="link-arrow" href="{{ col.url }}">{{ section.settings.button_label }}</a>{%- endif -%}

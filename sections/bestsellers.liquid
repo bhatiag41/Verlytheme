@@ -4,6 +4,7 @@
 <section class="section bg-{{ section.settings.background }}" style="{% render 'section-spacing', section: section %}">
   <div class="container best">
     <div class="best__lead" data-reveal>
+      <span class="best__ghost" aria-hidden="true">most loved</span>
       {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
       {% render 'floral-sep' %}
       <h2>{{ section.settings.heading }}</h2>

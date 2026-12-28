@@ -1,28 +1,40 @@
-<section class="section" style="{% render 'section-spacing', section: section %}">
+<section class="section cats-band" style="{% render 'section-spacing', section: section %}">
   <div class="container">
     <div class="section-head center" data-reveal>
       {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-      <h2>{{ section.settings.heading }}</h2>
+      <h2 class="cats-band__title"><span>Everyday</span> <span class="type-pill">{{ section.settings.heading }}</span> <span class="cats-band__star" aria-hidden="true">✦</span></h2>
     </div>
-    <div class="cats">
-      {%- for block in section.blocks -%}
-        {%- liquid
-          assign col = block.settings.collection
-          assign img = block.settings.image | default: col.image
-          assign title = block.settings.title | default: col.title
-          assign link = block.settings.link | default: col.url | default: routes.collections_url
-        -%}
-        <a class="cat" href="{{ link }}" data-reveal {{ block.shopify_attributes }}>
-          <div class="cat__media">
-            {%- if img -%}{{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 450, 600, 700', sizes: '(min-width: 900px) 18vw, 46vw', alt: title }}{%- else -%}{% render 'placeholder' %}{%- endif -%}
-          </div>
-          <div class="cat__body">
-            <h3 class="cat__title">{{ title }}</h3>
-            {%- if block.settings.description != blank -%}<p class="cat__desc">{{ block.settings.description }}</p>{%- endif -%}
-            <span class="cat__go">{{ 'general.shop_all' | t }}</span>
-          </div>
-        </a>
-      {%- endfor -%}
+    <div class="cats-stage">
+      <span class="edge-word edge-word--l" aria-hidden="true">verly edit</span>
+      <div class="cats cats--icons">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign col = block.settings.collection
+            assign title = block.settings.title | default: col.title
+            assign link = block.settings.link | default: col.url | default: routes.collections_url
+            assign t_low = title | downcase
+            assign icon_name = 'cat-sets'
+            if t_low contains 'earring'
+              assign icon_name = 'cat-earrings'
+            elsif t_low contains 'necklace' or t_low contains 'pendant' or t_low contains 'chain'
+              assign icon_name = 'cat-necklaces'
+            elsif t_low contains 'ring'
+              assign icon_name = 'cat-rings'
+            elsif t_low contains 'bracelet' or t_low contains 'bangle' or t_low contains 'cuff'
+              assign icon_name = 'cat-bracelets'
+            endif
+          -%}
+          <a class="cat cat--icon" href="{{ link }}" data-reveal {{ block.shopify_attributes }}>
+            <div class="cat__media cat__media--icon" aria-hidden="true">
+              {% render 'icon', name: icon_name %}
+            </div>
+            <div class="cat__body">
+              <h3 class="cat__title">{{ title }}</h3>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+      <span class="edge-word edge-word--r" aria-hidden="true">made to sparkle</span>
     </div>
   </div>
 </section>
