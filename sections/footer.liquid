@@ -9,11 +9,11 @@
               {%- if block.settings.text != blank -%}<div class="rte" style="max-width:36ch;font-size:.9rem">{{ block.settings.text }}</div>{%- endif -%}
               {%- if block.settings.email != blank -%}<p style="margin-top:12px;font-size:.9rem"><a href="mailto:{{ block.settings.email }}">{{ block.settings.email }}</a></p>{%- endif -%}
               {%- if block.settings.phone != blank -%}<p style="font-size:.9rem">{{ block.settings.phone }}</p>{%- endif -%}
-              <div class="footer__social">
+              <div class="footer__social{% if section.settings.original_social_colors %} footer__social--brand{% endif %}">
                 {%- assign socials = 'instagram,pinterest,facebook,youtube,whatsapp' | split: ',' -%}
                 {%- for s in socials -%}
                   {%- assign key = 'social_' | append: s -%}
-                  {%- if settings[key] != blank -%}<a href="{{ settings[key] }}" aria-label="{{ s | capitalize }}" target="_blank" rel="noopener">{% render 'icon', name: s %}</a>{%- endif -%}
+                  {%- if settings[key] != blank -%}<a href="{{ settings[key] }}" data-social="{{ s }}" aria-label="{{ s | capitalize }}" target="_blank" rel="noopener">{% render 'icon', name: s %}</a>{%- endif -%}
                 {%- endfor -%}
               </div>
             </div>
@@ -54,7 +54,8 @@
 {
   "name": "Footer",
   "settings": [
-    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true }
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "original_social_colors", "label": "Use original brand colors for social icons", "default": true }
   ],
   "blocks": [
     {

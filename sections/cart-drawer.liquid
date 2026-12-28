@@ -37,6 +37,16 @@
         {% render 'gift-wrap', form_id: 'DrawerCheckout' %}
         {%- assign pair = section.settings.upsell_collection -%}
         {%- if pair == blank -%}{%- assign pair = collections['all'] -%}{%- endif -%}
+        {%- assign seed_id = '' -%}
+        {%- assign exclude_ids = '' -%}
+        {%- for it in cart.items -%}
+          {%- assign exclude_ids = exclude_ids | append: it.product_id | append: ',' -%}
+          {%- if seed_id == blank and it.properties._gift == blank -%}
+            {%- assign seed_id = it.product_id -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if seed_id == blank and cart.items.first -%}{%- assign seed_id = cart.items.first.product_id -%}{%- endif -%}
+        {%- capture gift_ids -%}{{ settings.gift_product.id }},{{ settings.gift_one_product.id }},{{ settings.gift_two_product.id }}{%- endcapture -%}
         {%- assign shown = 0 -%}
         {%- capture upsell_html -%}
           {%- for p in pair.products -%}
@@ -58,7 +68,10 @@
             {%- endif -%}
           {%- endfor -%}
         {%- endcapture -%}
-        {%- if shown > 0 -%}<div class="upsell"><h4>Best paired with</h4>{{ upsell_html }}</div>{%- endif -%}
+        <div class="upsell" data-cart-upsell data-product-id="{{ seed_id }}" data-limit="3" data-recs-url="{{ routes.product_recommendations_url }}.json" data-exclude="{{ exclude_ids }}{{ gift_ids }}"{% if shown == 0 %} hidden{% endif %}>
+          <h4>Best paired with</h4>
+          <div data-cart-upsell-list>{{ upsell_html }}</div>
+        </div>
       {%- else -%}
         {% render 'ship-bar' %}
         <div class="cart-empty">
