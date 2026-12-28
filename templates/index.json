@@ -15,6 +15,7 @@
         "slide_XBTGmF": {
           "type": "slide",
           "settings": {
+            "cutout": true,
             "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.36.12_PM.jpg",
             "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.36.12_PM.jpg",
             "eyebrow": "",
@@ -26,6 +27,7 @@
         "slide_gQXnpf": {
           "type": "slide",
           "settings": {
+            "cutout": true,
             "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.03.08_PM_1a690aae-b542-46e9-8822-f5c968d5a849.png",
             "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.03.08_PM_1a690aae-b542-46e9-8822-f5c968d5a849.png",
             "eyebrow": "",
@@ -37,6 +39,7 @@
         "slide_3": {
           "type": "slide",
           "settings": {
+            "cutout": true,
             "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.32.17_PM.jpg",
             "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.32.17_PM_30a318b9-531f-42cf-8d12-8b999c742d07.jpg",
             "eyebrow": "Jewels that speak minimal",
@@ -75,6 +78,7 @@
           "type": "category",
           "settings": {
             "collection": "",
+            "icon": "auto",
             "title": "Earrings",
             "description": "",
             "link": ""
@@ -84,6 +88,7 @@
           "type": "category",
           "settings": {
             "collection": "",
+            "icon": "auto",
             "image": "shopify://shop_images/Golden_Butterfly_Pendant_on_Cream_Backdrop.png",
             "title": "Necklaces",
             "description": "",
@@ -94,6 +99,7 @@
           "type": "category",
           "settings": {
             "collection": "",
+            "icon": "auto",
             "image": "shopify://shop_images/Delicate_Golden_Butterfly_Ring.png",
             "title": "Rings",
             "description": "",
@@ -104,6 +110,7 @@
           "type": "category",
           "settings": {
             "collection": "",
+            "icon": "cat-bracelets",
             "title": "Stacks",
             "description": "",
             "link": ""
@@ -133,6 +140,54 @@
         "button_label": "View all",
         "padding_top": 32,
         "padding_bottom": 32
+      }
+    },
+    "price_corner": {
+      "type": "tile-links",
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹499",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=499"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹699",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=699"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹999",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=999"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹1499",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=1499"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Shop by price",
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "moods": {
@@ -255,11 +310,194 @@
         "padding_bottom": 28
       }
     },
+    "motifs": {
+      "type": "tile-links",
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Butterfly",
+            "link": "",
+            "path": "/search?q=butterfly&type=product"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Bow",
+            "link": "",
+            "path": "/search?q=bow&type=product"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Floral",
+            "link": "",
+            "path": "/search?q=floral&type=product"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Heart",
+            "link": "",
+            "path": "/search?q=heart&type=product"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Shop by motif",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "budget": {
+      "type": "tile-links",
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹699",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=699"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹999",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=999"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹1499",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=1499"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Gifting by budget",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
     "spotlight": {
       "type": "featured-product",
       "settings": {
         "heading": "In the spotlight",
         "product": "multicolour-stone-drop-pendant-necklace",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "l1": {
+          "type": "look",
+          "settings": {
+            "title": "Weekend brunch",
+            "text": "",
+            "product_1": "",
+            "x_1": 35,
+            "y_1": 37,
+            "product_2": "",
+            "x_2": 50,
+            "y_2": 49,
+            "product_3": "",
+            "x_3": 65,
+            "y_3": 61,
+            "product_4": "",
+            "x_4": 80,
+            "y_4": 73
+          }
+        }
+      },
+      "block_order": [
+        "l1"
+      ],
+      "settings": {
+        "eyebrow": "Shop the look",
+        "heading": "Styled by VERLY",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "review_BpNwci": {
+          "type": "review",
+          "settings": {
+            "quote": "This is example text showing how a customer review will appear. It could mention the finish, comfort, packaging or delivery, and runs a few lines so you can check the spacing.",
+            "product": "",
+            "author": "Vernon Bear",
+            "source": "Instagram",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_BpNwci"
+      ],
+      "settings": {
+        "eyebrow": "Kind words",
+        "heading": "Loved by you",
+        "background": "blush",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "photos": {
+      "type": "customer-photos",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {}
+        },
+        "b1": {
+          "type": "item",
+          "settings": {}
+        },
+        "b2": {
+          "type": "item",
+          "settings": {}
+        },
+        "b3": {
+          "type": "item",
+          "settings": {}
+        },
+        "b4": {
+          "type": "item",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "",
         "padding_top": 28,
         "padding_bottom": 28
       }
@@ -304,101 +542,6 @@
         "padding_bottom": 28
       }
     },
-    "photos": {
-      "type": "customer-photos",
-      "blocks": {
-        "b0": {
-          "type": "item",
-          "settings": {}
-        },
-        "b1": {
-          "type": "item",
-          "settings": {}
-        },
-        "b2": {
-          "type": "item",
-          "settings": {}
-        },
-        "b3": {
-          "type": "item",
-          "settings": {}
-        },
-        "b4": {
-          "type": "item",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ],
-      "settings": {
-        "heading": "",
-        "padding_top": 28,
-        "padding_bottom": 28
-      }
-    },
-    "reviews": {
-      "type": "testimonials",
-      "blocks": {
-        "review_BpNwci": {
-          "type": "review",
-          "settings": {
-            "quote": "This is example text showing how a customer review will appear. It could mention the finish, comfort, packaging or delivery, and runs a few lines so you can check the spacing.",
-            "product": "",
-            "author": "Vernon Bear",
-            "source": "Instagram",
-            "rating": 5
-          }
-        }
-      },
-      "block_order": [
-        "review_BpNwci"
-      ],
-      "settings": {
-        "eyebrow": "Kind words",
-        "heading": "Loved by you",
-        "background": "blush",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    },
-    "look": {
-      "type": "shop-the-look",
-      "blocks": {
-        "l1": {
-          "type": "look",
-          "settings": {
-            "title": "Weekend brunch",
-            "text": "",
-            "product_1": "",
-            "x_1": 35,
-            "y_1": 37,
-            "product_2": "",
-            "x_2": 50,
-            "y_2": 49,
-            "product_3": "",
-            "x_3": 65,
-            "y_3": 61,
-            "product_4": "",
-            "x_4": 80,
-            "y_4": 73
-          }
-        }
-      },
-      "block_order": [
-        "l1"
-      ],
-      "settings": {
-        "eyebrow": "Shop the look",
-        "heading": "Styled by VERLY",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    },
     "story": {
       "type": "brand-story",
       "blocks": {
@@ -432,6 +575,12 @@
         "background": "plain",
         "padding_top": 32,
         "padding_bottom": 32
+      }
+    },
+    "faqs": {
+      "type": "product-faq",
+      "settings": {
+        "heading": "FAQs"
       }
     },
     "service": {
@@ -478,131 +627,6 @@
         "background": "blush",
         "padding_top": 32,
         "padding_bottom": 32
-      }
-    },
-    "price_corner": {
-      "type": "tile-links",
-      "blocks": {
-        "b0": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹499",
-            "path": "/collections/all?filter.v.price.lte=499"
-          }
-        },
-        "b1": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹699",
-            "path": "/collections/all?filter.v.price.lte=699"
-          }
-        },
-        "b2": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹999",
-            "path": "/collections/all?filter.v.price.lte=999"
-          }
-        },
-        "b3": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹1499",
-            "path": "/collections/all?filter.v.price.lte=1499"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3"
-      ],
-      "settings": {
-        "heading": "Shop by price"
-      }
-    },
-    "motifs": {
-      "type": "tile-links",
-      "blocks": {
-        "b0": {
-          "type": "tile",
-          "settings": {
-            "label": "Butterfly",
-            "path": "/search?q=butterfly&type=product"
-          }
-        },
-        "b1": {
-          "type": "tile",
-          "settings": {
-            "label": "Bow",
-            "path": "/search?q=bow&type=product"
-          }
-        },
-        "b2": {
-          "type": "tile",
-          "settings": {
-            "label": "Floral",
-            "path": "/search?q=floral&type=product"
-          }
-        },
-        "b3": {
-          "type": "tile",
-          "settings": {
-            "label": "Heart",
-            "path": "/search?q=heart&type=product"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3"
-      ],
-      "settings": {
-        "heading": "Shop by motif"
-      }
-    },
-    "budget": {
-      "type": "tile-links",
-      "blocks": {
-        "b0": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹699",
-            "path": "/collections/all?filter.v.price.lte=699"
-          }
-        },
-        "b1": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹999",
-            "path": "/collections/all?filter.v.price.lte=999"
-          }
-        },
-        "b2": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹1499",
-            "path": "/collections/all?filter.v.price.lte=1499"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2"
-      ],
-      "settings": {
-        "heading": "Gifting by budget"
-      },
-      "disabled": true
-    },
-    "faqs": {
-      "type": "product-faq",
-      "settings": {
-        "heading": "FAQs"
       }
     }
   },
