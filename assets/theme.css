@@ -694,3 +694,25 @@ h2 em{color:var(--c-beni)}
 .drawer-offers h4 em{color:var(--c-beni);font-style:italic}
 .otabs--compact{justify-content:flex-start;margin-bottom:10px}
 .otabs--compact button{padding:8px 14px;font-size:.72rem}
+/* Custom VERLY scrollbars */
+*{scrollbar-width:thin;scrollbar-color:var(--c-sakura) var(--c-blush)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--c-blush);border-radius:999px}
+::-webkit-scrollbar-thumb{background:var(--c-sakura);border:2px solid var(--c-blush);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:var(--c-beni)}
+::-webkit-scrollbar-corner{background:transparent}
+.rail{padding:12px 6px 18px}
+.vtabs{padding:4px 4px 10px}
+.gallery__slides,.carousel__track,.cats{scrollbar-width:none}
+.gallery__slides::-webkit-scrollbar,.carousel__track::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
+/* Shop the mood: scrappy torn washi-tape labels */
+.mood-rail .rail{padding:18px 8px 26px}
+.mood-rail .tile{overflow:visible;padding:8px 8px 16px;border-radius:2px}
+.mood-rail .tile img,.mood-rail .tile .ph{border-radius:1px}
+.mood-rail .tile span{left:50%;right:auto;bottom:6px;width:max-content;max-width:calc(100% + 6px);padding:8px 20px;border-radius:0;background:transparent;color:var(--c-beni);font-family:var(--f-head);font-style:italic;font-weight:600;font-size:1.05rem;line-height:1.1;letter-spacing:.01em;white-space:nowrap;overflow:visible;transform:translateX(-50%);isolation:isolate;filter:drop-shadow(0 3px 4px rgba(23,7,7,.16));transition:transform .25s ease,rotate .25s ease}
+.mood-rail .tile span::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(176deg,color-mix(in srgb,var(--c-sakura) 92%,#fff),var(--c-sakura));clip-path:polygon(2% 4%,8% 0%,18% 5%,32% 1%,48% 4%,65% 0%,80% 3%,96% 1%,99% 22%,97% 46%,100% 68%,97% 95%,86% 99%,70% 94%,52% 100%,35% 95%,16% 100%,3% 94%,0% 72%,3% 44%,1% 20%)}
+.mood-rail .tile:nth-child(4n+1) span{rotate:-3deg}
+.mood-rail .tile:nth-child(4n+2) span{rotate:2.5deg}
+.mood-rail .tile:nth-child(4n+3) span{rotate:-1.8deg}
+.mood-rail .tile:nth-child(4n) span{rotate:3.2deg}
+.mood-rail .tile:hover span{rotate:0deg;transform:translateX(-50%) translateY(-2px) scale(1.03)}

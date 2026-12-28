@@ -1,4 +1,4 @@
-<section class="section" style="{% render 'section-spacing', section: section %}">
+<section class="section mood-rail" style="{% render 'section-spacing', section: section %}">
 <div class="container">
 {%- if section.settings.heading != blank -%}<div class="section-head center"><h2>{{ section.settings.heading }}</h2></div>{%- endif -%}
 <div class="rail">{%- for b in section.blocks -%}<a class="tile" href="{{ b.settings.link | default: routes.collections_url }}" {{ b.shopify_attributes }}>{%- if b.settings.image -%}{{ b.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: b.settings.title }}{%- else -%}{% render 'placeholder' %}{%- endif -%}<span>{{ b.settings.title }}</span></a>{%- endfor -%}</div>
