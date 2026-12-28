@@ -685,3 +685,12 @@ h2 em{color:var(--c-beni)}
 .review-form{max-width:520px;margin:24px auto 0;text-align:center}
 .review-form form{text-align:left;margin-top:18px}
 .review-form summary{list-style:none}
+/* Stars-only compact rating on cards */
+.rating--compact{margin:0;flex-shrink:0}
+.rating--compact .rating__stars{font-size:.82rem;letter-spacing:1px}
+/* Special offers inside cart drawer */
+.drawer-offers{margin-top:26px;padding-top:20px;border-top:1px solid var(--c-line)}
+.drawer-offers h4{font-size:1.3rem;margin-bottom:12px}
+.drawer-offers h4 em{color:var(--c-beni);font-style:italic}
+.otabs--compact{justify-content:flex-start;margin-bottom:10px}
+.otabs--compact button{padding:8px 14px;font-size:.72rem}

@@ -24,20 +24,6 @@
     {%- endfor -%}
   </div>
 </section>
-<script>
-if (!window.__verlyOffersInit) {
-  window.__verlyOffersInit = true;
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-otab]');
-    if (!t) return;
-    var s = t.closest('.offers-tabs');
-    if (!s) return;
-    s.querySelectorAll('[data-otab]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
-    s.querySelectorAll('[data-opanel]').forEach(function (p) { p.hidden = p.dataset.opanel !== t.dataset.otab; });
-    s.querySelectorAll('[data-reveal]').forEach(function (c) { c.classList.add('is-in'); });
-  });
-}
-</script>
 {% schema %}
 { "name": "Special offers tabs", "settings": [
   { "type": "text", "id": "heading", "label": "Heading", "default": "Special offers" },

@@ -48,13 +48,9 @@
       </div>
     {%- endif -%}
   </div>
-    {%- if product.available -%}
+    {%- if product.available and product.variants.size == 1 -%}
       <div class="card__quick">
-        {%- if product.variants.size == 1 -%}
-          <button type="button" class="btn" data-quick-add="{{ product.selected_or_first_available_variant.id }}">{{ 'products.quick_add' | t }}</button>
-        {%- else -%}
-          <button type="button" class="btn" data-quick-view="{{ product.handle }}">{{ 'products.choose_options' | t }}</button>
-        {%- endif -%}
+        <button type="button" class="btn" data-quick-add="{{ product.selected_or_first_available_variant.id }}">{{ 'products.quick_add' | t }}</button>
       </div>
     {%- endif -%}
 </article>

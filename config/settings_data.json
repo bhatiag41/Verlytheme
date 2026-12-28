@@ -17,7 +17,10 @@
    "cart-drawer": {
     "type": "cart-drawer",
     "settings": {
-     "upsell_collection": ""
+     "upsell_collection": "",
+     "show_offers": true,
+     "offer_collection": "",
+     "offer_under_price": 99
     }
    }
   },

@@ -12,23 +12,28 @@
         {% render 'gift-wrap', form_id: 'DrawerCheckout' %}
         {%- assign pair = section.settings.upsell_collection -%}
         {%- if pair == blank -%}{%- assign pair = collections['all'] -%}{%- endif -%}
-          {%- assign shown = 0 -%}
-          {%- capture upsell_html -%}
-            {%- for p in pair.products -%}
-              {%- assign in_cart = false -%}
-              {%- for it in cart.items -%}{%- if it.product_id == p.id -%}{%- assign in_cart = true -%}{%- endif -%}{%- endfor -%}
-              {%- if shown < 3 and p.available and in_cart == false and p.id != settings.gift_product.id and p.id != settings.gift_one_product.id and p.id != settings.gift_two_product.id -%}
+        {%- assign shown = 0 -%}
+        {%- capture upsell_html -%}
+          {%- for p in pair.products -%}
+            {%- assign in_cart = false -%}
+            {%- for it in cart.items -%}{%- if it.product_id == p.id -%}{%- assign in_cart = true -%}{%- endif -%}{%- endfor -%}
+            {%- if shown < 3 and p.available and in_cart == false -%}
+              {%- assign skip_gift = false -%}
+              {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign skip_gift = true -%}{%- endif -%}
+              {%- if settings.gift_one_product != blank and p.id == settings.gift_one_product.id -%}{%- assign skip_gift = true -%}{%- endif -%}
+              {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign skip_gift = true -%}{%- endif -%}
+              {%- unless skip_gift -%}
                 {%- assign shown = shown | plus: 1 -%}
                 <div class="upsell__item">
                   <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
                   <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{{ p.price | money }}</div>
-                  {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>
-                  {%- else -%}<a class="btn btn--ghost btn--sm" href="{{ p.url }}">{{ 'products.choose_options' | t }}</a>{%- endif -%}
+                  {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>{%- endif -%}
                 </div>
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endcapture -%}
-          {%- if shown > 0 -%}<div class="upsell"><h4>Best paired with</h4>{{ upsell_html }}</div>{%- endif -%}
+              {%- endunless -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if shown > 0 -%}<div class="upsell"><h4>Best paired with</h4>{{ upsell_html }}</div>{%- endif -%}
       {%- else -%}
         {% render 'ship-bar' %}
         <div class="cart-empty">
@@ -36,6 +41,60 @@
           <h3 style="margin-top:14px">{{ 'cart.empty' | t }}</h3>
           <p class="muted">{{ 'cart.empty_text' | t }}</p>
           <button type="button" class="btn" data-close>{{ 'cart.continue' | t }}</button>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_offers -%}
+        {%- assign offer_col = section.settings.offer_collection -%}
+        {%- if offer_col == blank -%}{%- assign offer_col = collections['all'] -%}{%- endif -%}
+        {%- assign under_rs = section.settings.offer_under_price | default: 99 -%}
+        {%- assign under_limit = under_rs | times: 100 -%}
+        <div class="drawer-offers offers-tabs">
+          <h4>Special offers <em>just for you</em></h4>
+          <div class="otabs otabs--compact">
+            <button type="button" data-otab="drawer-drop" aria-pressed="true">Price drop</button>
+            <button type="button" data-otab="drawer-under" aria-pressed="false">Under ₹{{ under_rs }}</button>
+          </div>
+          <div data-opanel="drawer-drop">
+            {%- assign d_count = 0 -%}
+            {%- for p in offer_col.products -%}
+              {%- assign ok = p.available -%}
+              {%- for it in cart.items -%}{%- if it.product_id == p.id -%}{%- assign ok = false -%}{%- endif -%}{%- endfor -%}
+              {%- if settings.gift_one_product != blank and p.id == settings.gift_one_product.id -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if p.compare_at_price <= p.price -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if ok and d_count < 4 -%}
+                {%- assign d_count = d_count | plus: 1 -%}
+                <div class="upsell__item">
+                  <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
+                  <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{% render 'price', product: p, show_from: false %}</div>
+                  {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>{%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if d_count == 0 -%}<p class="muted" style="font-size:.82rem;text-align:center;margin:12px 0">New offers coming soon.</p>{%- endif -%}
+          </div>
+          <div data-opanel="drawer-under" hidden>
+            {%- assign u_count = 0 -%}
+            {%- for p in offer_col.products -%}
+              {%- assign ok = p.available -%}
+              {%- for it in cart.items -%}{%- if it.product_id == p.id -%}{%- assign ok = false -%}{%- endif -%}{%- endfor -%}
+              {%- if settings.gift_one_product != blank and p.id == settings.gift_one_product.id -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if under_limit > 0 and p.price > under_limit -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if ok and u_count < 4 -%}
+                {%- assign u_count = u_count | plus: 1 -%}
+                <div class="upsell__item">
+                  <a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 60, height: 60, alt: '' }}{% endif %}</a>
+                  <div><a href="{{ p.url }}" style="font-weight:500">{{ p.title }}</a><br>{% render 'price', product: p, show_from: false %}</div>
+                  {%- if p.variants.size == 1 -%}<button type="button" class="btn btn--ghost btn--sm" data-upsell-add="{{ p.selected_or_first_available_variant.id }}">{{ 'general.add' | t }}</button>{%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if u_count == 0 -%}<p class="muted" style="font-size:.82rem;text-align:center;margin:12px 0">New offers coming soon.</p>{%- endif -%}
+          </div>
         </div>
       {%- endif -%}
     </div>
@@ -54,7 +113,10 @@
 {
   "name": "Cart drawer",
   "settings": [
-    { "type": "collection", "id": "upsell_collection", "label": "Suggested products collection (“Complete the look”)" }
+    { "type": "collection", "id": "upsell_collection", "label": "Suggested products collection (“Complete the look”)" },
+    { "type": "checkbox", "id": "show_offers", "label": "Show special offers in cart drawer", "default": true },
+    { "type": "collection", "id": "offer_collection", "label": "Special offers collection (empty = all products)" },
+    { "type": "number", "id": "offer_under_price", "label": "“Under ₹…” tab price limit", "default": 99 }
   ]
 }
 {% endschema %}

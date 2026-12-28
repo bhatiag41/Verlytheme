@@ -144,6 +144,15 @@
       tr.scrollBy({ left: parseInt(t.getAttribute('data-carousel-dir'), 10) * tr.clientWidth * .85, behavior: 'smooth' });
       return;
     }
+    if ((t = e.target.closest('[data-otab]'))) {
+      var s = t.closest('.offers-tabs');
+      if (s) {
+        $$('[data-otab]', s).forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
+        $$('[data-opanel]', s).forEach(function (p) { p.hidden = p.dataset.opanel !== t.dataset.otab; });
+        $$('[data-reveal]', s).forEach(function (c) { c.classList.add('is-in'); });
+      }
+      return;
+    }
     if ((t = e.target.closest('[data-announce-dir]'))) { announceStep(parseInt(t.getAttribute('data-announce-dir'), 10)); return; }
   });
   document.addEventListener('change', function (e) {

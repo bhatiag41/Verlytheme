@@ -7,7 +7,7 @@
 <div><h3><a href="{{ p.url }}">{{ p.title }}</a></h3>{% render 'rating', product: p, style: 'stars' %}{% render 'price', product: p %}{%- form 'product', p -%}
 {%- if p.has_only_default_variant -%}<input type="hidden" name="id" value="{{ v.id }}">{%- else -%}<label for="F-{{ section.id }}">Choose option</label><select id="F-{{ section.id }}" name="id">{%- for x in p.variants -%}<option value="{{ x.id }}"{% if x.id == v.id %} selected{% endif %}{% unless x.available %} disabled{% endunless %}>{{ x.title }} – {{ x.price | money }}</option>{%- endfor -%}</select>{%- endif -%}
 <div class="pdp__actions"><input type="number" name="quantity" value="1" min="1" aria-label="Quantity" style="width:90px"><button class="btn" type="submit"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to bag{% else %}Sold out{% endif %}</button></div>
-{{ form | payment_button }}{%- endform -%}
+{%- endform -%}
 <p><a class="link-arrow" href="{{ p.url }}">View full details</a></p></div></div>
 {%- else -%}<div class="empty-note">Choose a product in the theme editor.</div>{%- endif -%}
 </div>

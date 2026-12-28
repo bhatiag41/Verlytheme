@@ -61,7 +61,6 @@
         <div class="qty"><button type="button" data-step="-1" aria-label="Decrease quantity">&minus;</button><input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
         <button type="submit" class="btn" data-atc{% unless v.available %} disabled{% endunless %}><span data-atc-text>{% if v.available %}{{ 'products.add_to_bag' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span></button>
       </div>
-      {%- if section.settings.buy_now -%}{{ form | payment_button }}{%- endif -%}
     {%- endform -%}
 
     {% render 'offers' %}
@@ -105,7 +104,6 @@ if(m)box.querySelectorAll('.feats [data-material]').forEach(p=>p.hidden=p.datase
 </script>
 {% schema %}
 { "name": "Product page", "settings": [
-  { "type": "checkbox", "id": "buy_now", "label": "Show Buy it now button", "default": true },
   { "type": "richtext", "id": "shipping", "label": "Shipping & returns text (empty = store refund policy)" },
   { "type": "richtext", "id": "care", "label": "Jewellery care (hidden if empty)" }
 ] }
