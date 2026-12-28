@@ -1,29 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
- "current": {
-  "color_sakura": "#F1B0BD",
-  "color_beni": "#9B1B30",
-  "color_bg": "#FFFFFF",
-  "color_blush": "#FCEDEF",
-  "color_text": "#170707",
-  "color_gold": "#9B1B30",
-  "heading_font": "Bodoni Moda",
-  "body_font": "Jost",
-  "free_shipping_threshold": 499,
-  "gift_one_threshold": 699,
-  "gift_two_threshold": 1299,
-  "enable_gift": true,
-  "social_instagram": "https://www.instagram.com/verlythelabel/",
-  "sections": {
-   "cart-drawer": {
-    "type": "cart-drawer",
-    "settings": {
-     "upsell_collection": "",
-     "show_offers": true,
-     "offer_collection": "",
-     "offer_under_price": 99
-    }
-   }
-  },
-  "content_for_index": []
- }
+  "current": {
+    "color_sakura": "#F1B0BD",
+    "color_beni": "#9B1B30",
+    "color_bg": "#FFFFFF",
+    "color_blush": "#FCEDEF",
+    "color_text": "#170707",
+    "color_gold": "#9B1B30",
+    "heading_font": "Bodoni Moda",
+    "body_font": "Jost",
+    "free_shipping_threshold": 499,
+    "gift_one_threshold": 690,
+    "gift_two_threshold": 1299,
+    "gift_one_product": "golden-butterfly-ring",
+    "gift_two_product": "golden-butterfly-pendant-necklace",
+    "enable_gift": true,
+    "show_cod": false,
+    "social_instagram": "https://www.instagram.com/verlythelabel/",
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {
+          "upsell_collection": "necklace",
+          "show_offers": true,
+          "offer_collection": "",
+          "offer_under_price": 99
+        }
+      }
+    },
+    "content_for_index": []
+  }
 }
