@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -41,6 +50,8 @@
         "slide_3"
       ],
       "settings": {
+        "layout": "split",
+        "badge": "new drop ♡",
         "duration": 5,
         "eyebrow": "VERLYjEWELS",
         "heading": "Made to make every moment sparkle.",
@@ -52,9 +63,7 @@
         "align": "left",
         "overlay": 25,
         "height": 86,
-        "show_botanical": false,
-        "layout": "split",
-        "badge": "new drop ♡"
+        "show_botanical": false
       }
     },
     "categories": {
@@ -209,14 +218,14 @@
           "type": "item",
           "settings": {
             "title": "Bracelets",
-            "collection": ""
+            "collection": "watches"
           }
         },
         "b1": {
           "type": "item",
           "settings": {
             "title": "Necklaces",
-            "collection": ""
+            "collection": "necklace"
           }
         },
         "b2": {
@@ -230,7 +239,7 @@
           "type": "item",
           "settings": {
             "title": "Rings",
-            "collection": ""
+            "collection": "rings"
           }
         }
       },
@@ -250,7 +259,7 @@
       "type": "featured-product",
       "settings": {
         "heading": "In the spotlight",
-        "product": "",
+        "product": "multicolour-stone-drop-pendant-necklace",
         "padding_top": 56,
         "padding_bottom": 56
       }
@@ -259,7 +268,7 @@
       "type": "collection-row",
       "settings": {
         "heading": "Statement necklaces",
-        "collection": "",
+        "collection": "necklace",
         "limit": 6,
         "swipe": false,
         "padding_top": 56,
