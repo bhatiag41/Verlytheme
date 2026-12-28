@@ -902,15 +902,17 @@ h2 em{color:var(--c-beni)}
 @media(prefers-reduced-motion:reduce){.searchbar__term{animation:none;border-right:0}}
 
 
-.auth-modal__body [data-auth-panel="register"] .btn--full {
-  margin-top: 28px;
-  margin-bottom: 28px;
+
+.auth-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
 }
 
-/* Keep the close button in its original position */
-.auth-modal__box .modal__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 5;
+.auth-tabs button {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
 }
