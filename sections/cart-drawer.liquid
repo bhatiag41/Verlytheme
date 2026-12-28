@@ -24,17 +24,38 @@
   endif
 -%}
 <div class="drawer" id="CartDrawer" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" aria-hidden="true">
-  <div class="drawer__head">
-    <h2>{{ 'cart.title' | t }}</h2>
-    <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
-  </div>
   <div data-cart-inner data-cart-total-count="{{ cart.item_count }}" style="display:contents">
+    <div class="bag-top">
+      <button type="button" class="icon-btn bag-top__close" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      {% render 'ship-bar' %}
+    </div>
     <div class="drawer__body">
+      <h2 class="bag-title">{{ 'cart.title' | t }}</h2>
+      {%- if shop.customer_accounts_enabled and customer == blank -%}
+        <a class="btn btn--ghost btn--full bag-login" href="{{ routes.account_login_url }}">Log in to unlock offers</a>
+      {%- endif -%}
       {% render 'gift-state' %}
       {%- if cart.item_count > 0 -%}
-        {% render 'ship-bar' %}
         {% render 'cart-lines' %}
-        {% render 'gift-wrap', form_id: 'DrawerCheckout' %}
+        {% render 'gift-wrap' %}
+        {%- if section.settings.promo_code != blank -%}
+          <div class="discount-promo">
+            {%- if section.settings.promo_text != blank -%}<p class="discount-promo__text">{{ section.settings.promo_text }}</p>{%- endif -%}
+            <div class="discount-promo__code"><span>Use code: <b>{{ section.settings.promo_code }}</b></span><button type="button" class="link-arrow" data-copy-code="{{ section.settings.promo_code | escape }}">Copy</button></div>
+          </div>
+        {%- endif -%}
+        <div class="discount-box discount-box--drawer" data-discount-form data-redirect="{{ routes.cart_url }}">
+          <label for="DrawerDiscountCode" class="visually-hidden">Discount code</label>
+          <input type="text" id="DrawerDiscountCode" data-discount-input placeholder="Discount code" autocomplete="off">
+          <button type="button" class="btn btn--sm" data-discount-apply>Apply</button>
+        </div>
+        <p class="discount-msg" data-discount-msg role="status" hidden></p>
+        <div class="summary-rows summary-rows--drawer">
+          <div class="summary-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ mrp_total | money }}</span></div>
+          {%- if total_saved > 0 -%}<div class="summary-row summary-row--save"><span>Total discount</span><span>&minus;{{ total_saved | money }}</span></div>{%- endif -%}
+          <div class="summary-row"><span>Shipping</span><span>{% if free_shipping %}<b class="summary-free">Free</b>{% else %}<span class="muted">At checkout</span>{% endif %}</span></div>
+          <div class="subtotal-row summary-row--total"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        </div>
         {%- assign pair = section.settings.upsell_collection -%}
         {%- if pair == blank -%}{%- assign pair = collections['all'] -%}{%- endif -%}
         {%- assign seed_id = '' -%}
@@ -46,7 +67,8 @@
           {%- endif -%}
         {%- endfor -%}
         {%- if seed_id == blank and cart.items.first -%}{%- assign seed_id = cart.items.first.product_id -%}{%- endif -%}
-        {%- capture gift_ids -%}{{ settings.gift_product.id }},{{ settings.gift_one_product.id }},{{ settings.gift_two_product.id }}{%- endcapture -%}
+        {%- assign box = settings.gift_product | default: all_products['gift-box'] -%}
+        {%- capture gift_ids -%}{{ box.id }},{{ settings.gift_one_product.id }},{{ settings.gift_two_product.id }}{%- endcapture -%}
         {%- assign shown = 0 -%}
         {%- capture upsell_html -%}
           {%- for p in pair.products -%}
@@ -54,7 +76,7 @@
             {%- for it in cart.items -%}{%- if it.product_id == p.id -%}{%- assign in_cart = true -%}{%- endif -%}{%- endfor -%}
             {%- if shown < 3 and p.available and in_cart == false -%}
               {%- assign skip_gift = false -%}
-              {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign skip_gift = true -%}{%- endif -%}
+              {%- if p.handle == 'gift-box' or p.id == settings.gift_product.id -%}{%- assign skip_gift = true -%}{%- endif -%}
               {%- if settings.gift_one_product != blank and p.id == settings.gift_one_product.id -%}{%- assign skip_gift = true -%}{%- endif -%}
               {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign skip_gift = true -%}{%- endif -%}
               {%- unless skip_gift -%}
@@ -73,7 +95,6 @@
           <div data-cart-upsell-list>{{ upsell_html }}</div>
         </div>
       {%- else -%}
-        {% render 'ship-bar' %}
         <div class="cart-empty">
           {% render 'botanical' %}
           <h3 style="margin-top:14px">{{ 'cart.empty' | t }}</h3>
@@ -102,7 +123,7 @@
               {%- for it in cart.items -%}{%- if it.product_id == p.id -%}{%- assign ok = false -%}{%- endif -%}{%- endfor -%}
               {%- if settings.gift_one_product != blank and p.id == settings.gift_one_product.id -%}{%- assign ok = false -%}{%- endif -%}
               {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign ok = false -%}{%- endif -%}
-              {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if p.handle == 'gift-box' or p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
               {%- if p.compare_at_price <= p.price -%}{%- assign ok = false -%}{%- endif -%}
               {%- if ok and d_count < 6 -%}
                 {%- assign d_count = d_count | plus: 1 -%}
@@ -125,7 +146,7 @@
               {%- for it in cart.items -%}{%- if it.product_id == p.id -%}{%- assign ok = false -%}{%- endif -%}{%- endfor -%}
               {%- if settings.gift_one_product != blank and p.id == settings.gift_one_product.id -%}{%- assign ok = false -%}{%- endif -%}
               {%- if settings.gift_two_product != blank and p.id == settings.gift_two_product.id -%}{%- assign ok = false -%}{%- endif -%}
-              {%- if settings.gift_product != blank and p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
+              {%- if p.handle == 'gift-box' or p.id == settings.gift_product.id -%}{%- assign ok = false -%}{%- endif -%}
               {%- if under_limit > 0 and p.price > under_limit -%}{%- assign ok = false -%}{%- endif -%}
               {%- if ok and u_count < 6 -%}
                 {%- assign u_count = u_count | plus: 1 -%}
@@ -146,30 +167,7 @@
     </div>
     {%- if cart.item_count > 0 -%}
       <div class="drawer__foot">
-        <div class="discount-box discount-box--drawer" data-discount-form data-redirect="{{ routes.cart_url }}">
-          <label for="DrawerDiscountCode" class="visually-hidden">Discount code</label>
-          <input type="text" id="DrawerDiscountCode" data-discount-input placeholder="Discount code" autocomplete="off">
-          <button type="button" class="btn btn--sm" data-discount-apply>Apply</button>
-        </div>
-        <p class="discount-msg" data-discount-msg role="status" hidden></p>
-        <div class="summary-rows summary-rows--drawer">
-          <div class="summary-details" data-summary-details>
-            <button type="button" class="summary-details__toggle" data-summary-toggle aria-expanded="false">
-              <span>More details</span>
-              {% render 'icon', name: 'chevron' %}
-            </button>
-            <div class="summary-details__body">
-              <div class="summary-details__inner">
-                <div class="summary-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ mrp_total | money }}</span></div>
-                {%- if total_saved > 0 -%}<div class="summary-row summary-row--save"><span>Total discount</span><span>&minus;{{ total_saved | money }}</span></div>{%- endif -%}
-                <div class="summary-row"><span>Shipping</span><span>{% if free_shipping %}<b class="summary-free">Free</b>{% else %}<span class="muted" style="font-size:.76rem">At checkout</span>{% endif %}</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="subtotal-row summary-row--total"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money }}</span></div>
-        </div>
-        <a class="btn btn--full btn--ghost" href="{{ routes.cart_url }}" style="margin-bottom:8px;min-height:42px">{{ 'cart.title' | t }}</a>
-        <form id="DrawerCheckout" action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="btn btn--full">{{ 'cart.checkout' | t }}</button></form>
+        <form id="DrawerCheckout" action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="btn btn--full">{{ 'cart.checkout' | t }} · {{ cart.total_price | money }}</button></form>
       </div>
     {%- endif -%}
   </div>
@@ -178,6 +176,8 @@
 {
   "name": "Cart drawer",
   "settings": [
+    { "type": "text", "id": "promo_text", "label": "Discount offer message (optional)" },
+    { "type": "text", "id": "promo_code", "label": "Promo code to display (optional)" },
     { "type": "collection", "id": "upsell_collection", "label": "Suggested products collection (“Complete the look”)" },
     { "type": "checkbox", "id": "show_offers", "label": "Show special offers in cart drawer", "default": true },
     { "type": "collection", "id": "offer_collection", "label": "Special offers collection (empty = all products)" },

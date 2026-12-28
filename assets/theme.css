@@ -986,3 +986,20 @@ h2 em{color:var(--c-beni)}
   text-align: center;
   min-width: 0;
 }
+
+/* One-panel bag */
+.bag-top{display:flex;flex-direction:column;border-bottom:1px solid var(--c-line)}
+.bag-top__close{align-self:flex-end;margin:4px 8px 0 0}
+.bag-top .miles{margin:0 14px 10px;padding:8px 8px 8px}
+.bag-top .miles__msg{margin-bottom:8px;font-size:.86rem}
+.bag-title{font-size:1.7rem;margin:0 0 12px}
+.bag-login{margin-bottom:12px}
+#CartDrawer .summary-rows{font-size:.9rem;margin-top:8px}
+.cats-band .cats--icons .cat--icon,.cats-band .cats--icons .cat--icon:first-child{max-width:72px}
+.cat__media--icon .icon{width:clamp(24px,3vw,30px);height:clamp(24px,3vw,30px)}
+.cat__icon-img{width:62%;height:62%;object-fit:contain}
+.footer .news form .btn{width:100%;min-height:50px;flex:0 0 auto}
+.ltiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.ltiles{grid-template-columns:repeat(4,1fr)}}
+.ltile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px;border-radius:var(--radius-arch);background:var(--c-blush);color:var(--c-beni);font-family:var(--f-head);font-size:1.15rem;text-align:center}
+.ltile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:inherit}

@@ -198,40 +198,56 @@
     "trending": {
       "type": "trending-tabs",
       "blocks": {
-        "b0": {
+        "t0": {
           "type": "item",
           "settings": {
             "title": "Bracelets",
             "collection": "watches"
           }
         },
-        "b1": {
+        "t1": {
           "type": "item",
           "settings": {
             "title": "Necklaces",
             "collection": "necklace"
           }
         },
-        "b2": {
+        "t2": {
           "type": "item",
           "settings": {
             "title": "Earrings",
             "collection": ""
           }
         },
-        "b3": {
+        "t3": {
           "type": "item",
           "settings": {
             "title": "Rings",
             "collection": "rings"
           }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "title": "Bestsellers",
+            "collection": "bestsellers"
+          }
+        },
+        "hot": {
+          "type": "item",
+          "settings": {
+            "title": "Hot right now",
+            "collection": ""
+          }
         }
       },
       "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3"
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "hot"
       ],
       "settings": {
         "heading": "Trending this week",
@@ -244,17 +260,6 @@
       "settings": {
         "heading": "In the spotlight",
         "product": "multicolour-stone-drop-pendant-necklace",
-        "padding_top": 28,
-        "padding_bottom": 28
-      }
-    },
-    "necklaces": {
-      "type": "collection-row",
-      "settings": {
-        "heading": "Statement necklaces",
-        "collection": "necklace",
-        "limit": 6,
-        "swipe": false,
         "padding_top": 28,
         "padding_bottom": 28
       }
@@ -299,17 +304,6 @@
         "padding_bottom": 28
       }
     },
-    "hot": {
-      "type": "collection-row",
-      "settings": {
-        "heading": "What’s hot right now",
-        "collection": "",
-        "limit": 6,
-        "swipe": true,
-        "padding_top": 28,
-        "padding_bottom": 28
-      }
-    },
     "photos": {
       "type": "customer-photos",
       "blocks": {
@@ -342,34 +336,9 @@
         "b4"
       ],
       "settings": {
-        "heading": "Thanks for trusting Verly",
+        "heading": "",
         "padding_top": 28,
         "padding_bottom": 28
-      }
-    },
-    "rings": {
-      "type": "collection-row",
-      "settings": {
-        "heading": "Give your fingers the spotlight",
-        "collection": "",
-        "limit": 6,
-        "swipe": false,
-        "padding_top": 28,
-        "padding_bottom": 28
-      }
-    },
-    "bestsellers": {
-      "type": "bestsellers",
-      "settings": {
-        "eyebrow": "Most loved",
-        "heading": "The ones everyone is wearing",
-        "text": "Our most-loved pieces, picked by you. Sparkle that goes with everything.",
-        "collection": "bestsellers",
-        "limit": 4,
-        "button_label": "Shop all bestsellers",
-        "background": "blush",
-        "padding_top": 32,
-        "padding_bottom": 32
       }
     },
     "reviews": {
@@ -395,18 +364,6 @@
         "background": "blush",
         "padding_top": 32,
         "padding_bottom": 32
-      }
-    },
-    "campaign": {
-      "type": "campaign-banner",
-      "settings": {
-        "eyebrow": "The edit",
-        "heading": "Little details. Big main character energy.",
-        "text": "Stack it, mix it, make it yours.",
-        "button_label": "Shop the edit",
-        "button_link": "",
-        "align": "left",
-        "overlay": 30
       }
     },
     "look": {
@@ -477,106 +434,6 @@
         "padding_bottom": 32
       }
     },
-    "banners": {
-      "type": "category-banners",
-      "blocks": {
-        "b0": {
-          "type": "item",
-          "settings": {
-            "title": "Rings",
-            "link": ""
-          }
-        },
-        "b1": {
-          "type": "item",
-          "settings": {
-            "title": "Earrings",
-            "link": ""
-          }
-        },
-        "b2": {
-          "type": "item",
-          "settings": {
-            "title": "Bracelets",
-            "link": ""
-          }
-        },
-        "b3": {
-          "type": "item",
-          "settings": {
-            "title": "Necklaces",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3"
-      ],
-      "settings": {
-        "heading": "",
-        "padding_top": 28,
-        "padding_bottom": 28
-      }
-    },
-    "gallery": {
-      "type": "instagram-gallery",
-      "blocks": {
-        "i1": {
-          "type": "image",
-          "settings": {
-            "link": ""
-          }
-        },
-        "i2": {
-          "type": "image",
-          "settings": {
-            "link": ""
-          }
-        },
-        "i3": {
-          "type": "image",
-          "settings": {
-            "link": ""
-          }
-        },
-        "i4": {
-          "type": "image",
-          "settings": {
-            "link": ""
-          }
-        },
-        "i5": {
-          "type": "image",
-          "settings": {
-            "link": ""
-          }
-        },
-        "i6": {
-          "type": "image",
-          "settings": {
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4",
-        "i5",
-        "i6"
-      ],
-      "settings": {
-        "eyebrow": "@verly",
-        "heading": "Your world, your sparkle.",
-        "handle": "Follow us on Instagram",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    },
     "service": {
       "type": "service-row",
       "blocks": {
@@ -622,27 +479,149 @@
         "padding_top": 32,
         "padding_bottom": 32
       }
+    },
+    "price_corner": {
+      "type": "tile-links",
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹499",
+            "path": "/collections/all?filter.v.price.lte=499"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹699",
+            "path": "/collections/all?filter.v.price.lte=699"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹999",
+            "path": "/collections/all?filter.v.price.lte=999"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹1499",
+            "path": "/collections/all?filter.v.price.lte=1499"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Shop by price"
+      }
+    },
+    "motifs": {
+      "type": "tile-links",
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Butterfly",
+            "path": "/search?q=butterfly&type=product"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Bow",
+            "path": "/search?q=bow&type=product"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Floral",
+            "path": "/search?q=floral&type=product"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Heart",
+            "path": "/search?q=heart&type=product"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Shop by motif"
+      }
+    },
+    "budget": {
+      "type": "tile-links",
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹699",
+            "path": "/collections/all?filter.v.price.lte=699"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹999",
+            "path": "/collections/all?filter.v.price.lte=999"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹1499",
+            "path": "/collections/all?filter.v.price.lte=1499"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "heading": "Gifting by budget"
+      },
+      "disabled": true
+    },
+    "faqs": {
+      "type": "product-faq",
+      "settings": {
+        "heading": "FAQs"
+      }
     }
   },
   "order": [
     "hero",
     "categories",
     "new_arrivals",
+    "price_corner",
     "moods",
     "trending",
+    "motifs",
+    "budget",
     "spotlight",
-    "necklaces",
-    "gram",
-    "hot",
-    "photos",
-    "rings",
-    "bestsellers",
-    "reviews",
-    "campaign",
     "look",
+    "reviews",
+    "photos",
+    "gram",
     "story",
-    "banners",
-    "gallery",
+    "faqs",
     "service",
     "newsletter"
   ]

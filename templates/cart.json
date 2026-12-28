@@ -3,38 +3,9 @@
     "main": {
       "type": "main-cart",
       "settings": {}
-    },
-    "offers": {
-      "type": "special-offers",
-      "blocks": {
-        "drop": {
-          "type": "tab",
-          "settings": {
-            "label": "Price drop",
-            "show": "drop"
-          }
-        },
-        "under": {
-          "type": "tab",
-          "settings": {
-            "label": "Under ₹99",
-            "show": "under",
-            "under": 99
-          }
-        }
-      },
-      "block_order": [
-        "drop",
-        "under"
-      ],
-      "settings": {
-        "heading": "Special offers",
-        "accent": "just for you"
-      }
     }
   },
   "order": [
-    "main",
-    "offers"
+    "main"
   ]
 }

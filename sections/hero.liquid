@@ -10,7 +10,7 @@
     assign is_split = true
   endif
 -%}
-<section class="hero hero--unified{% if is_split %} hero--split{% else %} hero--full{% endif %} hero--{{ section.settings.align }}{% unless has_media %} hero--placeholder{% endunless %}" style="--hero-h:{{ section.settings.height }};--ov:{{ section.settings.overlay | divided_by: 100.0 }}">
+<section class="hero hero--unified{% if is_split %} hero--split{% else %} hero--full{% endif %} hero--{{ section.settings.align }}{% unless has_media %} hero--placeholder{% endunless %}{% if section.settings.cutout %} hero--cutout{% endif %}" style="--hero-h:{{ section.settings.height }};--ov:{{ section.settings.overlay | divided_by: 100.0 }}">
   <hero-slides class="hero__carousel" data-duration="{{ section.settings.duration }}">
     <div class="hero__track">
       {%- for block in section.blocks -%}
@@ -43,7 +43,7 @@
               {%- if eyebrow != blank -%}<span class="eyebrow">{{ eyebrow }}</span>{%- endif -%}
               {%- if heading != blank -%}
                 {%- assign words = heading | split: ' ' -%}{%- assign cut = words.size | minus: 2 -%}
-                <h1>{%- for w in words -%}{% if forloop.index0 == cut and cut > 0 %}<em>{% endif %}{{ w }}{% unless forloop.last %} {% endunless %}{%- endfor -%}{% if cut > 0 %}</em>{% endif %}</h1>
+                <h1>{%- for w in words -%}{%- if forloop.index0 == cut and cut > 0 %} <em>{%- elsif forloop.first == false %} {% endif -%}{{ w }}{%- endfor -%}{%- if cut > 0 %}</em>{%- endif -%}</h1>
               {%- endif -%}
               {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
               <div class="hero__cta">
@@ -107,14 +107,22 @@
     position: relative;
     grid-column: 1;
     overflow: hidden;
-    background: var(--c-blush);
+    background: var(--c-sakura);
+  }
+  .hero--unified.hero--split .hero__slide-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 78%, var(--c-sakura) 100%);
   }
   .hero--unified.hero--split .hero__slide-content {
     grid-column: 2;
     display: grid;
     place-items: center;
-    padding: 28px 12px 24px;
+    padding: 28px 14px 26px;
     min-width: 0;
+    background: var(--c-sakura);
   }
   .hero--unified.hero--split .hero__content {
     grid-area: auto !important;
@@ -126,10 +134,17 @@
   }
   .hero--unified.hero--split .hero__content h1 {
     color: var(--c-text);
-    font-size: clamp(1.45rem, 4.6vw, 4rem);
-    line-height: 1.06;
+    font-size: clamp(1.3rem, 4.2vw, 3.8rem);
+    line-height: 1.08;
     margin-bottom: .25em;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  .hero--unified.hero--split .hero__content h1 em {
+    display: block;
+    color: var(--c-beni);
+    font-style: italic;
   }
   .hero--unified.hero--split .hero__content p,
   .hero--unified.hero--split .eyebrow { color: var(--c-text); }
@@ -181,6 +196,14 @@
     position: absolute;
     inset: 0;
   }
+  .hero--unified.hero--split.hero--cutout .hero__slide-media::after { display: none; }
+  .hero--unified.hero--split.hero--cutout .hero__slide-media img { object-fit: contain; box-sizing: border-box; padding: 18px; filter: drop-shadow(10px 14px 10px rgba(90, 20, 35, .28)); }
+  @media (max-width: 699px) {
+    .hero--unified.hero--split.hero--cutout .hero__slide { grid-template-columns: 1fr; grid-template-rows: 300px auto; }
+    .hero--unified.hero--split.hero--cutout .hero__slide-media,
+    .hero--unified.hero--split.hero--cutout .hero__slide-content { grid-column: 1; }
+    .hero--unified.hero--split.hero--cutout .hero__slide-content { padding: 6px 16px 46px; }
+  }
   .hero__nav {
     position: absolute;
     top: 50%;
@@ -201,7 +224,7 @@
   .hero__nav--prev { left: 10px; }
   .hero__nav--prev .icon { transform: rotate(180deg); }
   .hero__nav--next { right: 10px; }
-  @media (max-width: 699px) { .hero__nav { width: 30px; height: 30px; } .hero__nav .icon { width: 14px; height: 14px; } }
+  @media (max-width: 699px) { .hero__nav { display: none; } }
   .hero--unified .hero__dots { position: absolute; bottom: 12px; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; }
   .hero--unified .hero__dots button { width: 32px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
   .hero--unified .hero__dots button::after { content: ""; display: block; height: 3px; border-radius: 999px; background: #fff; opacity: .5; transition: opacity .35s ease, transform .35s ease; }
@@ -372,6 +395,7 @@
       "type": "slide",
       "name": "Slide",
       "settings": [
+    { "type": "checkbox", "id": "cutout", "label": "Images have no background (cut-out PNG)", "default": true },
         { "type": "image_picker", "id": "image", "label": "Desktop image (1200×1200 for split, 2400×1350 for full)" },
         { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (900×900 for split, 1200×1600 for full)" },
         { "type": "video", "id": "video", "label": "Desktop video (replaces image)" },

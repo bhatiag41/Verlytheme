@@ -286,6 +286,7 @@
     }
     var redirect = box.getAttribute('data-redirect') || V.routes.cart;
     if (msg) { msg.textContent = 'Applying code…'; msg.hidden = false; }
+    if (box.closest('#CartDrawer')) { var back = new URL(location.href); back.searchParams.set('bag', '1'); redirect = back.pathname + back.search; }
     location.href = V.routes.root + 'discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(redirect);
   }
   document.addEventListener('keydown', function (e) {
@@ -514,6 +515,14 @@
       .then(function (htmls) { holder.innerHTML = htmls.join(''); initReveal(holder); if (!holder.textContent.trim() && !$('.card', holder)) section.hidden = true; syncWish(); });
   }
 
+  /* ---------- One cart: every cart link opens the bag ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'), bag = $('#CartDrawer');
+    if (!a || !bag || e.metaKey || e.ctrlKey || e.shiftKey || a.getAttribute('href') !== V.routes.root.replace(/\/$/, '') + '/cart') return;
+    e.preventDefault(); openPanel(bag, a);
+  });
+  if ($('#CartDrawer') && ($('[data-cart-page]') || new URLSearchParams(location.search).has('bag'))) setTimeout(function () { openPanel($('#CartDrawer')); }, 0);
+
   /* ---------- Free gifts: auto add / remove, unlock toast ---------- */
   var lastLevel = null, syncing = false, pendingGiftCheck = false, failed = {};
   function giftPost(path, body) {
@@ -527,11 +536,17 @@
     lastLevel = level;
     if (syncing) { pendingGiftCheck = true; return; }
     var want = {}, have = {}, updates = {}, add = [];
+    try { (sessionStorage.getItem('verly-paid-gifts') || '').split(',').forEach(function (id) { if (id) failed[id] = true; }); } catch (e) {}
     if (level >= 2 && st.getAttribute('data-gift1')) want['1'] = st.getAttribute('data-gift1');
     if (level >= 3 && st.getAttribute('data-gift2')) want['2'] = st.getAttribute('data-gift2');
     $$('[data-gift-line]', st).forEach(function (l) {
       var tier = l.getAttribute('data-gift-line'), key = l.getAttribute('data-key');
-      if (want[tier] !== l.getAttribute('data-variant') || have[tier]) updates[key] = 0;
+      if (+l.getAttribute('data-price') > 0) {
+        /* No Shopify discount made this gift free, so never leave it in the bag as a charge */
+        updates[key] = 0; failed[l.getAttribute('data-variant')] = true;
+        try { sessionStorage.setItem('verly-paid-gifts', Object.keys(failed).join(',')); } catch (e) {}
+      }
+      else if (want[tier] !== l.getAttribute('data-variant') || have[tier]) updates[key] = 0;
       else { have[tier] = true; if (l.getAttribute('data-qty') !== '1') updates[key] = 1; }
     });
     Object.keys(want).forEach(function (tier) {
@@ -577,7 +592,6 @@
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (t.matches('[data-gift-toggle]')) giftSave(t.closest('[data-giftbox]'), t.checked);
-    else if (t.matches('[data-gift-note]')) fetch(V.routes.root + 'cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ note: t.value }) });
   });
   tidyGift();
 

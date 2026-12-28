@@ -22,5 +22,5 @@
   assign g2 = settings.gift_two_product.selected_or_first_available_variant
 -%}
 <div hidden data-gift-state data-level="{{ level }}" data-gift1="{% if g1.available %}{{ g1.id }}{% endif %}" data-gift2="{% if g2.available %}{{ g2.id }}{% endif %}">
-  {%- for it in cart.items -%}{%- if it.properties._gift -%}<i data-gift-line="{{ it.properties._gift }}" data-key="{{ it.key }}" data-variant="{{ it.variant_id }}" data-qty="{{ it.quantity }}"></i>{%- endif -%}{%- endfor -%}
+  {%- for it in cart.items -%}{%- if it.properties._gift -%}<i data-gift-line="{{ it.properties._gift }}" data-key="{{ it.key }}" data-variant="{{ it.variant_id }}" data-qty="{{ it.quantity }}" data-price="{{ it.final_line_price }}"></i>{%- endif -%}{%- endfor -%}
 </div>

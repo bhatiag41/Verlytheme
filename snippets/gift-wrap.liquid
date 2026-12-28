@@ -1,5 +1,5 @@
 {%- liquid
-  assign gp = settings.gift_product
+  assign gp = settings.gift_product | default: all_products['gift-box']
   assign gv = gp.selected_or_first_available_variant
   assign qty = 0
   for item in cart.items
@@ -12,7 +12,7 @@
     assign on = true
   endif
 -%}
-{%- if settings.enable_gift and cart.item_count > 0 -%}
+{%- if settings.enable_gift and gp.id and cart.item_count > 0 -%}
   <div class="giftbox{% if on %} is-on{% endif %}" data-giftbox data-variant="{{ gv.id }}"{% if qty > 0 and qty == cart.item_count %} data-orphan{% endif %}{% if gp != blank and qty == 0 and cart.attributes['Gift wrap'] == 'Yes' %} data-stale{% endif %}>
     <label class="giftbox__row">
       <svg class="giftbox__art" viewBox="0 0 64 64" aria-hidden="true">
@@ -24,15 +24,9 @@
           <path d="M32 21C24 22 16 19 18 13s11-2 14 8c3-10 12-14 14-8s-6 9-14 8Z" fill="#F1B0BB" stroke="var(--c-beni)" stroke-width="1.5"/>
         </g>
       </svg>
-      <span class="giftbox__text"><b>Make it a gift</b><span>Add a gift box and your own message</span>{%- if gp != blank -%}<em>{% if gv.available or on %}+{{ gv.price | money }}{% else %}Sold out{% endif %}</em>{%- endif -%}</span>
+      <span class="giftbox__text"><b>Make it a gift</b><span>Add a gift box</span>{%- if gp != blank -%}<em>{% if gv.available or on %}+{{ gv.price | money }}{% else %}Sold out{% endif %}</em>{%- endif -%}</span>
       <input class="visually-hidden" type="checkbox" data-gift-toggle{% if on %} checked{% endif %}{% if gp != blank and gv.available == false and on == false %} disabled{% endif %}>
       <span class="giftbox__pill" aria-hidden="true"></span>
     </label>
-    {%- if on -%}
-      <div class="giftbox__tag">
-        <b>Your gift message</b>
-        <textarea name="note" rows="3" maxlength="250" data-gift-note aria-label="Gift message" placeholder="To someone special… (optional)"{% if form_id %} form="{{ form_id }}"{% endif %}>{{ cart.note }}</textarea>
-      </div>
-    {%- endif -%}
   </div>
 {%- endif -%}

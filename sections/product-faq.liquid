@@ -1,3 +1,4 @@
+{%- if section.blocks.size > 0 -%}
 <section class="section" style="padding-block:40px 70px">
   <div class="container" style="max-width:800px">
     <div class="section-head center"><h2>{{ section.settings.heading }}</h2></div>
@@ -8,6 +9,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 {% schema %}
 { "name": "Product FAQs",
   "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "FAQs" }],
