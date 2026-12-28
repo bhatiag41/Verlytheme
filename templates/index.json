@@ -12,23 +12,25 @@
     "hero": {
       "type": "hero",
       "blocks": {
-        "slide_9G7ixz": {
+        "slide_XBTGmF": {
           "type": "slide",
           "settings": {
-            "video": "shopify://files/videos/6248724_Woman_Caucasian_1280x720.mp4",
-            "eyebrow": "The luxe edit",
-            "heading": "Exclusive drops",
-            "button_label": "Shop now",
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.36.12_PM.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.36.12_PM.jpg",
+            "eyebrow": "",
+            "heading": "Need some class?",
+            "button_label": "Get now",
             "button_link": ""
           }
         },
-        "slide_nFWJKe": {
+        "slide_gQXnpf": {
           "type": "slide",
           "settings": {
-            "video": "shopify://files/videos/11353208-hd_1920_1080_25fps.mp4",
-            "eyebrow": "Designed for the refined",
-            "heading": "Dream collection",
-            "button_label": "Shop collection",
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.03.08_PM.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.03.08_PM.jpg",
+            "eyebrow": "",
+            "heading": "Wear Your sparkle era",
+            "button_label": "",
             "button_link": ""
           }
         },
@@ -45,8 +47,8 @@
         }
       },
       "block_order": [
-        "slide_9G7ixz",
-        "slide_nFWJKe",
+        "slide_XBTGmF",
+        "slide_gQXnpf",
         "slide_3"
       ],
       "settings": {
