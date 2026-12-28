@@ -901,31 +901,16 @@ h2 em{color:var(--c-beni)}
 @keyframes verlyCaret{0%,100%{border-color:var(--c-beni)}50%{border-color:transparent}}
 @media(prefers-reduced-motion:reduce){.searchbar__term{animation:none;border-right:0}}
 
-/* Slightly increase authentication modal height */
-.auth-modal__box {
-  min-height: 580px;
-  padding-bottom: 36px;
-  position: relative;
-}
-
-/* Keep close button clear of the form content */
-.auth-modal__box .modal__close {
-  z-index: 5;
-}
-
-/* Add breathing room below the registration form */
-.auth-modal__body {
-  padding-bottom: 20px;
-}
 
 .auth-modal__body [data-auth-panel="register"] .btn--full {
-  margin-bottom: 16px;
+  margin-top: 18px;
+  margin-bottom: 28px;
 }
 
-/* Mobile adjustments */
-@media (max-width: 480px) {
-  .auth-modal__box {
-    min-height: 560px;
-    padding-bottom: 28px;
-  }
+/* Keep the close button in its original position */
+.auth-modal__box .modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
 }
