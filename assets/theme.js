@@ -95,7 +95,6 @@
         updateCount(c ? parseInt(c.getAttribute('data-cart-total-count'), 10) || 0 : 0);
       });
   }
-  function isDesktopCart() { return window.matchMedia('(min-width: 900px)').matches; }
   function cartAdd(items, opts) {
     opts = opts || {};
     return fetch(V.routes.cartAdd, {
@@ -104,11 +103,7 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok) { toast(res.j.description || res.j.message || V.strings.unavailable); throw new Error('add'); }
-        return refreshCart().then(function () {
-          if (opts.silent) return;
-          if (isDesktopCart()) { location.href = V.routes.cart; return; }
-          openPanel($('#CartDrawer'), opts.trigger);
-        });
+        return refreshCart().then(function () { if (!opts.silent) openPanel($('#CartDrawer'), opts.trigger); });
       });
   }
   function cartChange(line, qty) {
@@ -124,9 +119,7 @@
   document.addEventListener('click', function (e) {
     var t;
     if ((t = e.target.closest('[data-open]'))) {
-      var openId = t.getAttribute('data-open');
-      if (openId === 'CartDrawer' && isDesktopCart()) return;
-      var target = document.getElementById(openId);
+      var target = document.getElementById(t.getAttribute('data-open'));
       if (target) { e.preventDefault(); openPanel(target, t); }
       return;
     }
