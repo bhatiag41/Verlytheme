@@ -67,7 +67,10 @@
   function updateCount(n) {
     $$('[data-cart-count]').forEach(function (el) { el.textContent = n; el.setAttribute('data-zero', n === 0 ? 'true' : 'false'); });
   }
+  var cartSeq = 0;
+  function cartBusy(on) { var d = $('#CartDrawer'); if (d) d.classList.toggle('is-busy', on); }
   function refreshCart() {
+    var seq = ++cartSeq;
     var cartPageSec = $('[data-cart-page-section]');
     var sections = ['cart-drawer'];
     var cartPageId = cartPageSec ? cartPageSec.getAttribute('data-cart-page-section') : null;
@@ -75,6 +78,7 @@
     return fetch(V.routes.root + '?sections=' + encodeURIComponent(sections.join(',')), { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (data) {
+        if (seq !== cartSeq) return; /* a newer refresh is on its way */
         var doc = parse(data['cart-drawer']);
         var inner = $('[data-cart-inner]', doc), cur = $('[data-cart-inner]');
         if (inner && cur) {
@@ -107,13 +111,14 @@
       });
   }
   function cartChange(line, qty) {
+    cartBusy(true); /* line numbers shift while gifts sync, so take one change at a time */
     return fetch(V.routes.cartChange, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ line: line, quantity: qty })
     }).then(function (r) { return r.json(); }).then(function (cart) {
       if (cart.status && cart.description) toast(cart.description);
       return refreshCart();
-    });
+    }).catch(function () { toast(V.strings.unavailable); }).then(function () { if (!syncing) cartBusy(false); });
   }
 
   document.addEventListener('click', function (e) {
@@ -532,28 +537,31 @@
   function giftCheck() {
     var st = $('[data-gift-state]'); if (!st) return;
     var level = +st.getAttribute('data-level');
-    if (lastLevel !== null && level > lastLevel) toast(['', 'Yay! Free shipping unlocked', 'Yay! Your free gift is unlocked', 'Yay! 2 free gifts unlocked'][level]);
+    if (lastLevel !== null && level > lastLevel) toast(['', 'Yay! Free shipping unlocked', 'Yay! Your free gift is unlocked', 'Yay! 2 free gifts unlocked', 'Yay! 3 free gifts unlocked'][level]);
     lastLevel = level;
     if (syncing) { pendingGiftCheck = true; return; }
     var want = {}, have = {}, updates = {}, add = [];
-    try { (sessionStorage.getItem('verly-paid-gifts') || '').split(',').forEach(function (id) { if (id) failed[id] = true; }); } catch (e) {}
+    var sig = '|' + level + '|' + st.getAttribute('data-total'); /* retry once the bag changes */
+    try { (sessionStorage.getItem('verly-paid-gifts-v2') || '').split(',').forEach(function (id) { if (id) failed[id] = true; }); } catch (e) {}
     if (level >= 2 && st.getAttribute('data-gift1')) want['1'] = st.getAttribute('data-gift1');
     if (level >= 3 && st.getAttribute('data-gift2')) want['2'] = st.getAttribute('data-gift2');
+    if (level >= 4 && st.getAttribute('data-gift3')) want['3'] = st.getAttribute('data-gift3');
     $$('[data-gift-line]', st).forEach(function (l) {
       var tier = l.getAttribute('data-gift-line'), key = l.getAttribute('data-key');
       if (+l.getAttribute('data-price') > 0) {
         /* No Shopify discount made this gift free, so never leave it in the bag as a charge */
-        updates[key] = 0; failed[l.getAttribute('data-variant')] = true;
-        try { sessionStorage.setItem('verly-paid-gifts', Object.keys(failed).join(',')); } catch (e) {}
+        updates[key] = 0; failed[l.getAttribute('data-variant') + sig] = true;
+        try { sessionStorage.setItem('verly-paid-gifts-v2', Object.keys(failed).join(',')); } catch (e) {}
       }
       else if (want[tier] !== l.getAttribute('data-variant') || have[tier]) updates[key] = 0;
       else { have[tier] = true; if (l.getAttribute('data-qty') !== '1') updates[key] = 1; }
     });
     Object.keys(want).forEach(function (tier) {
-      if (!have[tier] && !failed[want[tier]]) add.push({ id: +want[tier], quantity: 1, properties: { _gift: tier } });
+      if (!have[tier] && !failed[want[tier] + sig]) add.push({ id: +want[tier], quantity: 1, properties: { _gift: tier } });
     });
     if (!add.length && !Object.keys(updates).length) return;
     syncing = true;
+    cartBusy(true);
     var changed = false;
     var job = Object.keys(updates).length
       ? giftPost('cart/update.js', { updates: updates }).then(function () { changed = true; })
@@ -561,10 +569,11 @@
     job.then(function () {
       if (add.length) return giftPost('cart/add.js', { items: add }).then(function () { changed = true; });
     })
-      .catch(function () { add.forEach(function (i) { failed[i.id] = true; }); })
+      .catch(function () { add.forEach(function (i) { failed[i.id + sig] = true; }); })
       .then(function () { if (changed) return refreshCart(); })
       .then(function () {
         syncing = false;
+        cartBusy(false);
         if (pendingGiftCheck) { pendingGiftCheck = false; giftCheck(); }
       });
   }
