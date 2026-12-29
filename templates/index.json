@@ -88,7 +88,7 @@
           "type": "category",
           "settings": {
             "collection": "necklaces",
-            "icon": "auto",
+            "icon": "cat-necklaces",
             "image": "shopify://shop_images/Golden_Butterfly_Pendant_on_Cream_Backdrop.png",
             "title": "Necklaces",
             "description": "",
@@ -100,8 +100,9 @@
           "settings": {
             "collection": "rings",
             "icon": "auto",
+            "icon_image": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.13.42_PM.jpg",
             "image": "shopify://shop_images/Delicate_Golden_Butterfly_Ring.png",
-            "title": "Rings",
+            "title": "",
             "description": "",
             "link": ""
           }
@@ -111,6 +112,7 @@
           "settings": {
             "collection": "bracelets",
             "icon": "cat-bracelets",
+            "icon_image": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.13.42_PM.jpg",
             "title": "Stacks",
             "description": "",
             "link": ""
@@ -197,6 +199,9 @@
         "b4",
         "b5",
         "b6"
+      ],
+      "custom_css": [
+        "@media (max-width: 799px) {.section-head {margin-bottom: 8px; } .mood-rail .rail {padding-top: 0; }}"
       ],
       "settings": {
         "heading": "Shop the mood",
