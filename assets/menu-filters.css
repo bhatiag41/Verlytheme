@@ -4,11 +4,19 @@
 .mobile-nav .mnav-row .icon{width:22px;height:22px;color:var(--c-beni);transform:none}
 .mobile-nav summary.mnav-row .icon:last-child{width:16px;height:16px;transition:transform .3s}
 .mobile-nav details[open]>summary .icon:last-child{transform:rotate(180deg)}
-.mobile-nav .mnav-sub{padding:4px 0 8px 22px;border-bottom:1px solid var(--c-line)}
-.mobile-nav .mnav-sub a{justify-content:flex-start;gap:14px;padding:10px 14px;border:0;border-radius:99px;font:400 .95rem var(--f-body);color:var(--c-text)}
-.mobile-nav .mnav-sub a:hover,.mobile-nav .mnav-sub a:active{background:var(--c-blush)}
-.swatch-dot{display:inline-block;width:26px;height:26px;border-radius:50%;box-shadow:0 1px 4px #0003;flex:none}
-.dropdown a .swatch-dot{width:16px;height:16px;margin-right:8px;vertical-align:middle}
+.mobile-nav .mnav-sub{display:grid;gap:4px;padding:6px 0 12px 18px;border-bottom:1px solid var(--c-line)}
+.mobile-nav .mnav-sub a{justify-content:flex-start;gap:14px;padding:10px 14px;border:0;border-radius:999px;font:400 .95rem var(--f-body);color:var(--c-text);transition:background .22s ease,color .22s ease}
+.mobile-nav .mnav-sub a:hover,.mobile-nav .mnav-sub a:active{background:var(--c-blush);color:var(--c-beni)}
+.mobile-nav .mnav-sub a:hover .swatch-dot{transform:scale(1.08);box-shadow:inset 0 1px 3px rgba(255,255,255,.78),0 0 0 2px var(--c-surface),0 0 0 3px var(--c-beni),0 4px 10px -4px rgba(155,27,48,.35)}
+.swatch-dot{position:relative;display:inline-block;width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle at 30% 26%,#fff9f2 0%,var(--sw1,#d8c0a8) 38%,color-mix(in srgb,var(--sw1,#d8c0a8) 72%,#3d241c) 100%);box-shadow:inset 0 1px 3px rgba(255,255,255,.75),0 0 0 2px var(--c-surface),0 0 0 3px color-mix(in srgb,var(--c-sakura) 65%,transparent),0 3px 8px -4px rgba(23,7,7,.28);transition:transform .22s ease,box-shadow .22s ease}
+.swatch-dot[style*="--sw2"]{background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.55) 0%,transparent 36%),linear-gradient(135deg,var(--sw1) 46%,var(--sw2) 54%)}
+/* Refined metallic / pearl finishes matching VERLY's warm blush palette */
+.swatch-dot[data-swatch="gold"]{background:radial-gradient(circle at 30% 26%,#fff5dc 0%,#f0cf85 28%,#d4a84f 68%,#a77b2d 100%)}
+.swatch-dot[data-swatch="silver"]{background:radial-gradient(circle at 30% 26%,#ffffff 0%,#e9eaef 32%,#c5c8d2 70%,#989da9 100%)}
+.swatch-dot[data-swatch="rose-gold"]{background:radial-gradient(circle at 30% 26%,#fff3ee 0%,#f2c4ba 30%,#d9968c 68%,#ae6a65 100%)}
+.swatch-dot[data-swatch*="two-tone"]{background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.72) 0%,transparent 38%),linear-gradient(135deg,#fff0ca 0%,#d9ae57 44%,#ebeef4 56%,#a9aeb8 100%)}
+.swatch-dot[data-swatch*="black"],.swatch-dot[data-swatch*="gunmetal"]{background:radial-gradient(circle at 30% 24%,#8b868b 0%,#464147 34%,#211b20 72%,#0f0b0e 100%)}
+.dropdown a .swatch-dot{width:16px;height:16px;margin-right:10px;vertical-align:middle}
 /* Price slider */
 .price-range .pslider{grid-column:1/-1;position:relative;height:32px}
 .pslider::before{content:"";position:absolute;left:0;right:0;top:14px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--c-line) var(--a,0%),var(--c-beni) var(--a,0%) var(--b,100%),var(--c-line) var(--b,100%))}

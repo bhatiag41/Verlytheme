@@ -1,3 +1,12 @@
 {%- comment -%}line: "Label | URL | swatch colour | second colour"{%- endcomment -%}
 {%- assign p = line | strip | split: '|' -%}
-{%- if p.size > 1 -%}<a href="{{ p[1] | strip }}">{%- if p[2] -%}<span class="swatch-dot" style="background:{% if p[3] %}linear-gradient(90deg,{{ p[2] | strip }} 50%,{{ p[3] | strip }} 50%){% else %}linear-gradient(135deg,{{ p[2] | strip }},#fff 160%){% endif %}" aria-hidden="true"></span>{%- endif -%}<span>{{ p[0] | strip }}</span></a>{%- endif -%}
+{%- if p.size > 1 -%}
+  {%- assign label = p[0] | strip -%}
+  {%- assign key = label | downcase | handle -%}
+  <a class="mnav-item" href="{{ p[1] | strip }}">
+    {%- if p[2] -%}
+      <span class="swatch-dot" data-swatch="{{ key }}" style="--sw1:{{ p[2] | strip }}{% if p[3] %};--sw2:{{ p[3] | strip }}{% endif %}" aria-hidden="true"></span>
+    {%- endif -%}
+    <span>{{ label }}</span>
+  </a>
+{%- endif -%}
