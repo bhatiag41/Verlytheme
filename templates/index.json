@@ -148,6 +148,7 @@
         "b0": {
           "type": "item",
           "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.36.25_PM.jpg",
             "title": "Office",
             "link": ""
           }
@@ -155,6 +156,7 @@
         "b2": {
           "type": "item",
           "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_1.20.10_PM.jpg",
             "title": "Everyday",
             "link": ""
           }
