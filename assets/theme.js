@@ -495,6 +495,18 @@
     var form = $('form', f);
     if (!form) return;
     var submit = debounce(function () { form.submit(); }, 500);
+    $$('[data-price-range]', form).forEach(function (box) {
+      var lo = $('[data-lo]', box), hi = $('[data-hi]', box), nums = $$('input[type=number]', box), track = $('.pslider', box);
+      function paint() { track.style.setProperty('--a', lo.value / lo.max * 100 + '%'); track.style.setProperty('--b', hi.value / hi.max * 100 + '%'); }
+      [lo, hi].forEach(function (r) {
+        r.addEventListener('input', function () {
+          if (+lo.value > +hi.value) r.value = r === lo ? hi.value : lo.value;
+          nums[0].value = lo.value; nums[1].value = hi.value; paint();
+        });
+        r.addEventListener('change', submit);
+      });
+      paint();
+    });
     form.addEventListener('change', function (e) { if (e.target.matches('[type=checkbox],[type=radio]')) form.submit(); else if (e.target.matches('[type=number]')) submit(); });
   }
 

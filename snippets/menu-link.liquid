@@ -1,0 +1,3 @@
+{%- comment -%}line: "Label | URL | swatch colour | second colour"{%- endcomment -%}
+{%- assign p = line | strip | split: '|' -%}
+{%- if p.size > 1 -%}<a href="{{ p[1] | strip }}">{%- if p[2] -%}<span class="swatch-dot" style="background:{% if p[3] %}linear-gradient(90deg,{{ p[2] | strip }} 50%,{{ p[3] | strip }} 50%){% else %}linear-gradient(135deg,{{ p[2] | strip }},#fff 160%){% endif %}" aria-hidden="true"></span>{%- endif -%}<span>{{ p[0] | strip }}</span></a>{%- endif -%}

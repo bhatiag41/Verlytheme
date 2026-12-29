@@ -3,7 +3,7 @@
 <section class="coll-hero{% if section.settings.show_image and collection.image %} coll-hero--img{% endif %}"{% if section.settings.show_image and collection.image %} style="background-image:url('{{ collection.image | image_url: width: 1800 }}')"{% endif %}>
   <div class="container">
     {% render 'floral-sep' %}
-    <h1>{{ collection.title }}</h1>
+    <h1>{% if current_tags %}{{ current_tags | join: ', ' | replace: '-', ' ' | capitalize }}{% else %}{{ collection.title }}{% endif %}</h1>
     {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
   </div>
 </section>
@@ -39,7 +39,12 @@
             <summary>{{ filter.label }}{% render 'icon', name: 'chevron' %}</summary>
             {%- case filter.type -%}
               {%- when 'price_range' -%}
-                <div class="price-range">
+                <div class="price-range" data-price-range>
+                  {%- assign top = filter.range_max | divided_by: 100.0 | ceil -%}
+                  <div class="pslider">
+                    <input type="range" min="0" max="{{ top }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% else %}0{% endif %}" data-lo aria-label="Minimum price">
+                    <input type="range" min="0" max="{{ top }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% else %}{{ top }}{% endif %}" data-hi aria-label="Maximum price">
+                  </div>
                   <input type="number" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}" placeholder="{{ 'collection.price_from' | t }}" min="0" max="{{ filter.range_max | divided_by: 100 | ceil }}" aria-label="{{ 'collection.price_from' | t }}">
                   <input type="number" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}" placeholder="{{ filter.range_max | divided_by: 100 | ceil }}" min="0" max="{{ filter.range_max | divided_by: 100 | ceil }}" aria-label="{{ 'collection.price_to' | t }}">
                 </div>

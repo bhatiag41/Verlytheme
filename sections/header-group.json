@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "Header group",
   "type": "header",
@@ -37,7 +46,65 @@
       "type": "header",
       "settings": {
         "menu": "main-menu"
-      }
+      },
+      "blocks": {
+        "cat": {
+          "type": "group",
+          "settings": {
+            "title": "Shop by Category",
+            "icon": "grid",
+            "links": "Earrings | /collections/earrings\nNecklaces | /collections/necklaces\nRings | /collections/rings\nBracelets | /collections/bracelets\nAnklets | /collections/all/anklets"
+          }
+        },
+        "col": {
+          "type": "group",
+          "settings": {
+            "title": "Shop by Colour",
+            "icon": "palette",
+            "links": "Gold | /collections/all/gold | #d4a12c\nSilver | /collections/all/silver | #b9bcc2\nRose Gold | /collections/all/rose-gold | #d49080\nTwo-Tone (Gold + Silver) | /collections/all/two-tone | #d4a12c | #b9bcc2\nBlack / Gunmetal | /collections/all/black-gunmetal | #222428"
+          }
+        },
+        "occ": {
+          "type": "group",
+          "settings": {
+            "title": "Shop by Occasion",
+            "icon": "sparkle",
+            "links": "Everyday | /collections/all/everyday\nOffice Wear | /collections/all/office-wear\nParty Wear | /collections/all/party-wear\nWedding & Festive | /collections/all/wedding-festive"
+          }
+        },
+        "best": {
+          "type": "link",
+          "settings": {
+            "title": "Best Sellers",
+            "icon": "heart",
+            "link": "shopify://collections/bestsellers"
+          }
+        },
+        "offers": {
+          "type": "link",
+          "settings": {
+            "title": "Offers",
+            "icon": "tag",
+            "link": "/collections/all/sale"
+          }
+        },
+        "help": {
+          "type": "link",
+          "settings": {
+            "title": "Help & Support",
+            "icon": "help",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "cat",
+        "col",
+        "occ",
+        "best",
+        "offers",
+        "help"
+      ]
     }
   },
   "order": [

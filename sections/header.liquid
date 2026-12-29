@@ -1,3 +1,4 @@
+{{ 'menu-filters.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign menu = linklists[section.settings.menu]
   assign logo = settings.logo
@@ -15,7 +16,18 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
-      {%- if menu != blank and menu.links.size > 0 -%}
+      {%- assign nl = "\n" -%}
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="nav__item" {{ block.shopify_attributes }}>
+            {%- if block.type == 'group' -%}
+              {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
+              <a href="{{ routes.all_products_collection_url }}" class="nav__link" aria-haspopup="true">{{ block.settings.title | remove: 'Shop by ' }}{% render 'icon', name: 'chevron' %}</a>
+              <div class="dropdown">{%- for line in lines -%}{% render 'menu-link', line: line %}{%- endfor -%}</div>
+            {%- elsif block.settings.icon != 'help' -%}<a href="{{ block.settings.link }}" class="nav__link">{{ block.settings.title }}</a>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- elsif menu != blank and menu.links.size > 0 -%}
         {%- for link in menu.links -%}
           {%- assign has_grand = false -%}
           {%- for child in link.links -%}{%- if child.links.size > 0 -%}{%- assign has_grand = true -%}{%- endif -%}{%- endfor -%}
@@ -89,7 +101,20 @@
     <button type="button" class="icon-btn" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
   </div>
   <div class="drawer__body mobile-nav">
-    {%- if menu != blank and menu.links.size > 0 -%}
+    {%- if section.blocks.size > 0 -%}
+      <a class="mnav-row" href="{{ routes.root_url }}">{% render 'icon', name: 'home' %}<span>Home</span></a>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' -%}
+          {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
+          <details name="mnav" {{ block.shopify_attributes }}>
+            <summary class="mnav-row">{% render 'icon', name: block.settings.icon %}<span>{{ block.settings.title }}</span>{% render 'icon', name: 'chevron' %}</summary>
+            <div class="mnav-sub">{%- for line in lines -%}{% render 'menu-link', line: line %}{%- endfor -%}</div>
+          </details>
+        {%- else -%}
+          <a class="mnav-row" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<span>{{ block.settings.title }}</span></a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- elsif menu != blank and menu.links.size > 0 -%}
       {%- for link in menu.links -%}
         {%- if link.links.size > 0 -%}
           <details><summary>{{ link.title }}{% render 'icon', name: 'chevron' %}</summary>
@@ -121,6 +146,7 @@
 {% schema %}
 {
   "name": "Header",
+  "blocks": [{"type":"group","name":"Menu group","settings":[{"type":"text","id":"title","label":"Title"},{"type":"select","id":"icon","label":"Icon","default":"grid","options":[{"value":"grid","label":"Grid"},{"value":"palette","label":"Palette"},{"value":"sparkle","label":"Sparkle"},{"value":"heart","label":"Heart"},{"value":"tag","label":"Tag"},{"value":"help","label":"Help"}]},{"type":"textarea","id":"links","label":"Links, one per line","info":"Label | URL | colour | second colour"}]},{"type":"link","name":"Menu link","settings":[{"type":"text","id":"title","label":"Title"},{"type":"select","id":"icon","label":"Icon","default":"tag","options":[{"value":"grid","label":"Grid"},{"value":"palette","label":"Palette"},{"value":"sparkle","label":"Sparkle"},{"value":"heart","label":"Heart"},{"value":"tag","label":"Tag"},{"value":"help","label":"Help"}]},{"type":"url","id":"link","label":"Link"}]}],
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "text", "id": "search_terms", "label": "Search bar changing words (comma separated)", "default": "earrings, necklaces, rings, bracelets, gift sets" },
