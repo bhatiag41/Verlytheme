@@ -29,7 +29,7 @@ ul{margin:0;padding:0;list-style:none}
 .eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
 .section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px}
 .section-head h2{margin:0}
-.section-head.center{flex-direction:column;align-items:center;text-align:center}
+.section-head.center{flex-direction:column;align-items:flex-start;text-align:left}
 .link-arrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--c-beni);border-bottom:1px solid currentColor;padding-bottom:3px}
 .link-arrow:hover{color:var(--c-text)}
 .muted{color:var(--c-muted)}
@@ -826,8 +826,8 @@ h2 em{color:var(--c-beni)}
 .card__quick{margin-top:auto;padding-top:10px}
 .carousel__track>.card[data-reveal],.rail>.card[data-reveal]{transform:none}
 
-/* Trending This Week tabs: centered, clean pill borders, never clip or overflow text on mobile */
-.vtabs{display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 auto 20px;padding:4px 4px 6px;max-width:100%}
+/* Trending This Week tabs: left-aligned under heading, clean pill borders, never clip or overflow text on mobile */
+.vtabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 0 18px;padding:4px 0 6px;max-width:100%}
 .vtabs::-webkit-scrollbar{display:none}
 .vtabs .pill{flex:0 0 auto;min-width:max-content;white-space:nowrap;min-height:36px;padding:0 16px;font-size:.82rem}
 
@@ -978,6 +978,11 @@ h2 em{color:var(--c-beni)}
   .just-landed .card__quick{padding-top:6px}
   .just-landed .card__quick .btn{min-height:34px;font-size:.68rem}
 }
+
+/* Tighten gap between Shop the look heading and contents */
+.shop-look .section-head{margin-bottom:10px}
+.shop-look .look{gap:16px}
+.shop-look .look__list{margin-top:10px}
 
 
 
