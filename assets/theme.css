@@ -826,9 +826,10 @@ h2 em{color:var(--c-beni)}
 .card__quick{margin-top:auto;padding-top:10px}
 .carousel__track>.card[data-reveal],.rail>.card[data-reveal]{transform:none}
 
-/* Trending This Week tabs: centered, single-line & responsive on all screen sizes */
-.vtabs{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:clamp(6px,1.5vw,10px);overflow-x:visible;margin:0 auto 22px;padding:4px 0;max-width:100%}
-.vtabs .pill{flex:0 1 auto;min-width:0;white-space:nowrap;min-height:38px;padding:0 clamp(10px,2.8vw,20px);font-size:clamp(.76rem,2.4vw,.86rem)}
+/* Trending This Week tabs: centered, clean pill borders, never clip or overflow text on mobile */
+.vtabs{display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 auto 20px;padding:4px 4px 6px;max-width:100%}
+.vtabs::-webkit-scrollbar{display:none}
+.vtabs .pill{flex:0 0 auto;min-width:max-content;white-space:nowrap;min-height:36px;padding:0 16px;font-size:.82rem}
 
 /* Prevent unwanted wrapping on mobile headers, headlines & action rows */
 .section-head{flex-wrap:nowrap;align-items:center;gap:10px}
@@ -969,6 +970,13 @@ h2 em{color:var(--c-beni)}
   .cartpg__summary{padding:20px 18px}
   .footer{padding-top:50px}
   .footer__grid{gap:26px 18px}
+  .just-landed{padding-block:14px 16px}
+  .just-landed .section-head{margin-bottom:10px}
+  .just-landed .card__media{aspect-ratio:1/1}
+  .just-landed .card__info{padding-top:6px;gap:2px}
+  .just-landed .card__title{font-size:.82rem;line-height:1.25}
+  .just-landed .card__quick{padding-top:6px}
+  .just-landed .card__quick .btn{min-height:34px;font-size:.68rem}
 }
 
 
