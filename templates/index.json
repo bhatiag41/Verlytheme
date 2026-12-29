@@ -99,8 +99,7 @@
           "type": "category",
           "settings": {
             "collection": "rings",
-            "icon": "auto",
-            "icon_image": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.13.42_PM.jpg",
+            "icon": "cat-rings",
             "image": "shopify://shop_images/Delicate_Golden_Butterfly_Ring.png",
             "title": "",
             "description": "",
@@ -112,7 +111,6 @@
           "settings": {
             "collection": "bracelets",
             "icon": "cat-bracelets",
-            "icon_image": "shopify://shop_images/WhatsApp_Image_2026-12-29_at_5.13.42_PM.jpg",
             "title": "Stacks",
             "description": "",
             "link": ""
@@ -128,8 +126,8 @@
       "settings": {
         "eyebrow": "",
         "heading": "Find your sparkle",
-        "padding_top": 32,
-        "padding_bottom": 32
+        "padding_top": 16,
+        "padding_bottom": 16
       }
     },
     "new_arrivals": {
