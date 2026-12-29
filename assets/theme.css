@@ -1003,3 +1003,17 @@ h2 em{color:var(--c-beni)}
 @media(min-width:700px){.ltiles{grid-template-columns:repeat(4,1fr)}}
 .ltile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px;border-radius:var(--radius-arch);background:var(--c-blush);color:var(--c-beni);font-family:var(--f-head);font-size:1.15rem;text-align:center}
 .ltile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:inherit}
+
+/* Full-window bag */
+#CartDrawer{width:100%}
+#CartDrawer.is-busy .bag-grid,#CartDrawer.is-busy .drawer__foot{opacity:.6;pointer-events:none}
+#CartDrawer .drawer__body{padding-inline:max(18px,calc((100% - 1120px)/2))}
+#CartDrawer .bag-top,#CartDrawer .drawer__foot{padding-inline:max(0px,calc((100% - 720px)/2))}
+#CartDrawer .drawer__foot{padding-inline:max(18px,calc((100% - 480px)/2))}
+@media(min-width:900px){
+#CartDrawer .bag-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:48px;align-items:start;align-content:start}
+#CartDrawer .bag-main{grid-column:1;grid-row:1}
+#CartDrawer .bag-more{grid-column:1;grid-row:2;min-width:0}
+#CartDrawer .bag-side{grid-column:2;grid-row:1/span 2;position:sticky;top:0}
+#CartDrawer .bag-main:only-child,#CartDrawer .bag-main:first-child:nth-last-child(2),#CartDrawer .bag-main:first-child:nth-last-child(2)~.bag-more{grid-column:1/-1}
+}

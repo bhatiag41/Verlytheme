@@ -1,8 +1,8 @@
 <section class="section" style="{% render 'section-spacing', section: section %}">
 <div class="container">
 {%- if section.settings.heading != blank -%}<div class="section-head center"><h2>{{ section.settings.heading }}</h2></div>{%- endif -%}
-<vtabs-x><div class="vtabs">{%- for b in section.blocks -%}<button type="button" class="pill" aria-pressed="{{ forloop.first }}" {{ b.shopify_attributes }}>{{ b.settings.title }}</button>{%- endfor -%}</div>
-{%- for b in section.blocks -%}{%- assign c = b.settings.collection -%}{%- assign n = 8 -%}<div class="rail" data-panel{% unless forloop.first %} hidden{% endunless %}>{%- for p in c.products limit: n -%}{% render 'product-card', product: p %}{%- else -%}<div class="empty-note">Choose a collection in the theme editor.</div>{%- endfor -%}</div>{%- endfor -%}</vtabs-x>
+<vtabs-x><div class="vtabs">{%- assign shown = 0 -%}{%- for b in section.blocks -%}{%- if b.settings.collection.products_count > 0 or request.design_mode -%}<button type="button" class="pill" aria-pressed="{% if shown == 0 %}true{% else %}false{% endif %}" {{ b.shopify_attributes }}>{{ b.settings.title }}</button>{%- assign shown = shown | plus: 1 -%}{%- endif -%}{%- endfor -%}</div>
+{%- assign shown = 0 -%}{%- for b in section.blocks -%}{%- assign c = b.settings.collection -%}{%- if c.products_count > 0 or request.design_mode -%}<div class="rail" data-panel{% if shown > 0 %} hidden{% endif %}>{%- for p in c.products limit: 8 -%}{% render 'product-card', product: p %}{%- else -%}<div class="empty-note">Choose a collection in the theme editor.</div>{%- endfor -%}</div>{%- assign shown = shown | plus: 1 -%}{%- endif -%}{%- endfor -%}</vtabs-x>
 <script>if(!customElements.get('vtabs-x'))customElements.define('vtabs-x',class extends HTMLElement{connectedCallback(){const show=b=>{const t=[...this.querySelectorAll('.vtabs button')],i=t.indexOf(b);if(i<0)return;t.forEach((x,n)=>x.setAttribute('aria-pressed',n===i));this.querySelectorAll('[data-panel]').forEach((p,n)=>p.hidden=n!==i)};this.onclick=e=>show(e.target.closest('.vtabs button'));this.addEventListener('shopify:block:select',e=>show(e.target))}})</script>
 </div>
 </section>

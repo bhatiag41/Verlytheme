@@ -1,13 +1,11 @@
+{%- capture gift_due -%}{% render 'gift-due' %}{%- endcapture -%}
+{%- assign gift_due = gift_due | plus: 0 -%}
 {%- liquid
-  assign total = cart.total_price
-  for it in cart.items
-    if it.properties._gift
-      assign total = total | minus: it.final_line_price
-    endif
-  endfor
+  assign total = cart.total_price | minus: gift_due
   assign t1 = settings.free_shipping_threshold | times: 100
   assign t2 = settings.gift_one_threshold | times: 100
   assign t3 = settings.gift_two_threshold | times: 100
+  assign t4 = settings.gift_three_threshold | times: 100
   assign level = 0
   if t1 > 0 and total >= t1
     assign level = 1
@@ -18,9 +16,13 @@
   if t3 > 0 and total >= t3
     assign level = 3
   endif
+  if t4 > 0 and total >= t4
+    assign level = 4
+  endif
+  assign g3 = settings.gift_three_product.selected_or_first_available_variant
   assign g1 = settings.gift_one_product.selected_or_first_available_variant
   assign g2 = settings.gift_two_product.selected_or_first_available_variant
 -%}
-<div hidden data-gift-state data-level="{{ level }}" data-gift1="{% if g1.available %}{{ g1.id }}{% endif %}" data-gift2="{% if g2.available %}{{ g2.id }}{% endif %}">
-  {%- for it in cart.items -%}{%- if it.properties._gift -%}<i data-gift-line="{{ it.properties._gift }}" data-key="{{ it.key }}" data-variant="{{ it.variant_id }}" data-qty="{{ it.quantity }}" data-price="{{ it.final_line_price }}"></i>{%- endif -%}{%- endfor -%}
+<div hidden data-gift-state data-level="{{ level }}" data-total="{{ total }}" data-gift1="{% if g1.available %}{{ g1.id }}{% endif %}" data-gift2="{% if g2.available %}{{ g2.id }}{% endif %}" data-gift3="{% if g3.available %}{{ g3.id }}{% endif %}">
+  {%- for it in cart.items -%}{%- if it.properties._gift -%}{%- capture line_due -%}{% render 'gift-due', variant: it.variant_id %}{%- endcapture -%}<i data-gift-line="{{ it.properties._gift }}" data-key="{{ it.key }}" data-variant="{{ it.variant_id }}" data-qty="{{ it.quantity }}" data-price="{{ line_due | strip }}"></i>{%- endif -%}{%- endfor -%}
 </div>

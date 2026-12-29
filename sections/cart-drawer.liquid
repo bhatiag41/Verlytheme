@@ -1,6 +1,7 @@
+{%- capture gift_due -%}{% render 'gift-due' %}{%- endcapture -%}
+{%- assign gift_due = gift_due | plus: 0 -%}
 {%- liquid
   assign mrp_total = 0
-  assign gift_total = 0
   for item in cart.items
     assign mrp_unit = item.original_price
     if item.variant.compare_at_price > mrp_unit
@@ -8,16 +9,13 @@
     endif
     assign mrp_line = mrp_unit | times: item.quantity
     assign mrp_total = mrp_total | plus: mrp_line
-    if item.properties._gift
-      assign gift_total = gift_total | plus: item.final_line_price
-    endif
   endfor
   assign total_saved = mrp_total | minus: cart.total_price
   if total_saved < 0
     assign total_saved = 0
   endif
   assign free_ship_t = settings.free_shipping_threshold | default: 0 | times: 100
-  assign eligible_total = cart.total_price | minus: gift_total
+  assign eligible_total = cart.total_price | minus: gift_due
   assign free_shipping = false
   if free_ship_t > 0 and eligible_total >= free_ship_t
     assign free_shipping = true
@@ -30,6 +28,8 @@
       {% render 'ship-bar' %}
     </div>
     <div class="drawer__body">
+      <div class="bag-grid">
+      <div class="bag-main">
       <h2 class="bag-title">{{ 'cart.title' | t }}</h2>
       {%- if shop.customer_accounts_enabled and customer == blank -%}
         <a class="btn btn--ghost btn--full bag-login" href="{{ routes.account_login_url }}">Log in to unlock offers</a>
@@ -37,6 +37,8 @@
       {% render 'gift-state' %}
       {%- if cart.item_count > 0 -%}
         {% render 'cart-lines' %}
+        </div>
+        <div class="bag-side">
         {% render 'gift-wrap' %}
         {%- if section.settings.promo_code != blank -%}
           <div class="discount-promo">
@@ -56,6 +58,8 @@
           <div class="summary-row"><span>Shipping</span><span>{% if free_shipping %}<b class="summary-free">Free</b>{% else %}<span class="muted">At checkout</span>{% endif %}</span></div>
           <div class="subtotal-row summary-row--total"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money }}</span></div>
         </div>
+        </div>
+        <div class="bag-more">
         {%- assign pair = section.settings.upsell_collection -%}
         {%- if pair == blank -%}{%- assign pair = collections['all'] -%}{%- endif -%}
         {%- assign seed_id = '' -%}
@@ -68,7 +72,7 @@
         {%- endfor -%}
         {%- if seed_id == blank and cart.items.first -%}{%- assign seed_id = cart.items.first.product_id -%}{%- endif -%}
         {%- assign box = settings.gift_product | default: all_products['gift-box'] -%}
-        {%- capture gift_ids -%}{{ box.id }},{{ settings.gift_one_product.id }},{{ settings.gift_two_product.id }}{%- endcapture -%}
+        {%- capture gift_ids -%}{{ box.id }},{{ settings.gift_one_product.id }},{{ settings.gift_two_product.id }},{{ settings.gift_three_product.id }}{%- endcapture -%}
         {%- assign shown = 0 -%}
         {%- capture upsell_html -%}
           {%- for p in pair.products -%}
@@ -95,6 +99,8 @@
           <div data-cart-upsell-list>{{ upsell_html }}</div>
         </div>
       {%- else -%}
+        </div>
+        <div class="bag-more">
         <div class="cart-empty">
           {% render 'botanical' %}
           <h3 style="margin-top:14px">{{ 'cart.empty' | t }}</h3>
@@ -164,6 +170,8 @@
           </div>
         </div>
       {%- endif -%}
+      </div>
+      </div>
     </div>
     {%- if cart.item_count > 0 -%}
       <div class="drawer__foot">

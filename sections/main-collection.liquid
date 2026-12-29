@@ -83,7 +83,7 @@
       {%- if collection.products.size > 0 -%}
         <div class="grid{% if collection.filters.size == 0 %} grid--4{% endif %}">
           {%- for product in collection.products -%}
-            {% render 'product-card', product: product %}
+            {% if product.handle != 'gift-box' %}{% render 'product-card', product: product %}{% endif %}
           {%- endfor -%}
         </div>
         {% render 'pagination', paginate: paginate %}

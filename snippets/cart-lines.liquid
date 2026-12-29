@@ -5,8 +5,24 @@
       assign mrp_unit = item.variant.compare_at_price
     endif
     assign mrp_line = mrp_unit | times: item.quantity
-    assign line_saved = mrp_line | minus: item.final_line_price
+    assign shown_price = item.final_line_price
+    assign has_gift = false
+    for g in cart.items
+      if g.properties._gift and g.variant_id == item.variant_id
+        assign has_gift = true
+      endif
+    endfor
   -%}
+  {%- if has_gift -%}
+    {%- capture due -%}{% render 'gift-due', variant: item.variant_id %}{%- endcapture -%}
+    {%- assign due = due | plus: 0 -%}
+    {%- if item.properties._gift -%}
+      {%- assign shown_price = due -%}
+    {%- else -%}
+      {%- assign shown_price = item.original_line_price -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign line_saved = mrp_line | minus: shown_price -%}
   <div class="cart-line" data-line-item>
     <a href="{{ item.url }}" class="cart-line__img">
       {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240', sizes: '84px', alt: item.image.alt | default: item.product.title }}{%- endif -%}
@@ -15,7 +31,7 @@
       <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>
       {%- unless item.product.has_only_default_variant -%}<div class="cart-line__meta">{{ item.variant.title }}</div>{%- endunless -%}
       {%- for p in item.properties -%}{%- unless p.last == blank or p.first contains '_' -%}<div class="cart-line__meta">{{ p.first }}: {{ p.last }}</div>{%- endunless -%}{%- endfor -%}
-      {%- for d in item.line_level_discount_allocations -%}<div class="cart-line__meta" style="color:var(--c-beni)">{{ d.discount_application.title }} (−{{ d.amount | money }})</div>{%- endfor -%}
+      {%- for d in item.line_level_discount_allocations -%}{%- if has_gift -%}{%- break -%}{%- endif -%}<div class="cart-line__meta" style="color:var(--c-beni)">{{ d.discount_application.title }} (−{{ d.amount | money }})</div>{%- endfor -%}
       <div class="cart-line__row">
         {%- if item.properties._gift -%}<span class="badge">Free gift</span>{%- else -%}
         <div class="qty">
@@ -26,7 +42,7 @@
         {%- endif -%}
         <div class="cart-line__price-wrap">
           <div class="price{% if line_saved > 0 %} price--sale{% endif %}">
-            <span class="price__now">{{ item.final_line_price | money }}</span>
+            <span class="price__now">{{ shown_price | money }}</span>
             {%- if line_saved > 0 -%}<s class="price__compare">{{ mrp_line | money }}</s>{%- endif -%}
           </div>
           {%- if line_saved > 0 and item.properties._gift == blank -%}

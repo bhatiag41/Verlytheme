@@ -19,7 +19,7 @@
     <div class="carousel" data-carousel>
       <div class="carousel__track" tabindex="0" role="group" aria-label="{{ section.settings.heading | escape }}">
         {%- for product in col.products limit: section.settings.limit -%}
-          {% render 'product-card', product: product, show_vendor: false %}
+          {% if product.handle != 'gift-box' %}{% render 'product-card', product: product, show_vendor: false %}{% endif %}
         {%- else -%}
           <p class="muted">{{ 'collection.empty_collection' | t }}</p>
         {%- endfor -%}

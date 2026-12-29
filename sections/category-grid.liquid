@@ -11,7 +11,10 @@
           {%- liquid
             assign col = block.settings.collection
             assign title = block.settings.title | default: col.title
-            assign link = block.settings.link | default: col.url | default: routes.collections_url
+            assign link = block.settings.link | default: col.url | default: routes.all_products_collection_url
+            if col != blank and col.products_count == 0 and request.design_mode == false
+              continue
+            endif
             assign t_low = title | append: ' ' | append: col.handle | downcase
             assign icon_name = 'cat-sets'
             if t_low contains 'earring'

@@ -71,6 +71,8 @@
       { "type": "paragraph", "content": "Free gifts are added to the cart automatically. Create a matching automatic discount in Shopify first, otherwise customers are charged for the gift." },
       { "type": "product", "id": "gift_one_product", "label": "Free gift 1 (added at the first gift amount)" },
       { "type": "product", "id": "gift_two_product", "label": "Free gift 2 (added at the second gift amount)" },
+      { "type": "number", "id": "gift_three_threshold", "label": "3 free gifts from (₹), 0 = off", "default": 0 },
+      { "type": "product", "id": "gift_three_product", "label": "Free gift 3" },
       { "type": "checkbox", "id": "enable_gift", "label": "Offer a gift box in the cart", "default": true },
       { "type": "product", "id": "gift_product", "label": "Gift box product (empty = free)" },
       { "type": "checkbox", "id": "show_cod", "label": "Show Cash on Delivery message (enable COD in Shopify Payments settings first)", "default": false },

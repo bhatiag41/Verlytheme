@@ -1,0 +1,33 @@
+{%- comment -%}Outputs the cents charged for auto-added gifts. Optional param: variant{%- endcomment -%}
+{%- liquid
+  assign due = 0
+  assign seen = ','
+  for g in cart.items
+    unless g.properties._gift
+      continue
+    endunless
+    if variant and g.variant_id != variant
+      continue
+    endif
+    assign mark = ',' | append: g.variant_id | append: ','
+    if seen contains mark
+      continue
+    endif
+    assign seen = seen | append: g.variant_id | append: ','
+    assign paid = 0
+    assign own_value = 0
+    for it in cart.items
+      if it.variant_id == g.variant_id
+        assign paid = paid | plus: it.final_line_price
+        unless it.properties._gift
+          assign own_value = own_value | plus: it.original_line_price
+        endunless
+      endif
+    endfor
+    assign extra = paid | minus: own_value
+    if extra > 0
+      assign due = due | plus: extra
+    endif
+  endfor
+  echo due
+-%}
