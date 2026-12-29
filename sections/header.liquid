@@ -103,6 +103,7 @@
   <div class="drawer__body mobile-nav">
     {%- if section.blocks.size > 0 -%}
       <a class="mnav-row" href="{{ routes.root_url }}">{% render 'icon', name: 'home' %}<span>Home</span></a>
+      <a class="mnav-row" href="{{ routes.all_products_collection_url }}">{% render 'icon', name: 'bag' %}<span>{{ 'general.shop_all' | t }}</span></a>
       {%- for block in section.blocks -%}
         {%- if block.type == 'group' -%}
           {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}

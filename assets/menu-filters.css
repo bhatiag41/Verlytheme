@@ -16,4 +16,4 @@
 .pslider input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--c-beni);pointer-events:auto;cursor:grab}
 .pslider input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--c-beni);pointer-events:auto;cursor:grab}
 .header .nav__link{white-space:nowrap}
-@media(min-width:990px) and (max-width:1279px){.header__burger{display:inline-flex}.header .nav{visibility:hidden;width:0;overflow:hidden}}
+@media(min-width:990px) and (max-width:1279px){.header__inner .header__burger{display:inline-grid;place-items:center;grid-column:1;grid-row:1;justify-self:start}.header__inner .nav{display:none}}
