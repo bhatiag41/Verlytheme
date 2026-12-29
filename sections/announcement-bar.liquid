@@ -1,16 +1,20 @@
 {%- if section.blocks.size > 0 -%}
-<div class="announce" data-announce data-speed="{{ section.settings.speed }}" role="region" aria-label="Announcements">
-  <div class="announce__track">
-    {%- for block in section.blocks -%}
-      <div class="announce__msg{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
-        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}{{ block.settings.text }}{%- endif -%}
+{%- assign dur = section.settings.marquee_speed | default: 24 -%}
+<div class="announce announce--marquee" role="region" aria-label="Announcements" style="--marquee-dur:{{ dur }}s">
+  <div class="announce__marquee">
+    {%- for copy in (1..2) -%}
+      <div class="announce__group"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+        {%- for repeat in (1..2) -%}
+          {%- for block in section.blocks -%}
+            <span class="announce__item" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}"{% if copy == 2 %} tabindex="-1"{% endif %}>{{ block.settings.text }}</a>{%- else -%}{{ block.settings.text }}{%- endif -%}
+              <span class="announce__sep" aria-hidden="true">✦</span>
+            </span>
+          {%- endfor -%}
+        {%- endfor -%}
       </div>
     {%- endfor -%}
   </div>
-  {%- if section.blocks.size > 1 -%}
-    <button type="button" class="announce__nav prev" data-announce-dir="-1" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow' %}</button>
-    <button type="button" class="announce__nav next" data-announce-dir="1" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
-  {%- endif -%}
 </div>
 {%- endif -%}
 {% schema %}
@@ -18,7 +22,8 @@
   "name": "Announcement bar",
   "max_blocks": 6,
   "settings": [
-    { "type": "range", "id": "speed", "label": "Seconds per message", "min": 3, "max": 10, "step": 1, "default": 5 }
+    { "type": "range", "id": "marquee_speed", "label": "Scroll speed (seconds per loop, lower = faster)", "min": 8, "max": 60, "step": 2, "unit": "s", "default": 24 },
+    { "type": "range", "id": "speed", "label": "Legacy speed (unused in marquee)", "min": 3, "max": 10, "step": 1, "default": 5 }
   ],
   "blocks": [
     {

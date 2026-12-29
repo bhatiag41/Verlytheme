@@ -90,8 +90,11 @@
     position: relative;
     flex: 0 0 100%;
     width: 100%;
-    min-height: clamp(230px, 54vw, 310px);
+    min-height: clamp(360px, 95vw, 460px);
     overflow: hidden;
+  }
+  .hero--unified.hero--full .hero__slide {
+    min-height: clamp(460px, 118vw, 600px);
   }
   @media (min-width: 900px) {
     .hero--unified.hero--split .hero__slide { min-height: clamp(600px, 72svh, 760px); }
@@ -163,7 +166,10 @@
   }
   .hero--unified.hero--full .hero__slide {
     display: grid;
-    align-items: center;
+    align-items: end;
+  }
+  @media (min-width: 900px) {
+    .hero--unified.hero--full .hero__slide { align-items: center; }
   }
   .hero--unified.hero--full .hero__slide-media {
     position: absolute;
@@ -175,11 +181,34 @@
     inset: 0;
     background: linear-gradient(180deg, rgba(48,38,41,0) 35%, rgba(48,38,41,calc(var(--ov,.3) + .15)) 100%);
   }
+  @media (min-width: 900px) {
+    .hero--unified.hero--full.hero--left .hero__slide-media::after {
+      background: linear-gradient(90deg, rgba(48,38,41,calc(var(--ov,.3) + .2)) 0%, rgba(48,38,41,0) 65%);
+    }
+    .hero--unified.hero--full.hero--center .hero__slide-media::after {
+      background: rgba(48,38,41,var(--ov,.3));
+    }
+  }
   .hero--unified.hero--full .hero__slide-content {
     position: relative;
     z-index: 2;
-    padding-block: 48px;
+    padding-block: 48px 56px;
   }
+  .hero--unified.hero--full .hero__content {
+    max-width: 640px;
+    color: #fff;
+  }
+  .hero--unified.hero--full .hero__content h1,
+  .hero--unified.hero--full .hero__content .eyebrow { color: #fff; }
+  .hero--unified.hero--full .hero__content p { color: #fff; opacity: .95; }
+  .hero--unified.hero--full.hero--center .hero__content {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hero--unified.hero--full.hero--center .hero__content p { margin-inline: auto; }
+  .hero--unified.hero--full.hero--center .hero__cta { justify-content: center; }
+  .hero--unified.hero--full .btn--ghost { border-color: #fff; color: #fff; }
+  .hero--unified.hero--full .btn--ghost:hover { background: var(--c-surface); color: var(--c-beni); }
   .hero--unified .hero__slide-media picture,
   .hero--unified .hero__slide-media img,
   .hero--unified .hero__slide-media video {
@@ -408,7 +437,7 @@
     }
   ],
   "settings": [
-    { "type": "select", "id": "layout", "label": "Layout", "options": [{ "value": "split", "label": "Split with pink panel" }, { "value": "full", "label": "Full image" }], "default": "split" },
+    { "type": "select", "id": "layout", "label": "Hero style", "options": [{ "value": "full", "label": "Full photo (edge-to-edge)" }, { "value": "split", "label": "Current (split with pink panel)" }], "default": "split" },
     { "type": "text", "id": "badge", "label": "Round sticker text", "default": "new drop ♡" },
     { "type": "range", "id": "duration", "label": "Seconds per photo", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The new edit" },
