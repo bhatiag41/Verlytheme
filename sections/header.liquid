@@ -48,7 +48,7 @@
           </div>
         {%- endfor -%}
       {%- else -%}
-        <div class="nav__item"><a href="{{ routes.all_products_collection_url }}" class="nav__link">Shop {% render 'icon', name: 'chevron' %}</a>
+        <div class="nav__item"><a href="{{ routes.all_products_collection_url }}" class="nav__link">Sho {% render 'icon', name: 'chevron' %}</a>
           <div class="dropdown">
             {%- for c in collections limit: 8 -%}{%- if c.products_count > 0 -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endif -%}{%- endfor -%}
             <a href="{{ routes.all_products_collection_url }}">{{ 'general.shop_all' | t }}</a>
