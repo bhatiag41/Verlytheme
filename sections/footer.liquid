@@ -32,7 +32,7 @@
               {%- endif -%}
             </div>
           {%- when 'newsletter' -%}
-            <div {{ block.shopify_attributes }}>
+            <div class="footer__news" {{ block.shopify_attributes }}>
               <h3>{{ block.settings.heading }}</h3>
               {%- if block.settings.text != blank -%}<p style="font-size:.9rem">{{ block.settings.text }}</p>{%- endif -%}
               <div class="news">{% render 'newsletter-form', uid: 'footer-news' %}</div>
