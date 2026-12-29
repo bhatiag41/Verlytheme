@@ -142,54 +142,6 @@
         "padding_bottom": 32
       }
     },
-    "price_corner": {
-      "type": "tile-links",
-      "blocks": {
-        "b0": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹499",
-            "link": "",
-            "path": "/collections/all?filter.v.price.lte=499"
-          }
-        },
-        "b1": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹699",
-            "link": "",
-            "path": "/collections/all?filter.v.price.lte=699"
-          }
-        },
-        "b2": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹999",
-            "link": "",
-            "path": "/collections/all?filter.v.price.lte=999"
-          }
-        },
-        "b3": {
-          "type": "tile",
-          "settings": {
-            "label": "Under ₹1499",
-            "link": "",
-            "path": "/collections/all?filter.v.price.lte=1499"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3"
-      ],
-      "settings": {
-        "heading": "Shop by price",
-        "padding_top": 28,
-        "padding_bottom": 28
-      }
-    },
     "moods": {
       "type": "mood-rail",
       "blocks": {
@@ -246,6 +198,54 @@
       ],
       "settings": {
         "heading": "Shop the mood",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "price_corner": {
+      "type": "tile-links",
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹499",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=499"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹699",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=699"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹999",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=999"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹1499",
+            "link": "",
+            "path": "/collections/all?filter.v.price.lte=1499"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Shop by price",
         "padding_top": 28,
         "padding_bottom": 28
       }
@@ -622,8 +622,8 @@
     "hero",
     "categories",
     "new_arrivals",
-    "price_corner",
     "moods",
+    "price_corner",
     "trending",
     "motifs",
     "budget",
