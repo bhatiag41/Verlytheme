@@ -250,6 +250,7 @@
         "b2",
         "b3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Shop by price",
         "padding_top": 28,
@@ -379,7 +380,6 @@
         "b1",
         "b2"
       ],
-      "disabled": true,
       "settings": {
         "heading": "Gifting by budget",
         "padding_top": 28,
@@ -388,6 +388,7 @@
     },
     "spotlight": {
       "type": "featured-product",
+      "disabled": true,
       "settings": {
         "heading": "In the spotlight",
         "product": "multicolour-stone-drop-pendant-necklace",
@@ -432,23 +433,22 @@
     "reviews": {
       "type": "testimonials",
       "blocks": {
-        "review_BpNwci": {
+        "review_Wb4Qcg": {
           "type": "review",
           "settings": {
-            "quote": "This is example text showing how a customer review will appear. It could mention the finish, comfort, packaging or delivery, and runs a few lines so you can check the spacing.",
-            "product": "",
+            "quote": "Loved it.",
+            "product": "heart-pendant-necklace",
             "author": "Vernon Bear",
-            "source": "Instagram",
+            "source": "",
             "rating": 5
           }
         }
       },
       "block_order": [
-        "review_BpNwci"
+        "review_Wb4Qcg"
       ],
-      "disabled": true,
       "settings": {
-        "eyebrow": "Kind words",
+        "eyebrow": "",
         "heading": "Loved by you",
         "background": "blush",
         "padding_top": 32,
@@ -499,7 +499,8 @@
         "b0": {
           "type": "item",
           "settings": {
-            "product": ""
+            "video": "shopify://files/videos/Video-7898.mp4",
+            "product": "vintage-bangle-watch"
           }
         },
         "b1": {
@@ -527,7 +528,6 @@
         "b2",
         "b3"
       ],
-      "disabled": true,
       "settings": {
         "heading": "Shop by gram",
         "padding_top": 28,
@@ -590,14 +590,14 @@
           "type": "item",
           "settings": {
             "title": "Returns",
-            "text": "Add your return and replacement policy."
+            "text": "Return & Exchange within 5 days (only in case of defective product)"
           }
         },
         "b2": {
           "type": "item",
           "settings": {
             "title": "Shipping",
-            "text": "Add your delivery timeline."
+            "text": "Shipping all over India with COD"
           }
         }
       },
@@ -606,7 +606,6 @@
         "b1",
         "b2"
       ],
-      "disabled": true,
       "settings": {
         "heading": "",
         "padding_top": 28,
