@@ -31,7 +31,7 @@
       <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>
       {%- unless item.product.has_only_default_variant -%}<div class="cart-line__meta">{{ item.variant.title }}</div>{%- endunless -%}
       {%- for p in item.properties -%}{%- unless p.last == blank or p.first contains '_' -%}<div class="cart-line__meta">{{ p.first }}: {{ p.last }}</div>{%- endunless -%}{%- endfor -%}
-      {%- for d in item.line_level_discount_allocations -%}{%- if has_gift -%}{%- break -%}{%- endif -%}<div class="cart-line__meta" style="color:var(--c-beni)">{{ d.discount_application.title }} (−{{ d.amount | money }})</div>{%- endfor -%}
+      {%- for d in item.line_level_discount_allocations -%}{%- if has_gift or d.amount == 0 -%}{%- continue -%}{%- endif -%}<div class="cart-line__meta" style="color:var(--c-beni)">{{ d.discount_application.title }} (−{{ d.amount | money }})</div>{%- endfor -%}
       <div class="cart-line__row">
         {%- if item.properties._gift -%}<span class="badge">Free gift</span>{%- else -%}
         <div class="qty">
