@@ -248,8 +248,7 @@
         "heading": "Shop the mood",
         "padding_top": 28,
         "padding_bottom": 28
-      },
-      "disabled": true
+      }
     },
     "trending": {
       "type": "trending-tabs",
@@ -416,13 +415,13 @@
       "block_order": [
         "l1"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Shop the look",
         "heading": "Styled by VERLY",
         "padding_top": 32,
         "padding_bottom": 32
-      },
-      "disabled": true
+      }
     },
     "reviews": {
       "type": "testimonials",
@@ -441,14 +440,14 @@
       "block_order": [
         "review_BpNwci"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Kind words",
         "heading": "Loved by you",
         "background": "blush",
         "padding_top": 32,
         "padding_bottom": 32
-      },
-      "disabled": true
+      }
     },
     "photos": {
       "type": "customer-photos",
@@ -481,12 +480,12 @@
         "b3",
         "b4"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "padding_top": 28,
         "padding_bottom": 28
-      },
-      "disabled": true
+      }
     },
     "gram": {
       "type": "shop-gram",
@@ -522,12 +521,12 @@
         "b2",
         "b3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Shop by gram",
         "padding_top": 28,
         "padding_bottom": 28
-      },
-      "disabled": true
+      }
     },
     "story": {
       "type": "brand-story",
@@ -551,6 +550,7 @@
         "p1",
         "p2"
       ],
+      "disabled": true,
       "settings": {
         "tag": "",
         "eyebrow": "Our story",
@@ -562,8 +562,7 @@
         "background": "plain",
         "padding_top": 32,
         "padding_bottom": 32
-      },
-      "disabled": true
+      }
     },
     "faqs": {
       "type": "product-faq",
@@ -601,12 +600,12 @@
         "b1",
         "b2"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "padding_top": 28,
         "padding_bottom": 28
-      },
-      "disabled": true
+      }
     },
     "newsletter": {
       "type": "newsletter",
