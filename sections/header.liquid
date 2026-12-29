@@ -69,7 +69,7 @@
       {%- if customer -%}
         <a href="{{ routes.account_url }}" class="icon-btn" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'user' %}</a>
       {%- else -%}
-        <button type="button" class="icon-btn" data-open="LoginModal" aria-controls="LoginModal" aria-label="{{ 'customer.login' | t }}">{% render 'icon', name: 'user' %}</button>
+        <a href="{{ routes.account_login_url }}" class="icon-btn" aria-label="{{ 'customer.login' | t }}">{% render 'icon', name: 'user' %}</a>
       {%- endif -%}
       <a href="{{ routes.cart_url }}" class="icon-btn" data-open="CartDrawer" aria-label="{{ 'general.bag' | t }}" aria-controls="CartDrawer">{% render 'icon', name: 'bag' %}<span class="count" data-cart-count data-zero="{% if cart.item_count == 0 %}true{% else %}false{% endif %}">{{ cart.item_count }}</span></a>
     </div>
@@ -134,14 +134,12 @@
       <a href="{{ routes.collections_url }}">Collections</a>
       <a href="{{ routes.root_url }}pages/about-us">About Us</a>
     {%- endif -%}
-    {%- if settings.enable_wishlist -%}{%- assign wish_url = routes.search_url | append: '?view=wishlist' -%}<a href="{{ section.settings.wishlist_url | default: wish_url }}">{{ 'general.wishlist' | t }}</a>{%- endif -%}
-    <div class="mobile-nav__meta">
-      {%- if customer -%}
-        <a href="{{ routes.account_url }}" style="font-family:var(--f-body);font-size:.95rem;border:0;padding:0;color:var(--c-text)">{{ 'general.account' | t }}</a>
-      {%- else -%}
-        <button type="button" data-open="LoginModal" aria-controls="LoginModal" style="font-family:var(--f-body);font-size:.95rem;border:0;padding:0;color:var(--c-text);text-align:left">{{ 'customer.login' | t }}</button>
-      {%- endif -%}
-    </div>
+    {%- if settings.enable_wishlist -%}{%- assign wish_url = routes.search_url | append: '?view=wishlist' -%}<a class="mnav-row" href="{{ section.settings.wishlist_url | default: wish_url }}">{% render 'icon', name: 'heart' %}<span>{{ 'general.wishlist' | t }}</span></a>{%- endif -%}
+    {%- if customer -%}
+      <a class="mnav-row" href="{{ routes.account_url }}">{% render 'icon', name: 'user' %}<span>{{ 'general.account' | t }}</span></a>
+    {%- else -%}
+      <a class="mnav-row" href="{{ routes.account_login_url }}">{% render 'icon', name: 'user' %}<span>{{ 'customer.login' | t }}</span></a>
+    {%- endif -%}
   </div>
 </div>
 {% schema %}
