@@ -528,10 +528,62 @@
         "b2",
         "b3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Shop by gram",
         "padding_top": 28,
         "padding_bottom": 28
+      }
+    },
+    "gallery": {
+      "type": "instagram-gallery",
+      "blocks": {
+        "i1": {
+          "type": "image",
+          "settings": {
+            "video": "shopify://files/videos/Video-7898.mp4",
+            "heading": "Everyday sparkle",
+            "link": "",
+            "button_label": "Watch on Instagram"
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {
+            "heading": "Everyday sparkle",
+            "link": "",
+            "button_label": "Watch on Instagram"
+          }
+        },
+        "i3": {
+          "type": "image",
+          "settings": {
+            "heading": "Everyday sparkle",
+            "link": "",
+            "button_label": "Watch on Instagram"
+          }
+        },
+        "i4": {
+          "type": "image",
+          "settings": {
+            "heading": "Everyday sparkle",
+            "link": "",
+            "button_label": "Watch on Instagram"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "eyebrow": "@verlythelabel",
+        "heading": "Your world, your sparkle.",
+        "handle": "Follow",
+        "padding_top": 20,
+        "padding_bottom": 20
       }
     },
     "story": {
@@ -618,40 +670,6 @@
         "heading": "Good things sparkle. Your inbox should too.",
         "text": "Be first to know about new drops, gifting ideas and offers.",
         "background": "blush",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    },
-    "gallery": {
-      "type": "instagram-gallery",
-      "blocks": {
-        "i1": {
-          "type": "image",
-          "settings": {}
-        },
-        "i2": {
-          "type": "image",
-          "settings": {}
-        },
-        "i3": {
-          "type": "image",
-          "settings": {}
-        },
-        "i4": {
-          "type": "image",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
-      ],
-      "settings": {
-        "eyebrow": "@verly",
-        "heading": "Your world, your sparkle.",
-        "handle": "Follow us on Instagram",
         "padding_top": 32,
         "padding_bottom": 32
       }
