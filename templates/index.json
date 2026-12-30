@@ -553,14 +553,16 @@
           "type": "image",
           "settings": {
             "video": "shopify://files/videos/Video-7898.mp4",
+            "product": "vintage-bangle-watch",
             "heading": "Everyday sparkle",
-            "link": "",
+            "link": "https://www.instagram.com/reel/DhLEsXYBsJw/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==",
             "button_label": "Watch on Instagram"
           }
         },
         "i2": {
           "type": "image",
           "settings": {
+            "product": "",
             "heading": "Everyday sparkle",
             "link": "",
             "button_label": "Watch on Instagram"
@@ -569,6 +571,7 @@
         "i3": {
           "type": "image",
           "settings": {
+            "product": "",
             "heading": "Everyday sparkle",
             "link": "",
             "button_label": "Watch on Instagram"
@@ -577,6 +580,7 @@
         "i4": {
           "type": "image",
           "settings": {
+            "product": "",
             "heading": "Everyday sparkle",
             "link": "",
             "button_label": "Watch on Instagram"
