@@ -57,6 +57,11 @@
         "type": "shopify://apps/wov-pass/blocks/app-embed/019c8dfd-26a3-7377-98aa-6c31a12a9bf4",
         "disabled": true,
         "settings": {}
+      },
+      "1219337400145039034": {
+        "type": "shopify://apps/kwikpass/blocks/kp_login/603e209b-d585-47ff-8592-837a4faa325b",
+        "disabled": false,
+        "settings": {}
       }
     }
   }
