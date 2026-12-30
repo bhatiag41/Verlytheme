@@ -27,9 +27,7 @@
         "slide_gQXnpf": {
           "type": "slide",
           "settings": {
-            "cutout": true,
-            "image": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.03.08_PM_1a690aae-b542-46e9-8822-f5c968d5a849.png",
-            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-12-24_at_3.03.08_PM_1a690aae-b542-46e9-8822-f5c968d5a849.png",
+            "cutout": false,
             "eyebrow": "",
             "heading": "Wear Your sparkle era",
             "button_label": "",
@@ -55,7 +53,7 @@
         "slide_3"
       ],
       "settings": {
-        "layout": "split",
+        "layout": "full",
         "badge": "new drop ♡",
         "duration": 5,
         "eyebrow": "VERLY Jewels",
