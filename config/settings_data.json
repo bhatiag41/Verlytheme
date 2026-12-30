@@ -52,6 +52,11 @@
           "utm_term": true,
           "ref": true
         }
+      },
+      "779022125157689499": {
+        "type": "shopify://apps/wov-pass/blocks/app-embed/019c8dfd-26a3-7377-98aa-6c31a12a9bf4",
+        "disabled": false,
+        "settings": {}
       }
     }
   }
