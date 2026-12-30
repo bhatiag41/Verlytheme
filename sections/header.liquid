@@ -136,12 +136,41 @@
     {%- endif -%}
     {%- if settings.enable_wishlist -%}{%- assign wish_url = routes.search_url | append: '?view=wishlist' -%}<a class="mnav-row" href="{{ section.settings.wishlist_url | default: wish_url }}">{% render 'icon', name: 'heart' %}<span>{{ 'general.wishlist' | t }}</span></a>{%- endif -%}
     {%- if customer -%}
-      <a class="mnav-row" href="{{ routes.account_url }}">{% render 'icon', name: 'user' %}<span>{{ 'general.account' | t }}</span></a>
+      <a class="mnav-row" href="{{ routes.account_url }}" data-mnav-account data-account-url="{{ routes.account_url }}" data-login-url="{{ routes.account_login_url }}">{% render 'icon', name: 'user' %}<span data-mnav-account-label>{{ 'customer.my_account' | t }}</span></a>
     {%- else -%}
-      <a class="mnav-row" href="{{ routes.account_login_url }}">{% render 'icon', name: 'user' %}<span>{{ 'customer.login' | t }}</span></a>
+      <a class="mnav-row" href="{{ routes.account_login_url }}" data-mnav-account data-account-url="{{ routes.account_url }}" data-login-url="{{ routes.account_login_url }}">{% render 'icon', name: 'user' %}<span data-mnav-account-label>{{ 'customer.login' | t }}</span></a>
     {%- endif -%}
   </div>
 </div>
+<script>
+  (function () {
+    var link = document.querySelector('[data-mnav-account]');
+    var label = document.querySelector('[data-mnav-account-label]');
+    if (!link || !label) return;
+    function isKwikPassLoggedIn() {
+      try {
+        var keys = ['kp_token', 'kp_login_token', 'kwikpass_token', 'kp_user', 'KP_TOKEN'];
+        for (var i = 0; i < keys.length; i++) {
+          var v = localStorage.getItem(keys[i]);
+          if (v && v !== 'null' && v !== 'undefined' && v !== 'false') return true;
+        }
+        return /(?:^|;\s*)(?:kp_token|kp_login_token|kwikpass_token)=[^;]+/.test(document.cookie);
+      } catch (e) { return false; }
+    }
+    function sync() {
+      var shopifyLoggedIn = {{ customer | json }} !== null;
+      var loggedIn = shopifyLoggedIn || isKwikPassLoggedIn();
+      label.textContent = loggedIn ? {{ 'customer.my_account' | t | json }} : {{ 'customer.login' | t | json }};
+      link.setAttribute('href', loggedIn ? link.getAttribute('data-account-url') : link.getAttribute('data-login-url'));
+    }
+    sync();
+    window.addEventListener('storage', sync);
+    ['user-loggedin', 'kp_login', 'kp:login', 'kwikpass:login', 'kp_logout', 'kp:logout', 'kwikpass:logout'].forEach(function (ev) {
+      window.addEventListener(ev, sync);
+      document.addEventListener(ev, sync);
+    });
+  })();
+</script>
 {% schema %}
 {
   "name": "Header",
