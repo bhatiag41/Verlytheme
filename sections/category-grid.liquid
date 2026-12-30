@@ -1,4 +1,11 @@
 <section class="section cats-band" style="{% render 'section-spacing', section: section %}">
+  <style>
+    .cats-band .cats--icons{gap:clamp(12px,3vw,36px);padding:8px 6px 10px}
+    .cats-band .cats--icons .cat--icon,.cats-band .cats--icons .cat--icon:first-child{max-width:96px}
+    .cats-band .cat__media--icon{padding:12px}
+    .cats-band .cat__media--icon .icon{width:clamp(34px,4.2vw,44px);height:clamp(34px,4.2vw,44px);stroke-width:1.25}
+    .cats-band .cat__icon-img{width:70%;height:70%;object-fit:contain;mix-blend-mode:multiply}
+  </style>
   <div class="container">
     <div class="section-head center" data-reveal>
       {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}

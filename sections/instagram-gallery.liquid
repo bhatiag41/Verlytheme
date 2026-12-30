@@ -1,4 +1,27 @@
 <section class="section ig-reels-section" data-ig-reels style="{% render 'section-spacing', section: section %}">
+  <style>
+    .ig-reels{display:grid;grid-auto-flow:column;grid-auto-columns:68%;gap:12px;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 8px}
+    .ig-reels::-webkit-scrollbar{display:none}
+    @media(min-width:700px){.ig-reels{grid-auto-columns:36%;gap:16px}}
+    @media(min-width:1000px){.ig-reels{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow-x:visible;gap:18px}}
+    .ig-reel{scroll-snap-align:start;min-width:0}
+    .ig-reel__media{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--c-blush);box-shadow:0 14px 32px -20px rgba(23,7,7,.35)}
+    .ig-reel__video,.ig-reel__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .ig-reel__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,7,7,.28) 0%,transparent 26%,transparent 52%,rgba(23,7,7,.78) 100%);pointer-events:none;z-index:1}
+    .ig-reel__top{position:absolute;top:12px;left:12px;z-index:2;pointer-events:none}
+    .ig-reel__badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .ig-reel__badge .icon{width:13px;height:13px}
+    .ig-reel__sound{position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(23,7,7,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.28)}
+    .ig-reel__sound .icon{width:17px;height:17px}
+    .ig-reel__sound .ig-reel__icon-on{display:none}
+    .ig-reel__sound[aria-pressed="true"] .ig-reel__icon-off{display:none}
+    .ig-reel__sound[aria-pressed="true"] .ig-reel__icon-on{display:block}
+    .ig-reel__overlay{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:grid;gap:10px;justify-items:start}
+    .ig-reel__title{margin:0;color:#fff;font-family:var(--f-head);font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+    .ig-reel__cta{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--c-text);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+    .ig-reel__cta:hover{background:var(--c-beni);color:#fff}
+    .ig-reel__cta .icon{width:14px;height:14px}
+  </style>
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
