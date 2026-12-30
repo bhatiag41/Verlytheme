@@ -345,6 +345,19 @@
         "padding_bottom": 28
       }
     },
+    "product_carousel_E3BKze": {
+      "type": "product-carousel",
+      "name": "Product carousel",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Necklaces",
+        "collection": "necklace",
+        "limit": 8,
+        "button_label": "View all",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
     "budget": {
       "type": "tile-links",
       "blocks": {
@@ -681,6 +694,7 @@
     "price_corner",
     "trending",
     "motifs",
+    "product_carousel_E3BKze",
     "budget",
     "spotlight",
     "look",
