@@ -42,6 +42,7 @@
         "m3"
       ],
       "settings": {
+        "marquee_speed": 24,
         "speed": 5
       }
     },
@@ -110,10 +111,15 @@
         "search_terms": "earrings, necklaces, rings, bracelets, gift sets",
         "wishlist_url": ""
       }
+    },
+    "1798622140b538485c": {
+      "type": "apps",
+      "settings": {}
     }
   },
   "order": [
     "announcement",
-    "header"
+    "header",
+    "1798622140b538485c"
   ]
 }
