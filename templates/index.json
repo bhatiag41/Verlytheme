@@ -621,6 +621,40 @@
         "padding_top": 32,
         "padding_bottom": 32
       }
+    },
+    "gallery": {
+      "type": "instagram-gallery",
+      "blocks": {
+        "i1": {
+          "type": "image",
+          "settings": {}
+        },
+        "i2": {
+          "type": "image",
+          "settings": {}
+        },
+        "i3": {
+          "type": "image",
+          "settings": {}
+        },
+        "i4": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "eyebrow": "@verly",
+        "heading": "Your world, your sparkle.",
+        "handle": "Follow us on Instagram",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
     }
   },
   "order": [
@@ -637,6 +671,7 @@
     "reviews",
     "photos",
     "gram",
+    "gallery",
     "story",
     "faqs",
     "service",
