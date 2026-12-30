@@ -278,7 +278,7 @@
   .hero--unified.hero--full .hero__cta .btn--ghost { background: transparent; color: #fff; }
   .hero--unified.hero--full .hero__dots { bottom: 10px; }
   @media (min-width: 900px) {
-    .hero--unified.hero--full .hero__slide { min-height: clamp(600px, calc(var(--hero-h, 86) * 1svh), 780px); align-items: center; }
+    .hero--unified.hero--full .hero__slide { min-height: clamp(400px, calc(100svh - 190px), 720px); align-items: center; }
     .hero--unified.hero--full .hero__slide-media::after,
     .hero--unified.hero--full.hero--left .hero__slide-media::after { background: linear-gradient(90deg, rgba(23,7,7,.82) 0%, rgba(23,7,7,.55) 35%, rgba(23,7,7,0) 65%); }
     .hero--unified.hero--full.hero--center .hero__slide-media::after { background: rgba(23,7,7,.45); }
@@ -289,7 +289,7 @@
   }
   /* Editorial touches: taller frame, left-set type, lighter shade so the jewellery shows */
   @media (max-width: 899px) {
-    .hero--unified.hero--full .hero__slide { min-height: clamp(580px, 80svh, 720px); }
+    .hero--unified.hero--full .hero__slide { min-height: max(360px, 60svh); }
     .hero--unified.hero--full .hero__slide-media::after,
     .hero--unified.hero--full.hero--left .hero__slide-media::after,
     .hero--unified.hero--full.hero--center .hero__slide-media::after { background: linear-gradient(180deg, rgba(23,7,7,0) 55%, rgba(23,7,7,.4) 74%, rgba(23,7,7,.82) 100%); }
