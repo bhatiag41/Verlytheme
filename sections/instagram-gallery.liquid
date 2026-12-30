@@ -21,6 +21,15 @@
     .ig-reel__cta{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--c-text);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
     .ig-reel__cta:hover{background:var(--c-beni);color:#fff}
     .ig-reel__cta .icon{width:14px;height:14px}
+    .ig-reel__product{justify-self:stretch;display:flex;align-items:center;gap:8px;padding:6px;border-radius:14px;background:rgba(255,255,255,.95);color:var(--c-text);min-width:0}
+    .ig-reel__pinfo{display:flex;align-items:center;gap:8px;flex:1;min-width:0;color:var(--c-text)}
+    .ig-reel__pinfo img{width:42px;height:42px;border-radius:9px;object-fit:cover;flex:none}
+    .ig-reel__pinfo span{display:grid;min-width:0;line-height:1.25}
+    .ig-reel__pinfo b{font-weight:500;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ig-reel__pinfo small{font-size:.76rem;font-weight:600;color:var(--c-beni)}
+    .ig-reel__add{flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--c-beni);color:#fff;cursor:pointer}
+    .ig-reel__add .icon{width:18px;height:18px}
+    .ig-reel__product em{font-size:.7rem;padding-right:6px}
   </style>
   <div class="container">
     <div class="section-head" data-reveal>
@@ -87,6 +96,22 @@
                   <span>{{ btn_label }}</span>
                 </a>
               {%- endif -%}
+              {%- assign product = block.settings.product -%}
+              {%- if product != blank -%}
+                <div class="ig-reel__product">
+                  <a class="ig-reel__pinfo" href="{{ product.url }}">
+                    {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+                    <span><b>{{ product.title }}</b><small>{{ product.price | money_without_trailing_zeros }}</small></span>
+                  </a>
+                  {%- if product.available -%}
+                    {%- if product.has_only_default_variant -%}
+                      <button type="button" class="ig-reel__add" data-quick-add="{{ product.selected_or_first_available_variant.id }}" aria-label="Add {{ product.title | escape }} to bag">{% render 'icon', name: 'bag' %}</button>
+                    {%- else -%}
+                      <button type="button" class="ig-reel__add" data-quick-view="{{ product.handle }}" aria-label="Choose options for {{ product.title | escape }}">{% render 'icon', name: 'bag' %}</button>
+                    {%- endif -%}
+                  {%- else -%}<em>Sold out</em>{%- endif -%}
+                </div>
+              {%- endif -%}
             </div>
           </div>
         </article>
@@ -145,6 +170,7 @@
       "name": "Reel card",
       "settings": [
         { "type": "video", "id": "video", "label": "Reel video (upload to Shopify)" },
+        { "type": "product", "id": "product", "label": "Product in this reel" },
         { "type": "image_picker", "id": "image", "label": "Cover image (optional poster or fallback)" },
         { "type": "text", "id": "heading", "label": "Card heading", "default": "Everyday sparkle" },
         { "type": "url", "id": "link", "label": "Instagram reel link" },
